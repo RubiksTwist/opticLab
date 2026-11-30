@@ -1,0 +1,182 @@
+{
+  "article": "unc6201",
+  "page": "https://opticlab.net/unc6201",
+  "build_date": "2026-11-30",
+  "historical_rule": "ip, domain or url first reported more than 12 months before build_date",
+  "reports": [
+    {
+      "vendor": "Google/Mandiant",
+      "title": "Another BRICKSTORM: Stealthy Backdoor Enabling Espionage into Tech and Legal Sectors",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign",
+      "publication_date": "2025-09-24",
+      "optic_article_id": "6e322906-0a94-45f8-a050-40883517487f",
+      "cited_in": "source list and appendix",
+      "indicators": 3
+    },
+    {
+      "vendor": "Google/Mandiant",
+      "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools",
+      "publication_date": "2025-11-05",
+      "optic_article_id": "ce9f674f-290d-4faa-ac1a-ddd03d94782b",
+      "cited_in": "source list and appendix",
+      "indicators": 0
+    },
+    {
+      "vendor": "Google/Mandiant",
+      "title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "publication_date": "2026-02-17",
+      "optic_article_id": "5d50af01-31eb-4c4d-92fd-b5cb093a2a31",
+      "cited_in": "source list and appendix",
+      "indicators": 9
+    }
+  ],
+  "counts": {
+    "total": 9,
+    "by_type": {
+      "ip": 1,
+      "sha256": 8
+    },
+    "historical": 0,
+    "current": 9,
+    "dropped": 3,
+    "dropped_by_filter": {
+      "address": 2,
+      "report": 1
+    }
+  },
+  "dropped": [
+    {
+      "type": "ip",
+      "raw": "10.0.0.255",
+      "filter": "address",
+      "reason": "private address",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign"
+    },
+    {
+      "type": "url",
+      "raw": "https://10.0.0.255:5480/",
+      "filter": "address",
+      "reason": "URL on a private address",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign"
+    },
+    {
+      "type": "url",
+      "raw": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign",
+      "filter": "report",
+      "reason": "link to a report in this article's set",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign"
+    }
+  ],
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "149.248.11.71",
+      "display": "149.248.11[.]71",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "GRIMBOLT",
+      "source_quote": "Family | Indicator | Type GRIMBOLT | wss://149.248.11.71/rest/apisession | C2 Endpoint GRIMBOLT | 149.248.11.71 | C2 IP"
+    },
+    {
+      "type": "sha256",
+      "value": "24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c",
+      "display": "24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "GRIMBOLT",
+      "source_quote": "Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759",
+      "display": "320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "BRICKSTORM",
+      "source_quote": "Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830",
+      "display": "45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "BRICKSTORM",
+      "source_quote": "Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a",
+      "display": "92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "SLAYSTYLE",
+      "source_quote": "Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591",
+      "display": "dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591",
+      "first_reported": "2026-02-17",
+      "historical": false,
+      "vendor": "Google/Mandiant",
+      "report_title": "UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "GRIMBOLT",
+      "source_quote": "Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df",
+      "display": "2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df",
+      "first_reported": "2025-09-24",
+      "historical": false,
+      "vendor": "Google/Mandiant ; Google/Mandiant",
+      "report_title": "Another BRICKSTORM: Stealthy Backdoor Enabling Espionage into Tech and Legal Sectors ; UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign ; https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "BRICKSTORM",
+      "source_quote": "SHA-256 Hash | File Name | Description 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 | pg_update | BRICKSTORM 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df | spclisten | BRICKSTORM aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 | vmp | BRICKSTORM ; Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035",
+      "display": "90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035",
+      "first_reported": "2025-09-24",
+      "historical": false,
+      "vendor": "Google/Mandiant ; Google/Mandiant",
+      "report_title": "Another BRICKSTORM: Stealthy Backdoor Enabling Espionage into Tech and Legal Sectors ; UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign ; https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "BRICKSTORM",
+      "source_quote": "SHA-256 Hash | File Name | Description 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 | pg_update | BRICKSTORM 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df | spclisten | BRICKSTORM aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 | vmp | BRICKSTORM ; Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    },
+    {
+      "type": "sha256",
+      "value": "aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878",
+      "display": "aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878",
+      "first_reported": "2025-09-24",
+      "historical": false,
+      "vendor": "Google/Mandiant ; Google/Mandiant",
+      "report_title": "Another BRICKSTORM: Stealthy Backdoor Enabling Espionage into Tech and Legal Sectors ; UNC6201 Exploiting a Dell RecoverPoint for Virtual Machines Zero-Day",
+      "report_url": "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign ; https://cloud.google.com/blog/topics/threat-intelligence/unc6201-exploiting-dell-recoverpoint-zero-day",
+      "related": "BRICKSTORM",
+      "source_quote": "SHA-256 Hash | File Name | Description 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 | pg_update | BRICKSTORM 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df | spclisten | BRICKSTORM aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 | vmp | BRICKSTORM ; Family | File Name | SHA256 GRIMBOLT | support | 24a11a26a2586f4fba7bfe89df2e21a0809ad85069e442da98c37c4add369a0c GRIMBOLT | out_elf_2 | dfb37247d12351ef9708cb6631ce2d7017897503657c6b882a711c0da8a9a591 SLAYSTYLE | default_jsp.java | 92fb4ad6dee9362d0596fda7bbcfe1ba353f812ea801d1870e37bfc6376e624a BRICKSTORM | N/A | aa688682d44f0c6b0ed7f30b981a609100107f2d414a3a6e5808671b112d1878 BRICKSTORM | splisten | 2388ed7aee0b6b392778e8f9e98871c06499f476c9e7eae6ca0916f827fe65df BRICKSTORM | N/A | 320a0b5d4900697e125cebb5ff03dee7368f8f087db1c1570b0b62f5a986d759 BRICKSTORM | N/A | 90b760ed1d0dcb3ef0f2b6d6195c9d852bcb65eca293578982a8c4b64f51b035 BRICKSTORM | N/A | 45313a6745803a7f57ff35f5397fdf117eaec008a76417e6e2ac8a6280f7d830"
+    }
+  ]
+}

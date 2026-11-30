@@ -86,6 +86,29 @@ Practical implication:
   - actor `distinct_from` another actor
   - actor `abuses_service` legitimate service
 
+`preferred_article_extractions` (view)
+
+- an article can hold several extractions, one per pipeline run
+- this view picks exactly one per article by pipeline priority, then recency
+- analytics and published counts read through this view
+- candidate pipelines (`*_candidate_*`) never count; rows go live only through the daily run or an explicit promotion
+
+`daily_runs`, `daily_source_state`, `daily_article_queue`, `daily_extraction_attempts`, `daily_release_receipts`
+
+- the daily ingestion job's bookkeeping: each run, each source's health, every discovered article as it moves from discovered to fetched, extracted and accepted (or quarantined), each extraction attempt's token use, and each published release
+
+`actor_identity_claims`
+
+- graded evidence that two threat-actor entities are or are not the same group
+- sources are curated aliases, vendor naming tables, and quoted article statements
+- `claim_type` is `same_as`, `overlaps_with`, `distinct_from`, or `unsupported`
+- `decision` records what clustering did with the claim: `merged`, `needs_corroboration`, `blocked_by_distinct`, or `not_identity`
+
+`actor_clusters`
+
+- maps every `threat_actor` entity to its cross-vendor identity cluster
+- rebuilt from `actor_identity_claims`; an actor with no accepted claim maps to itself
+
 ## Provenance Rules
 
 The schema includes a `provenance` field with three intended values:

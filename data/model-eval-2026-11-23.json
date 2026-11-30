@@ -1,0 +1,101 @@
+{
+ "source": "OPTIC extraction eval (evals/extraction in the application repo), runs final-a and final-b, rescored 2026-11-29 with evals/extraction/score.py against the current reviewed answer key. Score is artF1: per-article F1 averaged over actors, software, CVEs, victim countries and ATT&CK techniques. Held out = the 24 articles never used to tune the pipeline. Cost = the run's token counts at list prices, scaled to 1,710 articles.",
+ "articles": 36,
+ "held_out": 24,
+ "models": [
+  {
+   "id": "glm",
+   "name": "GLM 5.3 Flash",
+   "setup": "technique pass",
+   "used": true,
+   "runs": [
+    {
+     "run": "A",
+     "all": 88.4,
+     "held_out": 87.1,
+     "cost": 2.14,
+     "failed": 0
+    },
+    {
+     "run": "B",
+     "all": 88.4,
+     "held_out": 88.0,
+     "cost": 2.61,
+     "failed": 0
+    }
+   ]
+  },
+  {
+   "id": "haiku",
+   "name": "Claude Haiku 5.5",
+   "setup": "technique, actor-role and software passes",
+   "used": false,
+   "runs": [
+    {
+     "run": "A",
+     "all": 90.2,
+     "held_out": 86.7,
+     "cost": 14.02,
+     "failed": 2
+    },
+    {
+     "run": "B",
+     "all": 89.4,
+     "held_out": 88.0,
+     "cost": 16.56,
+     "failed": 0
+    }
+   ]
+  }
+ ],
+ "tuning_set_same_pipeline": {
+  "note": "12 tuning articles, technique pass on both models, same current key: repeat runs of one setup differ by more than the two models do.",
+  "glm": [
+   91.4,
+   87.6
+  ],
+  "haiku": [
+   85.7,
+   91.8
+  ]
+ },
+ "previous_model": {
+  "name": "gpt-4o-mini",
+  "all_first_12": 72.5
+ },
+ "sonnet_link_pass": {
+  "source": "docs/sonnet_link_pass_and_pdf_lane_2026_11_28.md in the application repo; added relationships measured 2026-11-29 against the archived pre-Sonnet rows (*_pre_sonnetlp_20261128).",
+  "date": "2026-11-28",
+  "model": "Claude Sonnet (the sonnet alias in Claude Code; the exact version was not logged)",
+  "test_reports": 49,
+  "missed_links": 46,
+  "found_links": 135,
+  "setups": [
+   {
+    "name": "GLM 5.3 Flash (stored result)",
+    "missed_recovered": 1,
+    "found_kept": 102,
+    "usd_per_report": 0.002
+   },
+   {
+    "name": "GLM 5.3 Flash with the Sonnet link pass (used)",
+    "missed_recovered": 15,
+    "found_kept": 116,
+    "usd_per_report": 0.12
+   },
+   {
+    "name": "Full Sonnet extraction",
+    "missed_recovered": 21,
+    "found_kept": 109,
+    "usd_per_report": 0.8
+   }
+  ],
+  "added_relationships": 2995,
+  "precision_sample": {
+   "supported": 53,
+   "of": 60,
+   "judge": "Sonnet"
+  },
+  "corpus_list_usd": 295
+ }
+}

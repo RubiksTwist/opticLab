@@ -1,0 +1,20 @@
+{
+  "page": "pakistan.html",
+  "comment": "Matched on 2026-11-30. These are the nine core sources in the page's source list, all in optic.articles. The Unit 42 registry holds no indicators. The six context articles (TEMP.Zagros 2018, MuddyWater 2022, CoralRaider x2, postal phishing 2025, Phantom Taurus 2025) are left out on purpose. They describe other actors that target Pakistan, and their 616 indicator mentions, 438 of them TEMP.Zagros domains, would outnumber the Pakistan-linked ones in a lookup that has no column to tell them apart.",
+  "reports": [
+    {"url": "https://blog.talosintelligence.com/transparent-tribe-infra-and-targeting/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/operation-armor-piercer/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/crimeware-targets-afghanistan-india/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/whats-with-shared-vba-code/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/transparent-tribe-new-campaign/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/transparent-tribe-targets-education/", "cited_in": "source list"},
+    {"url": "https://blog.talosintelligence.com/xlling-in-excel-malicious-add-ins/", "cited_in": "source list, caveat source"},
+    {"url": "https://blog.talosintelligence.com/cosmic-leopard/", "cited_in": "source list"},
+    {"url": "https://unit42.paloaltonetworks.com/threat-actor-groups-tracked-by-palo-alto-networks-unit-42/", "cited_in": "source list"}
+  ],
+  "notes": [
+    "Some domains in the table belong to legitimate organizations that the reports name. Talos calls <code>geo[.]tv</code> a legitimate Pakistani news website that the attackers typo-squatted. Talos also says the attackers used an image hosted on <code>samaa[.]tv</code>, a Pakistani news channel, as a decoy. It gives <code>claws[.]in</code> as the legitimate domain of CLAWS, and <code>zainhosting[.]com</code> as a hosting provider's front for its legitimate business. Don't alert on these four.",
+    "Talos says the attackers compromised <code>apsdigicamp[.]com</code>, the Army Public Schools of India site, <code>dsoipalamvihar[.]co[.]in</code>, the Defence Services Officers' Institute site, and <code>iiaonline[.]in</code>, the Indian Industries Association site, to host malware. Check the full URL path of a hit on one of these before you treat it as an intrusion.",
+    "Talos's XLL report supplies 12 indicators. This article uses that report only as a caveat source. That report covers Excel add-ins used by commodity malware such as Dridex and FormBook and by groups such as APT10 and Donot, which targets Pakistan. It names no Pakistan-linked operator."
+  ]
+}

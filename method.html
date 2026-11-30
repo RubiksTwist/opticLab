@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How OPTIC extracts and checks vendor reports</title>
+<meta name="description" content="How OPTIC turns vendor threat reports into a structured, source-quoted database: the model, the extraction passes, and the checks.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How OPTIC extracts and checks vendor reports">
+<meta property="og:description" content="OPTIC stores a finding only after a model extracts it and code checks it against the report.">
+<meta property="og:image" content="https://opticlab.net/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="canonical" href="https://opticlab.net/method.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/site/doc.css">
+<style>
+  /* a narrow phone: the score axis is too short for four ticks, so it keeps 80 and 90 */
+  @media (max-width: 379px) { .me-ticks .me-tick:nth-child(even) { display: none; } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="./"><span class="mark" data-mark="dots" aria-hidden="true"></span>OPTIC</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="benchmark.html">Benchmark</a></div>
+      <div class="nav__item"><a class="nav__link" href="method.html" aria-current="page">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#corpus">Corpus</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#analysis">Analysis</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="doc">
+  <div class="wrap">
+    <header class="doc-head">
+      <h1>How OPTIC is built</h1>
+      <p class="lede">OPTIC reads threat reports published by six security vendors and stores what they say in a database. It records the actors, the malware and tools they used, who they targeted, the ATT&amp;CK techniques, and how those connect. A language model does the reading. Code checks every answer against the report text before anything is stored. Every stored finding keeps the sentence it came from.</p>
+    </header>
+
+    <dl class="figs">
+      <div><dt>Extraction models</dt><dd><span class="fig">GLM 5.3 Flash</span><span class="sub">It made 3,621 of the 3,637 current extractions. The other 16 are hand-built source packs. Claude Sonnet then made two passes over the corpus: a link pass that added about 3,000 links, and a check that removed 22,735 inferred ATT&amp;CK mappings.</span></dd></div>
+      <div><dt>Last full run</dt><dd><span class="fig">Nov 23 to 28, 2026</span><span class="sub">The whole corpus was re-extracted with the current pipeline.</span></dd></div>
+      <div><dt>Model calls per report</dt><dd><span class="fig">5 or more</span><span class="sub">A main read, a technique pass per section, a link pass, and two checking votes.</span></dd></div>
+      <div><dt>Findings with a quote</dt><dd><span class="fig">99.99%</span><span class="sub">164,704 of 164,721 findings keep their source sentence.</span></dd></div>
+    </dl>
+
+    <section class="block" aria-labelledby="steps-h" style="margin-top: var(--s-9)">
+      <div class="block-head">
+        <h2 id="steps-h">From a vendor post to database rows</h2>
+        <p>Each step is either code, which gives the same result every time, or a model call, which reads the text. Model output never reaches the database without a code check after it.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Collect the report</h3><span class="kind">Code</span>
+          <p>OPTIC crawls each vendor's research blog through its listings, category pages, or publishing API. PDF reports load as page ranges. OPTIC keeps the full text, title, publication date, and URL. OPTIC cuts long reports at 120,000 characters.</p>
+        </li>
+        <li>
+          <h3>Pattern pass</h3><span class="kind">Code</span>
+          <p>Before any model runs, pattern matching finds what can be found exactly: ATT&amp;CK technique IDs, CVE numbers, IP addresses, file hashes, domains, and known actor, malware, and tool names. These hits go to the model as hints. They also count as found in the text.</p>
+        </li>
+        <li>
+          <h3>Main read</h3><span class="kind kind--model">Model</span>
+          <p>GLM 5.3 Flash reads the report and returns structured JSON with actors and their role in the report, malware and tools, victim sectors and countries, techniques, and relationships such as "actor uses malware". The prompt asks the model for a quote from the report for every item. The model also classifies the post. Of the 3,621 posts it read, 3,116 are threat reports and 505 are defensive guidance, product news, or other. Non-reports keep no actors or victims.</p>
+        </li>
+        <li>
+          <h3>Technique pass</h3><span class="kind kind--model">Model</span>
+          <p>The report is split into sections of about 6,000 characters. For each section, a keyword search over ATT&amp;CK picks 40 candidate techniques. The model then maps the attacker behavior it sees to those candidates. On the extraction eval, this raised technique F1 from about 71 to 79.</p>
+          <p>Most of these mappings are inferred. The quote describes the behavior but does not name the technique. In a hand-graded sample of 80, 41% were correct. On 29 November 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes and rejected 22,768. OPTIC removed 22,735 of them. It kept the other 33, which belong to the 16 source packs that people built by hand. On the same 80, the check kept 31 of 33 correct mappings and removed 38 of 42 wrong ones. Across two runs, 83 to 86% of the mappings that remain are correct. The grader was Claude Opus, so the sample may overstate how well Sonnet did. The daily pipeline does not run this check on new reports yet. A GLM 5.3 Flash version of the check removed 21 of the 42 wrong mappings on the same sample, and 57% of the mappings it kept were correct.</p>
+        </li>
+        <li>
+          <h3>Link pass</h3><span class="kind kind--model">Model</span>
+          <p>One more call lists only sentences in which a named actor uses named software or exploits a CVE. The main read misses many of these in sentences that list several tools. The pass keeps a link only when the report names the actor and the quote names the software. In a blind check of 220 links from 68 reports, 90% were supported. On Nov 28, 2026, the same pass ran again over every threat report with Claude Sonnet. Sonnet finds more of the links that GLM 5.3 Flash misses. It added about 3,000 links, about 9% of all relationships.</p>
+        </li>
+        <li>
+          <h3>Grounding gates</h3><span class="kind">Code</span>
+          <p>Every name the model returns must appear in the report, spelled as the report spells it. Quotes from the technique and link passes must be real report text at least 12 words long. The gates remove lures, placeholders, unnamed software, and links to software that was dropped. They check technique IDs against the current ATT&amp;CK catalog. Deprecated and revoked IDs map to their current entries. Unknown IDs with no name are dropped.</p>
+        </li>
+        <li>
+          <h3>Relationship check</h3><span class="kind kind--model">Model</span>
+          <p>Two separate calls ask the model whether the report states each relationship as written. OPTIC drops a relationship only when both votes reject it. On the relationship benchmark, this raised precision from about 70% to 84%. It wrongly rejected 1 of 122 known-good claims.</p>
+        </li>
+        <li>
+          <h3>Vendor rules and fail-closed saving</h3><span class="kind">Code</span>
+          <p>A normalizer for each vendor handles its naming habits and page layout. For example, it keeps actors that a report only mentions in passing out of the report's subject list. If any model call fails, the whole extraction fails. OPTIC never stores a half-finished extraction.</p>
+        </li>
+        <li>
+          <h3>Load and resolve names</h3><span class="kind">Code</span>
+          <p>Findings load into PostgreSQL as mentions and relationships, each with its quote, a provenance label, and a confidence. Names resolve to shared entities through ATT&amp;CK, MISP Galaxy, and vendor naming tables. Actors that different vendors track under different names join a cross-vendor cluster only when a curated alias or a quoted statement supports it. A quoted "distinct from" statement blocks the merge.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="record-h">
+      <div class="block-head">
+        <h2 id="record-h">One stored finding</h2>
+        <p>A relationship as OPTIC stores it, from a Sophos report.</p>
+      </div>
+      <div class="record">
+        <blockquote>"For example, the GOLD LEAPFROG threat group abused VPN credentials in an early 2025 attack that culminated in the deployment of SafePay ransomware."</blockquote>
+        <dl>
+          <dt>Claim</dt><dd>Gold Leapfrog <strong>uses</strong> SafePay ransomware</dd>
+          <dt>Provenance</dt><dd>explicit, stated in the text</dd>
+          <dt>Confidence</dt><dd>0.75</dd>
+          <dt>Report</dt><dd>Sophos, Threat Intelligence Executive Report, Volume 2025, Number 5, October 17, 2025</dd>
+          <dt>Source</dt><dd><a class="link" href="https://www.sophos.com/en-us/blog/threat-intelligence-executive-report-volume-2025-number-5">Read the report</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="model-h">
+      <div class="block-head">
+        <h2 id="model-h">Why GLM 5.3 Flash</h2>
+      </div>
+      <!-- model-eval:start -->
+      <p>Two models were run against a reviewed answer key of 36 articles, six from each vendor. For each article, reviewers listed every actor, piece of software, CVE, victim country, and technique it supports. The score is the F1 per article, averaged across those five categories. Held out means the 24 articles never used to tune the pipeline.</p>
+      <div class="me">
+        <div class="me-chart">
+          <h3>Extraction score</h3>
+          <div class="me-legend"><span><i class="me-key me-glm"></i>GLM 5.3 Flash</span><span><i class="me-key me-haiku"></i>Claude Haiku 5.5</span><span>One dot per run</span></div>
+          <div class="me-row me-axis"><span></span><div class="me-track me-ticks"><span class="me-tick" style="left:0.00%">80</span><span class="me-tick" style="left:33.33%">85</span><span class="me-tick" style="left:66.67%">90</span><span class="me-tick" style="left:100.00%">95</span></div><span></span></div>
+          <p class="me-sub">All 36 articles</p>
+          <div class="me-row"><span class="me-name">GLM 5.3 Flash</span><div class="me-track"><span class="me-dot me-glm" style="left:56.00%" title="GLM 5.3 Flash, run A: 88.4"></span><span class="me-dot me-glm" style="left:56.00%" title="GLM 5.3 Flash, run B: 88.4"></span></div><span class="me-val">88.4, 88.4</span></div><div class="me-row"><span class="me-name">Claude Haiku 5.5</span><div class="me-track"><span class="me-dot me-haiku" style="left:68.00%" title="Claude Haiku 5.5, run A: 90.2"></span><span class="me-dot me-haiku" style="left:62.67%" title="Claude Haiku 5.5, run B: 89.4"></span></div><span class="me-val">90.2, 89.4</span></div>
+          <p class="me-sub">24 held-out articles</p>
+          <div class="me-row"><span class="me-name">GLM 5.3 Flash</span><div class="me-track"><span class="me-dot me-glm" style="left:47.33%" title="GLM 5.3 Flash, run A: 87.1"></span><span class="me-dot me-glm" style="left:53.33%" title="GLM 5.3 Flash, run B: 88.0"></span></div><span class="me-val">87.1, 88.0</span></div><div class="me-row"><span class="me-name">Claude Haiku 5.5</span><div class="me-track"><span class="me-dot me-haiku" style="left:44.67%" title="Claude Haiku 5.5, run A: 86.7"></span><span class="me-dot me-haiku" style="left:53.33%" title="Claude Haiku 5.5, run B: 88.0"></span></div><span class="me-val">86.7, 88.0</span></div>
+        </div>
+        <div class="me-chart">
+          <h3>Estimated cost for 1,710 articles</h3>
+          <div class="me-legend"><span>Run B, at list prices</span></div>
+          <div class="me-row"><span class="me-name">GLM 5.3 Flash</span><div class="me-track me-bars"><span class="me-bar me-glm" style="width:14.50%" title="GLM 5.3 Flash, run B: about $2.61"></span></div><span class="me-val">$2.61</span></div><div class="me-row"><span class="me-name">Claude Haiku 5.5</span><div class="me-track me-bars"><span class="me-bar me-haiku" style="width:92.00%" title="Claude Haiku 5.5, run B: about $16.56"></span></div><span class="me-val">$16.56</span></div>
+        </div>
+      </div>
+      <p>In the clean run, Claude Haiku 5.5 scored 89.4 to GLM 5.3 Flash's 88.4 on all 36 articles. The two tied at 88.0 on the held-out articles. Claude Haiku 5.5 cost about 6 times as much. The gap between the models is smaller than the gap between repeat runs. On the 12 tuning articles, with the same technique pass on both, two runs of the same Haiku setup scored 85.7 and 91.8. So OPTIC uses GLM 5.3 Flash, which gives about the same extraction quality for about a sixth of the price.</p>
+      <h3 class="me-h">A bigger model found more actor-to-software links</h3>
+      <p>GLM 5.3 Flash was weakest at naming which actor used which tool. The test used 49 reports that MITRE ATT&amp;CK cites for actor-to-software links. It scored each setup against the 46 links OPTIC was missing and the 135 it already had.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setup</th><th class="num">Missing links found</th><th class="num">Known links kept</th><th class="num">Cost per report</th></tr></thead>
+          <tbody><tr><td>GLM 5.3 Flash (stored result)</td><td class="num">1 of 46</td><td class="num">102 of 135</td><td class="num">$0.002</td></tr><tr class="chosen"><td>GLM 5.3 Flash with the Sonnet link pass (used)</td><td class="num">15 of 46</td><td class="num">116 of 135</td><td class="num">$0.120</td></tr><tr><td>Full Sonnet extraction</td><td class="num">21 of 46</td><td class="num">109 of 135</td><td class="num">$0.800</td></tr></tbody>
+        </table>
+      </div>
+      <p>A full Sonnet extraction found the most. The Sonnet link pass got most of that gain for about a seventh of the price. It found 15 of the missing links against 21, at $0.12 a report against $0.80. So only the link pass ran on the corpus, on 28 November 2026. It added 2,995 links. In a sample of 60, 53 were supported. That judge was also Sonnet, so the sample may overstate how well the pass did. The pass cost about $295 at list price.</p>
+      <details>
+        <summary>Show every run</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setup</th><th>Run</th><th class="num">All 36</th><th class="num">Held out</th><th class="num">Cost, 1,710 articles</th></tr></thead>
+            <tbody><tr class="chosen"><td>GLM 5.3 Flash with technique pass (used)</td><td>A</td><td class="num">88.4</td><td class="num">87.1</td><td class="num">$2.14</td></tr><tr class="chosen"><td>GLM 5.3 Flash with technique pass (used)</td><td>B</td><td class="num">88.4</td><td class="num">88.0</td><td class="num">$2.61</td></tr><tr><td>Claude Haiku 5.5 with technique, actor-role and software passes</td><td>A</td><td class="num">90.2</td><td class="num">86.7</td><td class="num">$14.02</td></tr><tr><td>Claude Haiku 5.5 with technique, actor-role and software passes</td><td>B</td><td class="num">89.4</td><td class="num">88.0</td><td class="num">$16.56</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">Two articles in Haiku's run A failed on an API credit limit. That run is scored on the 34 articles it finished. Its cost is low for the same reason. Costs are each run's token counts at list prices. The extraction OPTIC used before this one, made with gpt-4o-mini, scored 72.5 on the first 12 articles of the same key.</p>
+      </details>
+      <!-- model-eval:end -->
+    </section>
+
+    <section class="block" aria-labelledby="labels-h">
+      <div class="block-head"><h2 id="labels-h">What the provenance labels mean</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Label</th><th>Meaning</th><th class="num">Findings</th></tr></thead>
+          <tbody>
+            <tr><td>explicit</td><td>Stated in the report, or an identifier printed in it</td><td class="num">115,329</td></tr>
+            <tr><td>derived</td><td>A fixed transformation of report evidence, such as a vendor normalizer or a known-name match</td><td class="num">17,218</td></tr>
+            <tr><td>inferred</td><td>A model judgment the quote supports but does not state, mostly ATT&amp;CK mappings of described behavior</td><td class="num">32,174</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="color: var(--ink); max-width: 68ch; line-height: 1.65">An inferred finding still carries a verbatim quote. The label tells you that the claim comes from interpreting that quote. Check the claim before you rely on it.</p>
+    </section>
+
+    <footer class="doc-foot">
+      <nav aria-label="Footer"><a href="./">OPTIC home</a><a href="benchmark.html">Benchmark</a><a href="https://github.com/RubiksTwist/opticLab">Project on GitHub</a><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></nav>
+      <p>OPTIC, Open Provenance Threat Intelligence Corpus. MIT License.</p>
+      <p>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</p>
+    </footer>
+  </div>
+</main>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

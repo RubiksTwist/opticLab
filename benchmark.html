@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A pre-registered benchmark of OPTIC against web search</title>
+<meta name="description" content="A pre-registered comparison of an agent using the OPTIC MCP tools against an agent using web search on the same threat-intelligence questions.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A pre-registered benchmark of OPTIC against web search">
+<meta property="og:description" content="Two agents answered the same 15 questions. A blind checker judged every citation. The page compares tokens, tool calls, supported links and precision.">
+<meta property="og:image" content="https://opticlab.net/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="canonical" href="https://opticlab.net/benchmark.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/site/doc.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="./"><span class="mark" data-mark="dots" aria-hidden="true"></span>OPTIC</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="benchmark.html" aria-current="page">Benchmark</a></div>
+      <div class="nav__item"><a class="nav__link" href="method.html">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#corpus">Corpus</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#analysis">Analysis</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="doc">
+  <div class="wrap">
+    <header class="doc-head">
+      <h1>The same research for less than half the tokens</h1>
+      <p class="lede">Two agents answered the same 15 questions about which threat actors use a given tool or malware family. One queried OPTIC through its MCP tools. The other searched and read the web. Both ran Claude Opus 5.5. Every answer cited a report. A separate checker judged each citation without knowing which side submitted it.</p>
+    </header>
+
+    <dl class="figs">
+      <div><dt>Total tokens</dt><dd><span class="fig">2.1× fewer</span><span class="sub">5.4M for OPTIC against 11.4M for web search</span></dd></div>
+      <div><dt>Tool calls</dt><dd><span class="fig">4.9× fewer</span><span class="sub">63 for OPTIC against 311 for web search</span></dd></div>
+      <div><dt>Supported links</dt><dd><span class="fig">+110</span><span class="sub">313 actor-to-tool links for OPTIC against 203 for web search</span></dd></div>
+      <div><dt>Precision</dt><dd><span class="fig">94.8%</span><span class="sub">Web search scored 92.7%. OPTIC scored 89.1% under the strictest reading.</span></dd></div>
+    </dl>
+
+    <section class="block" aria-labelledby="tokens-h" style="margin-top: var(--s-9)">
+      <div class="block-head">
+        <h2 id="tokens-h">OPTIC used fewer tokens in every round</h2>
+        <p>Total tokens each agent used to answer one round of three questions.</p>
+      </div>
+      <div class="legend"><span class="s-db"><i></i>OPTIC MCP, 5.4M in all</span><span class="s-web"><i></i>Web search, 11.4M in all</span></div>
+      <div class="cc"><div class="cc__plot"><svg class="cc__svg" aria-hidden="true" focusable="false"><line class="base" x1="8.0%" x2="100%" y1="100.00%" y2="100.00%"/><text x="0" y="100.00%" dy="0">0</text><line class="grid" x1="8.0%" x2="100%" y1="68.75%" y2="68.75%"/><text x="0" y="68.75%" dy="4">1M</text><line class="grid" x1="8.0%" x2="100%" y1="37.50%" y2="37.50%"/><text x="0" y="37.50%" dy="4">2M</text><line class="grid" x1="8.0%" x2="100%" y1="6.25%" y2="6.25%"/><text x="0" y="6.25%" dy="4">3M</text><svg x="8.00%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="59.06%" width="24" height="40.94%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="52.75%" width="24" height="47.25%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">1</text></svg><svg x="26.40%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="70.75%" width="24" height="29.25%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="37.51%" width="24" height="62.49%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">2</text></svg><svg x="44.80%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="69.84%" width="24" height="30.16%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="6.39%" width="24" height="93.61%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">3</text></svg><svg x="63.20%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="56.47%" width="24" height="43.53%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="22.53%" width="24" height="77.47%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">4</text></svg><svg x="81.60%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="75.00%" width="24" height="25.00%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="25.13%" width="24" height="74.87%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">5</text></svg></svg><div class="cc__hits"><span aria-hidden="true"></span><div class="cc__group" tabindex="0" role="img" data-tip="Round 1" data-rows="1,310,066;tokens, OPTIC MCP;db|1,511,882;tokens, web search;web" aria-label="Round 1: OPTIC MCP 1,310,066 tokens, web search 1,511,882 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 2" data-rows="936,051;tokens, OPTIC MCP;db|1,999,836;tokens, web search;web" aria-label="Round 2: OPTIC MCP 936,051 tokens, web search 1,999,836 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 3" data-rows="965,249;tokens, OPTIC MCP;db|2,995,454;tokens, web search;web" aria-label="Round 3: OPTIC MCP 965,249 tokens, web search 2,995,454 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 4" data-rows="1,392,942;tokens, OPTIC MCP;db|2,478,959;tokens, web search;web" aria-label="Round 4: OPTIC MCP 1,392,942 tokens, web search 2,478,959 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 5" data-rows="799,848;tokens, OPTIC MCP;db|2,395,850;tokens, web search;web" aria-label="Round 5: OPTIC MCP 799,848 tokens, web search 2,395,850 tokens"></div></div></div></div>
+    </section>
+
+    <section class="block" aria-labelledby="gap-h">
+      <div class="block-head">
+        <h2 id="gap-h">Most of the gap comes from re-reading pages</h2>
+        <p>The darker segment is fresh tokens: input, output, and cache writes. The lighter segment is cache reads, which are billed at a fraction of the fresh-input price. Web search pastes whole pages into its context and re-reads them on every later turn. Counting fresh tokens only, OPTIC used 15% fewer, 537,543 against 629,920.</p>
+      </div>
+      <div class="legend"><span class="s-db"><i></i>OPTIC fresh tokens</span><span class="s-web"><i></i>Web search fresh tokens</span><span class="s-cache"><i></i>Cache reads, both sides</span></div>
+      <div class="sb"><div class="sb__row" tabindex="0" role="img" data-tip="OPTIC MCP" data-rows="537,543;fresh tokens;db|4,866,613;cache-read tokens;cache" aria-label="OPTIC MCP: 537,543 fresh tokens and 4,866,613 cache-read tokens"><span class="sb__name">OPTIC MCP</span><span class="sb__track" aria-hidden="true"><span class="s-db" style="width:4.72%"></span><span class="s-cache" style="width:42.76%"></span></span><span class="sb__total">5.4M</span></div><div class="sb__row" tabindex="0" role="img" data-tip="Web search" data-rows="629,920;fresh tokens;web|10,752,061;cache-read tokens;cache" aria-label="Web search: 629,920 fresh tokens and 10,752,061 cache-read tokens"><span class="sb__name">Web search</span><span class="sb__track" aria-hidden="true"><span class="s-web" style="width:5.53%"></span><span class="s-cache" style="width:94.47%"></span></span><span class="sb__total">11.4M</span></div></div>
+    </section>
+
+    <section class="block pair" aria-label="Tool calls and supported links">
+      <div>
+        <div class="block-head">
+          <h2>About 5× fewer tool calls</h2>
+          <p>The prompt asked web search to stay near 60 calls per round. OPTIC needed 9 to 17.</p>
+        </div>
+        <div class="legend"><span class="s-db"><i></i>OPTIC MCP, 63 in all</span><span class="s-web"><i></i>Web search, 311 in all</span></div>
+        <div class="cc"><div class="cc__plot"><svg class="cc__svg" aria-hidden="true" focusable="false"><line class="base" x1="8.0%" x2="100%" y1="100.00%" y2="100.00%"/><text x="0" y="100.00%" dy="0">0</text><line class="grid" x1="8.0%" x2="100%" y1="71.43%" y2="71.43%"/><text x="0" y="71.43%" dy="4">20</text><line class="grid" x1="8.0%" x2="100%" y1="42.86%" y2="42.86%"/><text x="0" y="42.86%" dy="4">40</text><line class="grid" x1="8.0%" x2="100%" y1="14.29%" y2="14.29%"/><text x="0" y="14.29%" dy="4">60</text><svg x="8.00%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="75.71%" width="24" height="24.29%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="11.43%" width="24" height="88.57%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">1</text></svg><svg x="26.40%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="84.29%" width="24" height="15.71%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="12.86%" width="24" height="87.14%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">2</text></svg><svg x="44.80%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="84.29%" width="24" height="15.71%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="5.71%" width="24" height="94.29%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">3</text></svg><svg x="63.20%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="78.57%" width="24" height="21.43%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="15.71%" width="24" height="84.29%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">4</text></svg><svg x="81.60%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="87.14%" width="24" height="12.86%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="10.00%" width="24" height="90.00%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">5</text></svg></svg><div class="cc__hits"><span aria-hidden="true"></span><div class="cc__group" tabindex="0" role="img" data-tip="Round 1" data-rows="17;tool calls, OPTIC MCP;db|62;tool calls, web search;web" aria-label="Round 1: OPTIC MCP 17 tool calls, web search 62 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 2" data-rows="11;tool calls, OPTIC MCP;db|61;tool calls, web search;web" aria-label="Round 2: OPTIC MCP 11 tool calls, web search 61 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 3" data-rows="11;tool calls, OPTIC MCP;db|66;tool calls, web search;web" aria-label="Round 3: OPTIC MCP 11 tool calls, web search 66 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 4" data-rows="15;tool calls, OPTIC MCP;db|59;tool calls, web search;web" aria-label="Round 4: OPTIC MCP 15 tool calls, web search 59 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 5" data-rows="9;tool calls, OPTIC MCP;db|63;tool calls, web search;web" aria-label="Round 5: OPTIC MCP 9 tool calls, web search 63 tool calls"></div></div></div></div>
+      </div>
+      <div>
+        <div class="block-head">
+          <h2>More supported links in every round</h2>
+          <p>An actor-to-tool link counts when at least one cited report supports it.</p>
+        </div>
+        <div class="legend"><span class="s-db"><i></i>OPTIC MCP, 313 in all</span><span class="s-web"><i></i>Web search, 203 in all</span></div>
+        <div class="cc"><div class="cc__plot"><svg class="cc__svg" aria-hidden="true" focusable="false"><line class="base" x1="8.0%" x2="100%" y1="100.00%" y2="100.00%"/><text x="0" y="100.00%" dy="0">0</text><line class="grid" x1="8.0%" x2="100%" y1="75.00%" y2="75.00%"/><text x="0" y="75.00%" dy="4">20</text><line class="grid" x1="8.0%" x2="100%" y1="50.00%" y2="50.00%"/><text x="0" y="50.00%" dy="4">40</text><line class="grid" x1="8.0%" x2="100%" y1="25.00%" y2="25.00%"/><text x="0" y="25.00%" dy="4">60</text><line class="grid" x1="8.0%" x2="100%" y1="0.00%" y2="0.00%"/><text x="0" y="0.00%" dy="4">80</text><svg x="8.00%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="30.00%" width="24" height="70.00%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="47.50%" width="24" height="52.50%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">1</text></svg><svg x="26.40%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="26.25%" width="24" height="73.75%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="45.00%" width="24" height="55.00%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">2</text></svg><svg x="44.80%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="12.50%" width="24" height="87.50%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="45.00%" width="24" height="55.00%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">3</text></svg><svg x="63.20%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="36.25%" width="24" height="63.75%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="55.00%" width="24" height="45.00%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">4</text></svg><svg x="81.60%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="3.75%" width="24" height="96.25%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="53.75%" width="24" height="46.25%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">5</text></svg></svg><div class="cc__hits"><span aria-hidden="true"></span><div class="cc__group" tabindex="0" role="img" data-tip="Round 1" data-rows="56;supported links, OPTIC MCP;db|42;supported links, web search;web" aria-label="Round 1: OPTIC MCP 56 supported links, web search 42 supported links"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 2" data-rows="59;supported links, OPTIC MCP;db|44;supported links, web search;web" aria-label="Round 2: OPTIC MCP 59 supported links, web search 44 supported links"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 3" data-rows="70;supported links, OPTIC MCP;db|44;supported links, web search;web" aria-label="Round 3: OPTIC MCP 70 supported links, web search 44 supported links"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 4" data-rows="51;supported links, OPTIC MCP;db|36;supported links, web search;web" aria-label="Round 4: OPTIC MCP 51 supported links, web search 36 supported links"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 5" data-rows="77;supported links, OPTIC MCP;db|37;supported links, web search;web" aria-label="Round 5: OPTIC MCP 77 supported links, web search 37 supported links"></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="overlap-h">
+      <div class="block-head">
+        <h2 id="overlap-h">OPTIC found most of what web search found, plus 160 links that web search missed</h2>
+        <p>All the actor-to-tool links either side supported, by who found them.</p>
+      </div>
+      <div class="seg" role="img" aria-label="Supported links: 160 found only by OPTIC, 153 by both, 50 only by web search"><span class="s-db" style="--v:160" tabindex="0" data-tip="Found only by OPTIC" data-rows="160;links;db">160</span><span class="s-both" style="--v:153" tabindex="0" data-tip="Found by both" data-rows="153;links;both">153</span><span class="s-web" style="--v:50" tabindex="0" data-tip="Found only by web search" data-rows="50;links;web">50</span></div><div class="legend"><span class="s-db"><i></i>Only OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only web search</span></div>
+    </section>
+
+    <section class="block" aria-labelledby="limits-h">
+      <div class="block-head"><h2 id="limits-h">What this does and does not show</h2></div>
+      <ul class="list">
+        <li>The task is narrow. Each question asks which actors use a given tool or malware family. Eleven questions were about ATT&amp;CK tools and four about malware. One question, certutil, accounts for 27 of the 110-link lead.</li>
+        <li>Each round ran once per side. Five rounds with different questions do not measure how much a single run varies.</li>
+        <li>OPTIC was slower. It took 37 minutes of wall time in total, against 29 minutes for web search.</li>
+        <li>Token counts cover answering only. They leave out building and maintaining OPTIC, so this is not a total-cost comparison.</li>
+        <li>The strictest reading treats every Sophos threat-profile citation as unsupported. OPTIC's precision then drops to 89.1%, below web search's 92.7%. OPTIC still finds more supported links.</li>
+        <li>The study was pre-registered. The alias merges for rounds 2 to 5 were finalized after some verdicts existed. That order broke the registered protocol. The merges cut OPTIC's lead by 16 links, so the deviation did not favor OPTIC.</li>
+      </ul>
+      <details class="data" id="table">
+        <summary>Show the data table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Round</th><th>Questions</th><th class="num">OPTIC tokens</th><th class="num">Web tokens</th><th class="num">OPTIC calls</th><th class="num">Web calls</th><th class="num">OPTIC supported</th><th class="num">Web supported</th></tr></thead>
+            <tbody><tr><td>1</td><td>Q51, Q52, Q53</td><td class="n">1,310,066</td><td class="n">1,511,882</td><td class="n">17</td><td class="n">62</td><td class="n">56</td><td class="n">42</td></tr><tr><td>2</td><td>Q54, Q55, Q56</td><td class="n">936,051</td><td class="n">1,999,836</td><td class="n">11</td><td class="n">61</td><td class="n">59</td><td class="n">44</td></tr><tr><td>3</td><td>Q57, Q58, Q59</td><td class="n">965,249</td><td class="n">2,995,454</td><td class="n">11</td><td class="n">66</td><td class="n">70</td><td class="n">44</td></tr><tr><td>4</td><td>Q60, Q61, Q62</td><td class="n">1,392,942</td><td class="n">2,478,959</td><td class="n">15</td><td class="n">59</td><td class="n">51</td><td class="n">36</td></tr><tr><td>5</td><td>Q63, Q64, Q65</td><td class="n">799,848</td><td class="n">2,395,850</td><td class="n">9</td><td class="n">63</td><td class="n">77</td><td class="n">37</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">OPTIC submitted 330 links and web search submitted 219. Cache reads were 93% of all tokens on both sides combined.</p>
+      </details>
+    </section>
+
+    <footer class="doc-foot">
+      <nav aria-label="Footer"><a href="./">OPTIC home</a><a href="method.html">Method</a><a href="https://github.com/RubiksTwist/opticLab">Project on GitHub</a><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></nav>
+      <p>OPTIC, Open Provenance Threat Intelligence Corpus. MIT License.</p>
+      <p>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</p>
+    </footer>
+  </div>
+</main>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/site/charts.js"></script>
+</body>
+</html>

@@ -13,6 +13,62 @@ create extension if not exists pg_trgm;
 
 create schema if not exists optic;
 
+-- BEGIN DAILY INGESTION SCHEMA
+create table if not exists optic.daily_runs (
+    run_id uuid primary key,
+    started_at timestamptz not null default now(),
+    completed_at timestamptz,
+    report_json jsonb not null default '{}'::jsonb
+);
+create table if not exists optic.daily_source_state (
+    source_name text primary key,
+    bootstrapped_at timestamptz,
+    last_checked_at timestamptz,
+    health_json jsonb not null default '{}'::jsonb
+);
+create table if not exists optic.daily_release_receipts (
+    release_id text primary key,
+    article_ids uuid[] not null,
+    created_at timestamptz not null default now(),
+    published_at timestamptz,
+    receipt_json jsonb not null default '{}'::jsonb
+);
+create table if not exists optic.daily_article_queue (
+    source_url text primary key,
+    source_name text not null,
+    stage text not null default 'discovered'
+        check (stage in ('discovered','fetched','extracted','accepted','baseline','quarantined')),
+    candidate_json jsonb not null,
+    first_seen_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    attempts integer not null default 0,
+    retry_at timestamptz,
+    last_error text,
+    fetched_path text,
+    fetched_sha256 text,
+    extraction_path text,
+    extraction_sha256 text,
+    article_id uuid,
+    extraction_id uuid,
+    accepted_at timestamptz,
+    release_id text references optic.daily_release_receipts(release_id),
+    published_at timestamptz
+);
+create index if not exists daily_article_queue_pending_idx
+    on optic.daily_article_queue(stage,retry_at,first_seen_at);
+create table if not exists optic.daily_extraction_attempts (
+    attempt_id uuid primary key,
+    source_url text not null,
+    attempted_at timestamptz not null default now(),
+    completed_at timestamptz,
+    usage_json jsonb not null default '{}'::jsonb
+);
+alter table optic.daily_extraction_attempts add column if not exists completed_at timestamptz;
+alter table optic.daily_extraction_attempts add column if not exists usage_json jsonb not null default '{}'::jsonb;
+create index if not exists daily_extraction_attempts_day_idx
+    on optic.daily_extraction_attempts(attempted_at);
+-- END DAILY INGESTION SCHEMA
+
 create or replace function optic.set_updated_at()
 returns trigger
 language plpgsql
@@ -636,6 +692,7 @@ select distinct on (article_id)
     created_at,
     relationship_rule_version
 from optic.article_extractions
+where pipeline_name not like '%\_candidate\_%'
 order by
     article_id,
     case pipeline_name
@@ -659,7 +716,7 @@ order by
     created_at desc;
 
 comment on view optic.preferred_article_extractions is
-'Operational analytics view: exactly one preferred extraction per article selected by pipeline priority, then recency.';
+'Operational analytics view: exactly one preferred extraction per article selected by pipeline priority, then recency. Candidate pipelines never count; rows go live only through the daily run or an explicit promotion.';
 
 drop view if exists optic.relationship_vendor_support;
 create view optic.relationship_vendor_support as
@@ -825,3 +882,43 @@ where btrim(r.source_quote) <> '';
 
 comment on view optic.quoted_relationship_evidence is
 'Evidence-first relationship view with direct quotes, source metadata, and extraction lineage, including unresolved canonical endpoints.';
+
+create table if not exists optic.actor_clusters (
+    entity_id uuid primary key references optic.entities(entity_id) on delete cascade,
+    cluster_entity_id uuid not null references optic.entities(entity_id) on delete cascade,
+    cluster_name text not null
+);
+
+create index if not exists idx_actor_clusters_cluster
+    on optic.actor_clusters (cluster_entity_id);
+
+comment on table optic.actor_clusters is
+'Every threat_actor entity mapped to its cross-vendor identity cluster. Rebuilt by `optic db actor-clusters`; singletons map to themselves.';
+
+create table if not exists optic.actor_identity_claims (
+    claim_id uuid primary key default gen_random_uuid(),
+    left_entity_id uuid not null references optic.entities(entity_id) on delete cascade,
+    right_entity_id uuid not null references optic.entities(entity_id) on delete cascade,
+    claim_type text not null,
+    source text not null,
+    article_id uuid references optic.articles(article_id) on delete cascade,
+    source_quote text not null default '',
+    authoritative boolean not null default false,
+    decision text not null,
+    created_at timestamptz not null default now(),
+    constraint actor_identity_claims_claim_type_check check (
+        claim_type in ('same_as', 'overlaps_with', 'distinct_from', 'unsupported')
+    ),
+    constraint actor_identity_claims_decision_check check (
+        decision in ('merged', 'needs_corroboration', 'blocked_by_distinct', 'not_identity')
+    )
+);
+
+create index if not exists idx_actor_identity_claims_left
+    on optic.actor_identity_claims (left_entity_id);
+
+create index if not exists idx_actor_identity_claims_right
+    on optic.actor_identity_claims (right_entity_id);
+
+comment on table optic.actor_identity_claims is
+'Graded actor-to-actor identity evidence (curated aliases and quoted article statements) with the clustering decision each claim received.';

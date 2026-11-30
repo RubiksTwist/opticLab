@@ -1,0 +1,179 @@
+{
+ "source": "OPTIC pooled eval, pre-registered 2026-11-28, five rounds, 15 questions",
+ "model": "claude-opus-5-5",
+ "rounds": [
+  {
+   "round": 1,
+   "questions": [
+    "Q51",
+    "Q52",
+    "Q53"
+   ],
+   "supported": {
+    "db": 56,
+    "web": 42
+   },
+   "submitted": {
+    "db": 60,
+    "web": 48
+   },
+   "cost": {
+    "db": {
+     "tool_calls": 17,
+     "all_tokens": 1310066,
+     "cache_read_tokens": 1172761,
+     "fresh_tokens": 137305,
+     "wall_seconds": 508.06
+    },
+    "web": {
+     "tool_calls": 62,
+     "all_tokens": 1511882,
+     "cache_read_tokens": 1392534,
+     "fresh_tokens": 119348,
+     "wall_seconds": 271.174
+    }
+   }
+  },
+  {
+   "round": 2,
+   "questions": [
+    "Q54",
+    "Q55",
+    "Q56"
+   ],
+   "supported": {
+    "db": 59,
+    "web": 44
+   },
+   "submitted": {
+    "db": 64,
+    "web": 47
+   },
+   "cost": {
+    "db": {
+     "tool_calls": 11,
+     "all_tokens": 936051,
+     "cache_read_tokens": 849288,
+     "fresh_tokens": 86763,
+     "wall_seconds": 367.143
+    },
+    "web": {
+     "tool_calls": 61,
+     "all_tokens": 1999836,
+     "cache_read_tokens": 1876111,
+     "fresh_tokens": 123725,
+     "wall_seconds": 351.747
+    }
+   }
+  },
+  {
+   "round": 3,
+   "questions": [
+    "Q57",
+    "Q58",
+    "Q59"
+   ],
+   "supported": {
+    "db": 70,
+    "web": 44
+   },
+   "submitted": {
+    "db": 73,
+    "web": 49
+   },
+   "cost": {
+    "db": {
+     "tool_calls": 11,
+     "all_tokens": 965249,
+     "cache_read_tokens": 872942,
+     "fresh_tokens": 92307,
+     "wall_seconds": 397.126
+    },
+    "web": {
+     "tool_calls": 66,
+     "all_tokens": 2995454,
+     "cache_read_tokens": 2867022,
+     "fresh_tokens": 128432,
+     "wall_seconds": 411.776
+    }
+   }
+  },
+  {
+   "round": 4,
+   "questions": [
+    "Q60",
+    "Q61",
+    "Q62"
+   ],
+   "supported": {
+    "db": 51,
+    "web": 36
+   },
+   "submitted": {
+    "db": 53,
+    "web": 37
+   },
+   "cost": {
+    "db": {
+     "tool_calls": 15,
+     "all_tokens": 1392942,
+     "cache_read_tokens": 1275682,
+     "fresh_tokens": 117260,
+     "wall_seconds": 488.801
+    },
+    "web": {
+     "tool_calls": 59,
+     "all_tokens": 2478959,
+     "cache_read_tokens": 2360923,
+     "fresh_tokens": 118036,
+     "wall_seconds": 322.195
+    }
+   }
+  },
+  {
+   "round": 5,
+   "questions": [
+    "Q63",
+    "Q64",
+    "Q65"
+   ],
+   "supported": {
+    "db": 77,
+    "web": 37
+   },
+   "submitted": {
+    "db": 80,
+    "web": 38
+   },
+   "cost": {
+    "db": {
+     "tool_calls": 9,
+     "all_tokens": 799848,
+     "cache_read_tokens": 695940,
+     "fresh_tokens": 103908,
+     "wall_seconds": 443.401
+    },
+    "web": {
+     "tool_calls": 63,
+     "all_tokens": 2395850,
+     "cache_read_tokens": 2255471,
+     "fresh_tokens": 140379,
+     "wall_seconds": 365.043
+    }
+   }
+  }
+ ],
+ "overlap": {
+  "db_only": 160,
+  "both": 153,
+  "web_only": 50
+ },
+ "precision": {
+  "db": 0.9484848484848485,
+  "web": 0.9269406392694064
+ },
+ "precision_profiles_unsupported": {
+  "db": 0.8909090909090909,
+  "web": 0.9269406392694064
+ }
+}

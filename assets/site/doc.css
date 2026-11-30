@@ -1,0 +1,135 @@
+/* OPTIC sub-pages (benchmark.html, method.html): the index's system (system.css tokens, the nav, the
+   footer) with a reading layout. Long pages here flow by content; only index.html is one section a screen. */
+:root {
+  --p-bg: #f6f7f5; --p-surface: #eceeea; --p-ink: #182126; --p-muted: #475359;
+  --p-accent: #295a6f; --p-accent-ink: #f6f7f5; --p-action: #295a6f; --p-action-ink: #f6f7f5;
+  --p-inv-bg: #182126; --p-inv-surface: #252d32; --p-inv-ink: #f6f7f5; --p-inv-muted: #999e9f;
+  --p-inv-accent: #f6f7f5; --p-inv-accent-ink: #182126; --p-inv-action: #f6f7f5; --p-inv-action-ink: #182126;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400; --display-tracking: -0.035em; --display-tracking-xl: -0.042em; --ly-scale: 0.98;
+  --c-db: #1f6fa3; --c-web: #c47a14; --c-both: #3d9a6a; --c-cache: #bcc3c0;
+}
+
+/* the reading layout: a head, then blocks parted by space; no section is screen-sized */
+.doc { padding-top: calc(var(--nav) + var(--s-9)); }
+.doc-head { display: grid; gap: var(--s-5); padding-bottom: var(--s-9); }
+.doc-head h1 { font: var(--display-weight) clamp(40px, 5vw, 64px)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 18ch; margin: 0; }
+.doc-head .lede { font-size: var(--t-lead); line-height: 1.55; max-width: 62ch; margin: 0; }
+.block { padding-block: var(--s-9); border-top: 1px solid var(--line); }
+.block > h2, .block-head h2 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; max-width: 24ch; }
+.block-head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); max-width: 760px; }
+.block-head p, .block > p { margin: 0; max-width: 64ch; line-height: 1.65; }
+.block p + p { margin-top: var(--s-4); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8) var(--s-6); }
+.pair .block-head h2 { font-size: var(--t-h3); }
+@media (max-width: 1023px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* figures: plain ruled columns, no boxes */
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); margin: 0; }
+.figs > div { border-top: 1px solid var(--line-strong, var(--line)); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+.figs dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.figs dd { margin: 0; }
+.figs .fig { display: block; font: 500 clamp(32px, 3.4vw, 44px)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.figs .sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 1023px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* charts (the same marks as the index): one axis, hairline grid, 24px columns, a 2px gap, 4px data-end */
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.legend i { width: 12px; height: 12px; border-radius: 2px; background: var(--c); flex: none; }
+.s-db { --c: var(--c-db); } .s-web { --c: var(--c-web); } .s-both { --c: var(--c-both); } .s-cache { --c: var(--c-cache); }
+.cc { margin-top: var(--s-6); padding-bottom: 32px; }
+.cc__plot { position: relative; height: 260px; }
+.cc__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cc__svg .b-db { fill: var(--c-db); } .cc__svg .b-web { fill: var(--c-web); }
+.cc__svg line.grid { stroke: color-mix(in oklab, var(--ink) 10%, transparent); shape-rendering: crispEdges; }
+.cc__svg line.base { stroke: color-mix(in oklab, var(--ink) 35%, transparent); shape-rendering: crispEdges; }
+.cc__svg text { font: 400 13px var(--font-text); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.cc__svg text.xl { text-anchor: middle; }
+.cc__hits { position: absolute; inset: 0; display: grid; grid-template-columns: 8% repeat(5, minmax(0, 1fr)); }
+.cc__group { cursor: default; outline-offset: 2px; }
+.cc__group:hover, .cc__group:focus-visible { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+
+/* horizontal stacked bars (one whole per side) and the tall segmented bar */
+.sb { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+.sb__row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: var(--s-4); align-items: center; }
+.sb__name { font-size: 15px; }
+.sb__track { display: flex; gap: 2px; height: 28px; }
+.sb__track > span { background: var(--c); border-radius: 4px; min-width: 2px; }
+.sb__total { font-variant-numeric: tabular-nums; text-align: right; }
+.seg { display: flex; gap: 2px; height: 28px; margin-top: var(--s-6); }
+.seg > span { flex: var(--v) 1 0; background: var(--c); border-radius: 4px; color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; padding-left: 8px; font-variant-numeric: tabular-nums; }
+.seg > .s-web, .seg > .s-both { color: #182126; }
+@media (max-width: 639px) { .sb__row { grid-template-columns: minmax(0, 1fr) 56px; } .sb__name { grid-column: 1 / -1; } }
+
+.tip { position: absolute; z-index: 30; pointer-events: none; min-width: 190px; padding: 10px 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-sm);
+  font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px -12px rgb(0 0 0 / .5); }
+.tip p { margin: 0; display: flex; align-items: center; gap: 8px; } .tip p::before { content: ""; width: 12px; height: 2px; background: var(--c); flex: none; }
+.tip b { font-weight: 500; font-size: 14px; } .tip .tip__t { color: var(--p-inv-muted); } .tip .tip__t::before { display: none; }
+
+/* lists, tables, details */
+.list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); max-width: 70ch; line-height: 1.6; }
+.table-wrap { overflow-x: auto; margin-top: var(--s-5); }
+.doc table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.doc th, .doc td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc thead th { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.doc td.num, .doc th.num, .doc td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doc tr.chosen td { font-weight: 500; }
+details.data { margin-top: var(--s-6); }
+details.data > summary { cursor: pointer; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.note { color: var(--muted); font-size: 15px; margin-top: var(--s-4); }
+
+/* method: the steps as one ordered list (the order is the content), code or model marked in words */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 64px minmax(0, 1fr) 96px; gap: var(--s-2) var(--s-5); padding-block: var(--s-6); border-top: 1px solid var(--line); }
+.steps > li::before { content: counter(step); font: var(--display-weight) 28px/1 var(--font-display); color: var(--muted); }
+.steps h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0; }
+.steps p { margin: 0; grid-column: 2; max-width: 68ch; line-height: 1.65; }
+.steps .kind { grid-column: 3; grid-row: 1; justify-self: end; font-size: var(--t-label); font-weight: 500; padding: 4px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-strong, var(--line)); height: fit-content; }
+.steps .kind--model { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (max-width: 639px) { .steps > li { grid-template-columns: 40px minmax(0, 1fr); } .steps .kind { grid-column: 2; grid-row: auto; justify-self: start; } .steps p { grid-column: 1 / -1; } }
+
+.record { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: start; }
+.record blockquote { margin: 0; font: var(--display-weight) clamp(22px, 2.2vw, 30px)/1.35 var(--font-display); letter-spacing: -0.01em; }
+.record dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-3) var(--s-5); }
+.record dt { color: var(--muted); font-size: 15px; } .record dd { margin: 0; }
+@media (max-width: 1023px) { .record { grid-template-columns: minmax(0, 1fr); } }
+
+.doc-foot { padding-block: var(--s-8) var(--s-7); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); color: var(--muted); font-size: 14px; }
+.doc-foot nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+.doc-foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+.list { list-style: disc; }
+.list li::marker { color: var(--muted); }
+details.data > summary { list-style: revert; gap: var(--s-2); }
+details.data > summary::marker { color: var(--muted); }
+
+/* method.html: the model comparison (tools/build_model_chart.py). Scores are dots on an 80-95 axis, cost
+   is bars from $0. GLM 5.3 Flash in OPTIC's blue, the comparison model in grey; every value is printed. */
+.me { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; margin: 32px 0; align-items: start; }
+.me-sub { margin: 14px 0 0; font-size: 14px; color: var(--p-muted); }
+.me-chart h3 { margin: 0 0 8px; font: 500 17px/1.3 var(--font-text); letter-spacing: 0; }
+.me-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; font-size: 14px; color: var(--p-muted); }
+.me-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.me-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.me-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 96px; gap: 16px; align-items: center; min-height: 36px; }
+.me-row.me-axis { min-height: 20px; }
+.me-name { font-size: 15px; color: var(--p-ink); }
+.me-val { font: 400 14px/1.3 var(--font-text); color: var(--p-ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.me-track { position: relative; height: 28px; }
+.me-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(24, 33, 38, .16); }
+.me-ticks { height: 18px; } .me-ticks::before, .me-bars::before { display: none; }
+.me-tick { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--p-muted); }
+.me-tick:first-child { transform: none; } .me-tick:last-child { transform: translateX(-100%); }
+.me-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--p-bg); }
+.me-bar { position: absolute; left: 0; top: 50%; height: 14px; transform: translateY(-50%); border-radius: 0 4px 4px 0; }
+.me-glm { background: #1f6fa3; } .me-haiku { background: #9aa39f; }
+@media (max-width: 1023px) { .me { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 639px) { .me-row { grid-template-columns: 104px minmax(0, 1fr) 84px; gap: 10px; } .me-name { font-size: 14px; } }
+.me-h { margin: 40px 0 0; font: 500 19px/1.3 var(--font-text); }
+.me-h + p { margin-top: 10px; }
+.block .table-wrap + p { margin-top: 16px; }
+
+/* under 380px the figure boxes get about 124px each in two columns: stack them */
+@media (max-width: 379px) { .figs { grid-template-columns: minmax(0, 1fr); } }

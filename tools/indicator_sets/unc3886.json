@@ -1,0 +1,202 @@
+{
+  "page": "unc3886/index.html",
+  "comment": "Matched on 2026-11-30. The report set is the 13 reports of pipeline source_pack_unc3886_google, which the appendix table 'Role of each of the 13 sources' names by URL slug; four of them are also linked in the source lists. Detections are every YARA and Snort/Suricata rule those reports publish, labeled with the rule names. The second M_APT_BACKDOOR_MOPSLED_1 block in Cloaked and Covert (block 16) is the same rule as block 15 with different line wrapping, so it is left out.",
+  "reports": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "cited_in": "source list and appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+      "cited_in": "source list and appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/zero-days-exploited-2022",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/vmware-esxi-zero-day-bypass",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/vmware-detection-containment-hardening",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/chinese-espionage-tactics",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/chinese-vmware-exploitation-since-2021",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/2023-zero-day-trends",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "cited_in": "source list and appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers",
+      "cited_in": "source list and appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/threats-to-defense-industrial-base",
+      "cited_in": "appendix source table"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review",
+      "cited_in": "appendix source table"
+    }
+  ],
+  "detections": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 9,
+      "starts": "rule M_Sniffer_LOOKOVER_1",
+      "label": "YARA rule M_Sniffer_LOOKOVER_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 10,
+      "starts": "rule M_Utility_GHOSTTOWN_1",
+      "label": "YARA rule M_Utility_GHOSTTOWN_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 11,
+      "starts": "rule M_Utility_VIRTUALPEER_1",
+      "label": "YARA rule M_Utility_VIRTUALPEER_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 12,
+      "starts": "rule M_Hunting_VIRTUALPITA_1",
+      "label": "YARA rule M_Hunting_VIRTUALPITA_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 13,
+      "starts": "rule M_APT_Launcher_REPTILE_1",
+      "label": "YARA rule M_APT_Launcher_REPTILE_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 14,
+      "starts": "rule M_APT_Backdoor_VIRTUALSHINE_1",
+      "label": "YARA rule M_APT_Backdoor_VIRTUALSHINE_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+      "block": 15,
+      "starts": "rule M_APT_BACKDOOR_MOPSLED_1",
+      "label": "YARA rule M_APT_BACKDOOR_MOPSLED_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers",
+      "block": 13,
+      "starts": "rule M_Hunting_PacketEncryptionLayer_1",
+      "label": "YARA rule M_Hunting_PacketEncryptionLayer_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers",
+      "block": 14,
+      "starts": "rule M_Hunting_TINYSHELL_5",
+      "label": "YARA rule M_Hunting_TINYSHELL_5"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers",
+      "block": 15,
+      "starts": "alert udp any any -> any any ( msg:\"M_Backdoor_TINYSHELL_deadbeef_1\";",
+      "label": "Snort/Suricata rules M_Backdoor_TINYSHELL_deadbeef_1, M_Backdoor_TINYSHELL_deadbeef_2, M_Backdoor_TINYSHELL_uSarguuS62bKRA0J and M_Backdoor_TINYSHELL_0b3330c0b41d1ae2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+      "block": 16,
+      "starts": "rule M_Hunting_Util_TABLEFLIP_1",
+      "label": "YARA rule M_Hunting_Util_TABLEFLIP_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+      "block": 17,
+      "starts": "rule M_Hunting_Backdoor_REPTILE_1",
+      "label": "YARA rule M_Hunting_Backdoor_REPTILE_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+      "block": 18,
+      "starts": "rule M_Hunting_Backdoor_CASTLETAP_1",
+      "label": "YARA rules M_Hunting_Backdoor_CASTLETAP_1 and M_Hunting_Backdoor_CASTLETAP_2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 5,
+      "starts": "rule M_APT_VIRTUALPITA_1",
+      "label": "YARA rule M_APT_VIRTUALPITA_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 6,
+      "starts": "rule M_APT_VIRTUALPITA_2",
+      "label": "YARA rule M_APT_VIRTUALPITA_2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 7,
+      "starts": "rule M_APT_VIRTUALPITA_3",
+      "label": "YARA rule M_APT_VIRTUALPITA_3"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 8,
+      "starts": "rule M_APT_VIRTUALPITA_4",
+      "label": "YARA rule M_APT_VIRTUALPITA_4"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 9,
+      "starts": "rule M_Hunting_Script_LaunchAndDelete_1",
+      "label": "YARA rule M_Hunting_Script_LaunchAndDelete_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/esxi-hypervisors-malware-persistence",
+      "block": 10,
+      "starts": "rule M_Hunting_Python_Backdoor_CommandParser_1",
+      "label": "YARA rule M_Hunting_Python_Backdoor_CommandParser_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+      "block": 21,
+      "starts": "rule M_Launcher_PITDOG_1",
+      "label": "YARA rule M_Launcher_PITDOG_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+      "block": 22,
+      "starts": "rule M_Utility_PITHOOK_1",
+      "label": "YARA rule M_Utility_PITHOOK_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+      "block": 23,
+      "starts": "rule M_Hunting_Webshell_BUSHWALK_1",
+      "label": "YARA rule M_Hunting_Webshell_BUSHWALK_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+      "block": 24,
+      "starts": "rule M_Hunting_Launcher_PITFUEL_1",
+      "label": "YARA rule M_Hunting_Launcher_PITFUEL_1"
+    }
+  ],
+  "notes": [
+    "The 8 addresses from Google's March 2025 Juniper report are TINYSHELL command and control servers, each listed with port 22.",
+    "The 14 MD5 hashes from Mandiant's February 2024 Ivanti Connect Secure report, and that report's four YARA rules, cover tools seen on Ivanti appliances. The report attributes PITDOG, PITHOOK and PITSTOP to UNC5325, not UNC3886. It says Mandiant assesses with moderate confidence that UNC5325 is associated with UNC3886. This article uses that report as context only, so treat these as related activity."
+  ]
+}

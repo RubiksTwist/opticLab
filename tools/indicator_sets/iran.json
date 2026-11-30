@@ -1,0 +1,238 @@
+{
+  "page": "iran.html",
+  "comment": "Matched on 2026-11-30. All 13 seed reports in src/optic/dashboard.py IRAN_REPORT_FILES and the 4 Cisco Talos reports the article cites are in optic.articles. The detections are every YARA rule the reports publish in fenced code blocks. No report publishes Sigma rules or hunting queries. The Talos Turkey report names a third-party YARA rule without publishing it, and the UNC1549, APT42 and counterintelligence reports mention Chronicle rules without publishing them.",
+  "reports": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt33-insights-into-iranian-cyber-espionage",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/targeted-attack-in-middle-east-by-apt34",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt39-iranian-cyber-espionage-group-focused-on-personal-information",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/hard-pass-declining-apt34-invite-to-join-their-professional-network",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/telegram-malware-iranian-espionage",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/suspected-iranian-actor-targeting-israeli-shipping",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt42-charms-cons-compromises",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/suspected-iranian-unc1549-targets-israel-middle-east",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-iranian-counterintelligence-operation",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+      "cited_in": "source record, seed corpus"
+    },
+    {
+      "url": "https://blog.talosintelligence.com/recent-muddywater-associated-blackwater/",
+      "cited_in": "source record, Talos supplemental"
+    },
+    {
+      "url": "https://blog.talosintelligence.com/iranian-apt-muddywater-targets-turkey/",
+      "cited_in": "source record, Talos supplemental"
+    },
+    {
+      "url": "https://blog.talosintelligence.com/iranian-supergroup-muddywater/",
+      "cited_in": "source record, Talos supplemental"
+    },
+    {
+      "url": "https://blog.talosintelligence.com/introducing-shrouded-snooper/",
+      "cited_in": "source record, Talos supplemental"
+    }
+  ],
+  "detections": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against",
+      "block": 0,
+      "starts": "rule M_Disrupt_ROADSWEEP_1",
+      "label": "YARA rules M_Disrupt_ROADSWEEP_1, M_Disrupt_ZEROCLEAR_1, M_Backdoor_CHIMNEYSWEEP_1 and M_Backdoor_CHIMNEYSWEEP_2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/telegram-malware-iranian-espionage",
+      "block": 29,
+      "starts": "rule M_Hunting_Backdoor_STARWHALE_1",
+      "label": "YARA rule M_Hunting_Backdoor_STARWHALE_1. Detects strings for STARWHALE samples."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/telegram-malware-iranian-espionage",
+      "block": 30,
+      "starts": "rule M_Hunting_Backdoor_STARWHALE_GO_1",
+      "label": "YARA rule M_Hunting_Backdoor_STARWHALE_GO_1. Detects strings for STARWHALE.GO."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "block": 1,
+      "starts": "rule M_APT_Backdoor_NICECURL_1",
+      "label": "YARA rule M_APT_Backdoor_NICECURL_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "block": 2,
+      "starts": "rule M_APT_Backdoor_NICECURL_datamine_module_1",
+      "label": "YARA rule M_APT_Backdoor_NICECURL_datamine_module_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "block": 3,
+      "starts": "rule M_APT_Backdoor_TAMECAT_2",
+      "label": "YARA rule M_APT_Backdoor_TAMECAT_2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "block": 4,
+      "starts": "rule M_APT_Downloader_TAMECAT_NICECURL_VBScript_1",
+      "label": "YARA rule M_APT_Downloader_TAMECAT_NICECURL_VBScript_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+      "block": 5,
+      "starts": "rule M_APT_Backdoor_TAMECAT",
+      "label": "YARA rule M_APT_Backdoor_TAMECAT"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 0,
+      "starts": "rule M_Autopatt_DropperMemonly_WINTAPIX_1",
+      "label": "YARA rule M_Autopatt_DropperMemonly_WINTAPIX_1. wintapix malware family."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 1,
+      "starts": "import \"pe\"\nrule M_WINTAPIX_StringDecodingMethod_1",
+      "label": "YARA rule M_WINTAPIX_StringDecodingMethod_1. Detects the byte pattern of a string decoding method found in the WINTAPIX driver image."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 2,
+      "starts": "import \"pe\"\nrule M_WINTAPIX_PaddedStrings_1",
+      "label": "YARA rule M_WINTAPIX_PaddedStrings_1. Detects unique strings found in the WINTAPIX driver image."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 3,
+      "starts": "import \"dotnet\"\nrule M_UNC1860_TEMPLEDOOR_Strings_1",
+      "label": "YARA rule M_UNC1860_TEMPLEDOOR_Strings_1. Detects the TEMPLEDOOR family based on unique strings."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 4,
+      "starts": "import \"dotnet\"\nrule M_UNC1860_TEMPLEDOOR_BytePatterns_1",
+      "label": "YARA rule M_UNC1860_TEMPLEDOOR_BytePatterns_1. Detects the TEMPLEDOOR family based on unique byte patterns."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 5,
+      "starts": "rule M_OBFUSLAY_UNC1860_1",
+      "label": "YARA rule M_OBFUSLAY_UNC1860_1. Detects the UNC1860 OBFUSLAY malware by its string decryption method."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 6,
+      "starts": "rule M_APT_CRYPTOSLAY_UNC1860_1",
+      "label": "YARA rule M_APT_CRYPTOSLAY_UNC1860_1. Detects the UNC1860 CRYPTOSLAY malware by its string decryption method."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 7,
+      "starts": "rule M_Autopatt_DropperMemonly_OATBOAT_1",
+      "label": "YARA rule M_Autopatt_DropperMemonly_OATBOAT_1. oatboat malware family."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 8,
+      "starts": "rule SASHEYAWAY_Strings_1",
+      "label": "YARA rule SASHEYAWAY_Strings_1. Strings observed in the webshell loader."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 9,
+      "starts": "rule M_Hunting_Backdoor_TOFULOAD_1",
+      "label": "YARA rule M_Hunting_Backdoor_TOFULOAD_1. This is a hunting rule to look for TOFULOAD backdoor used by UNC1860."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 10,
+      "starts": "import \"dotnet\"\nrule M_UNC1860_TEMPLEDROP_Strings_2",
+      "label": "YARA rule M_UNC1860_TEMPLEDROP_Strings_2. Detects the TEMPELDROP family based on unique strings."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 11,
+      "starts": "rule M_Autopatt_Backdoor_TOFUDRV_1",
+      "label": "YARA rule M_Autopatt_Backdoor_TOFUDRV_1. tofudrv malware family."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 12,
+      "starts": "import \"pe\"\nrule M_TOFUDRV_Strings_1",
+      "label": "YARA rule M_TOFUDRV_Strings_1. Detects cleartext strings that appear in the TOFUDRV image."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 13,
+      "starts": "import \"pe\"\nrule M_TOFUDRV_RtlSubtreeStackStrings_1",
+      "label": "YARA rule M_TOFUDRV_RtlSubtreeStackStrings_1. Detects a stack string byte pattern in a function intended to resolve the memory image base of ntoskrnl.exe in TOFUDRV."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 14,
+      "starts": "rule M_Dropper_MSIL_TEMPLESHOT_1",
+      "label": "YARA rule M_Dropper_MSIL_TEMPLESHOT_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 15,
+      "starts": "rule M_Backdoor_MSIL_TEMPLESHOT_2",
+      "label": "YARA rule M_Backdoor_MSIL_TEMPLESHOT_2"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc1860-iran-middle-eastern-networks",
+      "block": 16,
+      "starts": "rule M_Backdoor_MSIL_TEMPLESHOT_1",
+      "label": "YARA rule M_Backdoor_MSIL_TEMPLESHOT_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+      "block": 8,
+      "starts": "import \"pe\"\nrule M_APT_Utility_DCSYNCER_SLICK_1",
+      "label": "YARA rule M_APT_Utility_DCSYNCER_SLICK_1"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+      "block": 9,
+      "starts": "import \"pe\"\nrule M_APT_Utility_CRASHPAD_1",
+      "label": "YARA rule M_APT_Utility_CRASHPAD_1"
+    }
+  ]
+}

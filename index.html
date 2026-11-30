@@ -1,1787 +1,461 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OPTIC — Open Provenance Threat Intelligence Corpus</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <style>
-    /* â”€â”€ Design tokens (from OPTIC editorial palette) â”€â”€ */
-    :root {
-      --bg: #e6ecef;
-      --paper: #f7f8f6;
-      --paper-strong: #ffffff;
-      --ink: #182126;
-      --muted: #5b6971;
-      --line: rgba(24,33,38,.12);
-      --steel: #295a6f;
-      --steel-soft: rgba(41,90,111,.10);
-      --steel-mid: rgba(41,90,111,.18);
-      --signal: #c24a3a;
-      --signal-soft: rgba(194,74,58,.10);
-      --signal-mid: rgba(194,74,58,.22);
-      --amber: #c88b2a;
-      --amber-soft: rgba(200,139,42,.10);
-      --amber-mid: rgba(200,139,42,.22);
-      --sage: #3a7a5c;
-      --sage-soft: rgba(58,122,92,.10);
-      --shadow: 0 18px 50px rgba(31,48,58,.09);
-      --shadow-sm: 0 4px 18px rgba(31,48,58,.07);
-      --read: 720px;
-      --wide: 1100px;
-      --radius: 20px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OPTIC: threat-intel database for AI agents</title>
+<meta name="description" content="OPTIC holds 3,637 reports from six security vendors and ties every finding to its source sentence. AI agents query it through OPTIC's own MCP server.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OPTIC: threat-intel database for AI agents">
+<meta property="og:description" content="OPTIC ties every finding in vendor threat reports to its source sentence. Agents query it over MCP.">
+<meta property="og:image" content="https://opticlab.net/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="canonical" href="https://opticlab.net/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- palette: the client's own colours (OPTIC's graphite ink and steel accent from its earlier site) through start.mjs brand -->
+<style>
+:root {
+  --p-bg: #f6f7f5; --p-surface: #eceeea; --p-ink: #182126; --p-muted: #475359;
+  --p-accent: #295a6f; --p-accent-ink: #f6f7f5; --p-action: #295a6f; --p-action-ink: #f6f7f5;
+  --p-inv-bg: #182126; --p-inv-surface: #252d32; --p-inv-ink: #f6f7f5; --p-inv-muted: #999e9f;
+  --p-inv-accent: #f6f7f5; --p-inv-accent-ink: #182126; --p-inv-action: #f6f7f5; --p-inv-action-ink: #182126;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<!-- page CSS: only inside the visuals (the MCP window, the charts, the tool table) -->
+<style>
+  /* the MCP window in the hero: an agent's session, its tool list beside the open call */
+  .mcp { display: grid; grid-template-columns: 200px minmax(0, 1fr); background: #11181c; color: #e6ebe9; border-radius: var(--r-md);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 30px 70px -30px rgb(10 20 24 / .7); font: 400 14px/1.5 var(--font-text); text-align: left; overflow: hidden; }
+  .mcp__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-bottom: 1px solid rgb(255 255 255 / .08); color: #9fb0b5; font-size: 13px; }
+  .mcp__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2c383d; display: inline-block; margin-right: 6px; }
+  .mcp__bar b { color: #e6ebe9; font-weight: 500; }
+  .mcp__side { border-right: 1px solid rgb(255 255 255 / .08); padding: 12px 10px; display: grid; align-content: start; gap: 2px; }
+  .mcp__side p { margin: 0 6px 6px; color: #8a9a9f; font-size: 13px; }
+  .mcp__tool { font: 400 13px/1 var(--font-mono); color: #b9c6c9; padding: 9px 8px; border-radius: 4px; }
+  .mcp__tool.is-on { background: rgb(255 255 255 / .08); color: #fff; }
+  .mcp__main { padding: 16px 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .mcp__call { font: 400 14px/1.4 var(--font-mono); color: #fff; background: rgb(255 255 255 / .06); padding: 10px 12px; border-radius: 4px; justify-self: start; }
+  .mcp__call span { color: #8fc3e6; }
+  .mcp__head { font-size: 15px; color: #fff; }
+  .mcp__row { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .08); }
+  .mcp__row b { font-weight: 500; color: #fff; }
+  .mcp__row small { font-size: 13px; color: #9fb0b5; }
+  .mcp__row q { color: #dfe7e5; quotes: "\201C" "\201D"; }
+  .mcp__src { font: 400 13px/1.4 var(--font-mono); color: #8fc3e6; overflow-wrap: anywhere; }
+  .mcp__more { margin: 0; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .08); color: #b9c6c9; font-size: 13px; }
+  @media (max-width: 1279px) { .mcp { grid-template-columns: minmax(0, 1fr); } .mcp__side, .mcp__src, .mcp__more { display: none; } .mcp__main { gap: 8px; padding-top: 12px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .hero--centred .hero__window > .mcp { width: 72%; } }
+  @media (max-width: 639px) { .mcp__main { padding: 12px 14px; gap: 8px; } .mcp__bar .mcp__hide { display: none; } .mcp__row small, .mcp__src, .mcp__more, .mcp__head { display: none; } .mcp__row { border-top: 0; padding-top: 0; } }
+  @media (max-width: 379px) { #analysis .rows > li > p { display: none; } }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: "Source Serif 4", Georgia, serif;
-      line-height: 1.78;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.5), transparent 280px),
-        linear-gradient(180deg, #e7edf0 0%, #edf0ec 100%);
-      min-height: 100vh;
-    }
-    h1, h2, h3, h4, p { margin: 0; }
-    a { color: inherit; text-decoration: none; }
+  /* column charts: two series per round, one axis, hairline grid, the round as the hover target */
+  .chart h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .legend i { width: 12px; height: 12px; border-radius: 2px; background: var(--c); flex: none; }
+  .cc { margin-top: var(--s-6); padding-bottom: 32px; }
+  .cc__plot { position: relative; height: 280px; }
+  .cc__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .cc__svg .b-db { fill: #1f6fa3; } .cc__svg .b-web { fill: #c47a14; }
+  .cc__svg line.grid { stroke: color-mix(in oklab, var(--ink) 10%, transparent); stroke-width: 1; shape-rendering: crispEdges; }
+  .cc__svg line.base { stroke: color-mix(in oklab, var(--ink) 35%, transparent); stroke-width: 1; shape-rendering: crispEdges; }
+  .cc__svg text { font: 400 13px var(--font-text); fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .cc__svg text.xl { text-anchor: middle; }
+  .cc__hits { position: absolute; inset: 0; display: grid; grid-template-columns: 8% repeat(5, minmax(0, 1fr)); }
+  .cc__group { outline-offset: 2px; cursor: default; }
+  .cc__group:hover, .cc__group:focus-visible { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+  .s-db { --c: #1f6fa3; } .s-web { --c: #c47a14; } .s-both { --c: #3d9a6a; }
+  .tip { position: absolute; z-index: 5; pointer-events: none; min-width: 190px; padding: 10px 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-sm);
+    font-size: 13px; line-height: 1.5; box-shadow: 0 8px 24px -12px rgb(0 0 0 / .5); }
+  .tip b { font-weight: 500; font-size: 14px; } .tip p { margin: 0; display: flex; align-items: center; gap: 8px; } .tip p::before { content: ""; width: 12px; height: 2px; background: var(--c); }
+  .tip .tip__t { color: var(--p-inv-muted); } .tip .tip__t::before { display: none; }
+  /* the tall segmented bar: one whole (363 supported links) in three parts */
+  .seg { display: flex; gap: 2px; height: 28px; margin-top: var(--s-4); }
+  .seg > span { flex: var(--v) 1 0; background: var(--c); border-radius: 4px; color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; padding-left: 8px; font-variant-numeric: tabular-nums; }
+  .seg > .s-web, .seg > .s-both { color: #182126; }
+  #benchmark .bench-note { margin-top: var(--s-4); max-width: 60ch; }
 
-    /* â”€â”€ Topbar â”€â”€ */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 28px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(237,241,241,.92);
-      backdrop-filter: blur(16px);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .63rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .topbar-brand {
-      color: var(--steel);
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .topbar-brand::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--signal);
-      flex-shrink: 0;
-    }
-    .topnav { display: flex; gap: 20px; flex-wrap: wrap; }
-    .topnav a { color: var(--muted); transition: color .15s; }
-    .topnav a:hover { color: var(--ink); }
-    .topbar-tag {
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--steel-soft);
-      color: var(--steel);
-      font-size: .56rem;
-    }
+  /* vendor bars on the dark band: one series, value at the tip */
+  .hb { display: grid; gap: 56px; padding-top: var(--s-4); }
+  .hb > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s-4); align-items: center; }
+  .hb__name { font-size: 16px; }
+  .hb__track { display: flex; align-items: center; gap: var(--s-3); }
+  .hb__bar { height: 24px; width: var(--v); background: #3f8fd0; border-radius: 0 4px 4px 0; }
+  .hb__v { font-variant-numeric: tabular-nums; font-size: 16px; }
+  @media (max-width: 639px) {
+    #corpus .hb { gap: 8px; padding-top: 0; } #corpus .hb > div { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; }
+    #corpus .hb__name, #corpus .hb__v { font-size: 15px; } #corpus .hb__bar { height: 20px; }
+    #corpus .counts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+    #corpus .counts > li { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }
+    #corpus .counts > li:nth-child(2) { padding-top: 0; }
+    #corpus .counts .rows__value { grid-column: 1; grid-row: 2; text-align: left; }
+  }
 
-    /* â”€â”€ Page wrapper â”€â”€ */
-    .page {
-      max-width: var(--wide);
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
+  /* the tool list as an agent's MCP client shows it: the same dark window as the hero's */
+  .tools-frame { --ratio: 0px; }
+  .tools-win { width: min(100%, 960px); background: #11181c; color: #e6ebe9; border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 30px 70px -40px rgb(10 20 24 / .6); }
+  .tools { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .tools th, .tools td { text-align: left; vertical-align: top; padding: 18px 24px; border-top: 1px solid rgb(255 255 255 / .08); font-weight: 400; }
+  .tools thead th { font-size: 13px; color: #9fb0b5; border-top: 0; padding-block: 16px 12px; }
+  .tools tbody th { width: 25%; } .tools td:last-child { width: 24%; }
+  .tools code { font: 400 15px/1.5 var(--font-mono); color: #fff; }
+  .tools td:last-child code { color: #8fc3e6; font-size: 14px; }
+  @media (max-width: 767px) { .tools thead { display: none; } .tools tr { display: grid; gap: 4px; padding: 14px 16px; border-top: 1px solid rgb(255 255 255 / .08); }
+    .tools th, .tools td { padding: 0; border: 0; width: auto !important; } .tools td:last-child { display: none; } }
+  /* a phone: the tool window grows to its five rows instead of clipping them to the screen */
+  @media (max-width: 639px) { #tools .tools-frame { flex: 1 0 auto; } }
+  /* a phone: each article link is a 44px tap target */
+  @media (max-width: 639px) { #analysis .rows__name { display: inline-flex; align-items: center; min-height: 44px; } }
+  /* the article screenshots in the peek list */
+  #analysis .frame--photo .frame__img { object-position: left top; }
+  /* the article pages share the homepage paper: a hairline edge keeps the preview reading as a page */
+  #analysis .frame--photo { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  #analysis .rows__value { font-variant-numeric: normal; }
+  .head-grid { margin-bottom: var(--head-gap); }
+  .counts .rows__name { color: var(--ink); }
+  .counts > li { padding-block: 24px; } .counts > li:first-child { padding-top: 0; }
+  .counts .rows__value { font-variant-numeric: lining-nums; }
+  #analysis .rows a { color: inherit; text-decoration: none; }
+  #analysis .rows__value { color: var(--muted); }
+  #run .close__word { line-height: 1.04; }
+  #run .t-lead { max-width: 68ch; }
 
-    /* â”€â”€ Hero â”€â”€ */
-    .hero {
-      padding: 60px 0 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 28px;
-    }
-    .hero-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(300px, .9fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    .hero-copy-block {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      text-align: left;
-      min-width: 0;
-    }
-    .strap {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .65rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--signal);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .strap::before, .strap::after {
-      content: "";
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--signal);
-      opacity: .5;
-    }
-    .strap::before { display: none; }
-    .strap::after { width: 72px; }
-    .hero-title {
-      margin: 18px 0 0;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: clamp(3.6rem, 10vw, 7.2rem);
-      line-height: .88;
-      letter-spacing: -.06em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .hero-title em { color: var(--signal); font-style: normal; }
-    .hero-sub {
-      margin: 10px 0 0;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
-    }
-    .hero-lede {
-      max-width: 58ch;
-      margin: 22px 0 0;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: rgba(24,33,38,.78);
-    }
-    .hero-article {
-      justify-self: end;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 24px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74));
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-      min-width: 0;
-    }
-    .hero-article-kicker {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--signal);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hero-article-kicker::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--signal);
-      flex-shrink: 0;
-    }
-    .hero-article-title {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
-      line-height: 1.02;
-      letter-spacing: -.05em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .hero-article-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 430px;
-      overflow-y: auto;
-      padding-right: 6px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(24,33,38,.22) transparent;
-    }
-    .hero-article-list::-webkit-scrollbar {
-      width: 8px;
-    }
-    .hero-article-list::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .hero-article-list::-webkit-scrollbar-thumb {
-      background: rgba(24,33,38,.18);
-      border-radius: 999px;
-    }
-    .hero-article-list::-webkit-scrollbar-thumb:hover {
-      background: rgba(24,33,38,.28);
-    }
-    .hero-article-item {
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.78);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
-    }
-    .hero-article-item-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .hero-article-status {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--signal-mid);
-      background: var(--signal-soft);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--signal);
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-    .hero-article-copy {
-      max-width: none;
-      font-size: .98rem;
-      line-height: 1.65;
-      color: rgba(24,33,38,.8);
-    }
-    .hero-article-meta {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hero-article-meta span {
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.72);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-      line-height: 1.2;
-    }
-    .hero-article-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    .hero-article-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--paper-strong);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      box-shadow: 0 10px 24px rgba(24,33,38,.14);
-      transition: transform .16s ease, background-color .16s ease;
-    }
-    .hero-article-link::after {
-      content: "↗";
-      font-size: .82rem;
-      line-height: 1;
-    }
-    .hero-article-link:hover {
-      background: var(--steel);
-      transform: translateY(-1px);
-    }
-
-    /* â”€â”€ Key stat rail (hero) â”€â”€ */
-    .stat-rail {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      width: 100%;
-    }
-    .stat-pill {
-      flex: 1 1 170px;
-      padding: 18px 20px 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.8);
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-    }
-    .stat-pill .label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-    }
-    .stat-pill .value {
-      display: block;
-      margin-top: 6px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 2.1rem;
-      line-height: 1;
-      letter-spacing: -.045em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .stat-pill .value.signal { color: var(--signal); }
-    .stat-pill .value.steel { color: var(--steel); }
-    .stat-pill .value.amber { color: var(--amber); }
-    .stat-pill .value.sage { color: var(--sage); }
-    .stat-pill .sub {
-      display: block;
-      margin-top: 5px;
-      font-size: .84rem;
-      color: var(--muted);
-      line-height: 1.35;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-    }
-
-    /* â”€â”€ Section â”€â”€ */
-    .section {
-      margin-top: 56px;
-    }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 22px;
-    }
-    .section-kicker {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
-    }
-    .section-title {
-      margin-top: 6px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      line-height: 1.1;
-      letter-spacing: -.045em;
-      font-weight: 700;
-    }
-    .section-note {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* â”€â”€ Card â”€â”€ */
-    .card {
-      padding: 22px 24px 24px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.76);
-      box-shadow: var(--shadow);
-    }
-    .card-kicker {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    /* â”€â”€ Metrics grid â”€â”€ */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .metric-card {
-      padding: 20px 22px 22px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.76);
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
-    }
-    .metric-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      border-radius: var(--radius) var(--radius) 0 0;
-    }
-    .metric-card.c-signal::before { background: var(--signal); }
-    .metric-card.c-steel::before { background: var(--steel); }
-    .metric-card.c-amber::before { background: var(--amber); }
-    .metric-card.c-sage::before { background: var(--sage); }
-    .metric-card .m-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-    }
-    .metric-card .m-value {
-      display: block;
-      margin-top: 10px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: .9;
-      letter-spacing: -.05em;
-      font-weight: 800;
-    }
-    .metric-card.c-signal .m-value { color: var(--signal); }
-    .metric-card.c-steel .m-value { color: var(--steel); }
-    .metric-card.c-amber .m-value { color: var(--amber); }
-    .metric-card.c-sage .m-value { color: var(--sage); }
-    .metric-card .m-sub {
-      margin-top: 10px;
-      font-size: .88rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .metric-card .m-detail {
-      margin-top: 6px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: rgba(91,105,113,.7);
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .viz-title {
-      margin-top: 6px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.18rem;
-      line-height: 1.08;
-      letter-spacing: -.035em;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .viz-sub {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.5;
-    }
-    .gauge-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .gauge {
-      text-align: center;
-    }
-    .gauge-ring {
-      --pct: 50%;
-      --tone: var(--steel);
-      width: 110px;
-      height: 110px;
-      margin: 0 auto;
-      border-radius: 50%;
-      position: relative;
-      background: conic-gradient(var(--tone) 0 var(--pct), rgba(24,33,38,.08) var(--pct) 100%);
-    }
-    .gauge-ring::after {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.95);
-      box-shadow: inset 0 0 0 1px var(--line);
-    }
-    .gauge-core {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .gauge-value {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.34rem;
-      line-height: 1;
-      letter-spacing: -.04em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .gauge-denom {
-      margin-top: 2px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .5rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .gauge-label {
-      margin-top: 12px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--ink);
-    }
-    .gauge-note {
-      margin-top: 6px;
-      font-size: .82rem;
-      line-height: 1.42;
-      color: var(--muted);
-    }
-    .band-card {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.58);
-    }
-    .band {
-      display: flex;
-      width: 100%;
-      height: 16px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(24,33,38,.06);
-    }
-    .band .old {
-      width: 50.7%;
-      background: linear-gradient(90deg, rgba(41,90,111,.28), rgba(41,90,111,.58));
-    }
-    .band .new {
-      width: 49.3%;
-      background: linear-gradient(90deg, rgba(194,74,58,.78), rgba(194,74,58,.42));
-    }
-    .legend-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .legend-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .legend-row strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .legend-key {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .legend-dot.steel { background: var(--steel); }
-    .legend-dot.signal { background: var(--signal); }
-    .legend-dot.amber { background: var(--amber); }
-    .legend-dot.sage { background: var(--sage); }
-    .source-mix-card {
-      margin-top: 16px;
-    }
-    .source-band {
-      display: flex;
-      width: 100%;
-      height: 22px;
-      margin-top: 18px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(24,33,38,.08);
-      border: 1px solid rgba(24,33,38,.08);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
-    }
-    .source-segment {
-      height: 100%;
-      position: relative;
-    }
-    .source-segment + .source-segment {
-      box-shadow: inset 1px 0 0 rgba(255,255,255,.55);
-    }
-    .source-segment.signal {
-      background: linear-gradient(90deg, var(--signal), color-mix(in srgb, var(--signal) 58%, white));
-    }
-    .source-segment.steel {
-      background: linear-gradient(90deg, var(--steel), color-mix(in srgb, var(--steel) 58%, white));
-    }
-    .source-segment.amber {
-      background: linear-gradient(90deg, var(--amber), color-mix(in srgb, var(--amber) 58%, white));
-    }
-    .source-segment.sage {
-      background: linear-gradient(90deg, var(--sage), color-mix(in srgb, var(--sage) 58%, white));
-    }
-    .source-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .source-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.58);
-    }
-    .source-meta {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-    .source-name {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1rem;
-      line-height: 1;
-      letter-spacing: -.02em;
-      color: var(--ink);
-      font-weight: 700;
-    }
-    .source-count {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .source-share {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .62rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-    .insight-stack {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .insight-row {
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.58);
-    }
-    .insight-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .insight-top strong {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.16rem;
-      line-height: 1;
-      letter-spacing: -.03em;
-      color: var(--ink);
-    }
-    .insight-top span {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .insight-row p {
-      margin-top: 8px;
-      font-size: .84rem;
-      line-height: 1.46;
-      color: var(--muted);
-    }
-    .section-cluster {
-      margin-top: 16px;
-    }
-    .metrics-grid-duo {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .compare-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .compare-row {
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.58);
-    }
-    .compare-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .compare-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--ink);
-    }
-    .compare-detail {
-      margin-top: 6px;
-      max-width: 46ch;
-      font-size: .86rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-    .compare-stat {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .compare-stat strong {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.5rem;
-      line-height: .95;
-      letter-spacing: -.04em;
-      color: var(--ink);
-    }
-    .compare-stat span {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .54rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .compare-track {
-      margin-top: 12px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(24,33,38,.08);
-      overflow: hidden;
-    }
-    .compare-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--steel), color-mix(in srgb, var(--steel) 56%, white));
-    }
-    .compare-fill.signal {
-      background: linear-gradient(90deg, var(--signal), color-mix(in srgb, var(--signal) 52%, white));
-    }
-    .compare-fill.amber {
-      background: linear-gradient(90deg, var(--amber), color-mix(in srgb, var(--amber) 54%, white));
-    }
-    .compare-fill.sage {
-      background: linear-gradient(90deg, var(--sage), color-mix(in srgb, var(--sage) 52%, white));
-    }
-    .split-band .done {
-      background: linear-gradient(90deg, rgba(58,122,92,.9), rgba(58,122,92,.46));
-    }
-    .split-band .remaining {
-      background: linear-gradient(90deg, rgba(194,74,58,.72), rgba(194,74,58,.34));
-    }
-    .density-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .density-item {
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.58);
-    }
-    .density-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .density-value {
-      margin-top: 10px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.9rem;
-      line-height: .95;
-      letter-spacing: -.04em;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .density-detail {
-      margin-top: 8px;
-      font-size: .84rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    /* â”€â”€ Two-column layout â”€â”€ */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    /* â”€â”€ Quality dimensions bars â”€â”€ */
-    .dim-list { display: flex; flex-direction: column; gap: 14px; }
-    .dim-row { display: flex; flex-direction: column; gap: 5px; }
-    .dim-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    .dim-name {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--ink);
-    }
-    .dim-score {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-    }
-    .dim-score.high { color: var(--sage); }
-    .dim-score.mid { color: var(--amber); }
-    .dim-score.low { color: var(--signal); }
-    .dim-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--line);
-      overflow: hidden;
-    }
-    .dim-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width .6s ease;
-    }
-    .dim-fill.high { background: var(--sage); }
-    .dim-fill.mid { background: var(--amber); }
-    .dim-fill.low { background: var(--signal); }
-
-    /* â”€â”€ Article type bars â”€â”€ */
-    .type-list { display: flex; flex-direction: column; gap: 11px; }
-    .type-row { display: flex; flex-direction: column; gap: 4px; }
-    .type-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    .type-name {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .type-count {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: .95rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      color: var(--ink);
-    }
-    .type-track {
-      height: 5px;
-      border-radius: 999px;
-      background: var(--line);
-      overflow: hidden;
-    }
-    .type-fill { height: 100%; border-radius: 999px; }
-    .type-fill.t1 { background: var(--signal); }
-    .type-fill.t2 { background: var(--steel); }
-    .type-fill.t3 { background: var(--amber); }
-    .type-fill.t4 { background: var(--sage); }
-    .type-fill.t5 { background: rgba(91,105,113,.5); }
-
-    /* â”€â”€ Score ring / overall quality â”€â”€ */
-    .quality-hero {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      padding: 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.76);
-      box-shadow: var(--shadow-sm);
-    }
-    .score-ring {
-      flex-shrink: 0;
-      width: 90px;
-      height: 90px;
-      position: relative;
-    }
-    .score-ring svg {
-      width: 90px;
-      height: 90px;
-      transform: rotate(-90deg);
-    }
-    .score-ring .ring-bg {
-      fill: none;
-      stroke: var(--line);
-      stroke-width: 7;
-    }
-    .score-ring .ring-fill {
-      fill: none;
-      stroke: var(--sage);
-      stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 226;
-      stroke-dashoffset: calc(226 - (226 * 0.795));
-    }
-    .score-ring-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .score-ring-label .score-num {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -.04em;
-      color: var(--sage);
-      line-height: 1;
-    }
-    .score-ring-label .score-denom {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .5rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .quality-hero-body .q-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-    }
-    .quality-hero-body .q-title {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      margin-top: 4px;
-    }
-    .quality-hero-body .q-detail {
-      margin-top: 8px;
-      font-size: .9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* â”€â”€ Coverage stats â”€â”€ */
-    .coverage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .coverage-card {
-      padding: 18px 20px 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.76);
-      box-shadow: var(--shadow-sm);
-    }
-    .cov-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-    }
-    .cov-value {
-      margin-top: 8px;
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -.04em;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-    .cov-sub {
-      margin-top: 6px;
-      font-size: .86rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .coverage-grid-rich .coverage-card {
-      position: relative;
-      overflow: hidden;
-      padding: 16px 18px 18px;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.72));
-    }
-    .coverage-grid-rich .coverage-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: var(--cov-tone, var(--steel));
-    }
-    .coverage-grid-rich .coverage-card.cov-signal { --cov-tone: var(--signal); }
-    .coverage-grid-rich .coverage-card.cov-steel { --cov-tone: var(--steel); }
-    .coverage-grid-rich .coverage-card.cov-amber { --cov-tone: var(--amber); }
-    .coverage-grid-rich .coverage-card.cov-sage { --cov-tone: var(--sage); }
-    .coverage-grid-rich .cov-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .coverage-grid-rich .cov-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--cov-tone, var(--steel)) 10%, white);
-      border: 1px solid color-mix(in srgb, var(--cov-tone, var(--steel)) 20%, rgba(24,33,38,.08));
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .52rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--cov-tone, var(--steel));
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-    .coverage-grid-rich .cov-value-row {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .coverage-grid-rich .cov-index {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: rgba(24,33,38,.34);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .coverage-grid-rich .cov-meter {
-      margin-top: 12px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(24,33,38,.08);
-      overflow: hidden;
-    }
-    .coverage-grid-rich .cov-meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cov-tone, var(--steel)), color-mix(in srgb, var(--cov-tone, var(--steel)) 54%, white));
-    }
-    .coverage-grid-rich .cov-sub {
-      margin-top: 10px;
-    }
-
-    .inventory-viz {
-      display: grid;
-      grid-template-columns: 1.2fr .95fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .skyline {
-      display: grid;
-      gap: 10px;
-      min-height: 0;
-      margin-top: 18px;
-    }
-    .sky-col {
-      display: grid;
-      grid-template-columns: minmax(78px, 104px) minmax(0, 1fr) auto;
-      grid-template-areas: "count bar label";
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      text-align: left;
-    }
-    .sky-count {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .62rem;
-      color: var(--ink);
-      text-align: right;
-      white-space: nowrap;
-      grid-area: count;
-    }
-    .sky-wrap {
-      height: 16px;
-      display: flex;
-      align-items: center;
-      padding: 0;
-      border-radius: 999px;
-      background: rgba(24,33,38,.08);
-      overflow: hidden;
-      grid-area: bar;
-    }
-    .sky-bar {
-      width: var(--bar-size, 100%);
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--steel), rgba(41,90,111,.28));
-    }
-    .sky-bar.signal { background: linear-gradient(180deg, var(--signal), rgba(194,74,58,.28)); }
-    .sky-bar.amber { background: linear-gradient(180deg, var(--amber), rgba(200,139,42,.28)); }
-    .sky-bar.sage { background: linear-gradient(180deg, var(--sage), rgba(58,122,92,.28)); }
-    .sky-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-      line-height: 1.2;
-      grid-area: label;
-    }
-
-    /* â”€â”€ Tag chips â”€â”€ */
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .56rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .chip.steel { color: var(--steel); background: var(--steel-soft); border-color: var(--steel-mid); }
-    .chip.signal { color: var(--signal); background: var(--signal-soft); border-color: var(--signal-mid); }
-    .chip.amber { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-mid); }
-    .chip.sage { color: var(--sage); background: var(--sage-soft); }
-
-    /* â”€â”€ Pipeline info bar â”€â”€ */
-    .pipeline-bar {
-      margin-top: 56px;
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(41,90,111,.2);
-      background: var(--steel-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .pipeline-bar .pb-main {
-      display: flex;
-      align-items: center;
-      gap: 16px 20px;
-      flex: 1 1 auto;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-    .pipeline-bar .pb-label {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--steel);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 0 0 auto;
-    }
-    .pipeline-bar .pb-label::before {
-      content: "";
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--steel);
-    }
-    .pipeline-bar .pb-items {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .pipeline-bar .pb-item {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .pipeline-bar .pb-item strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .pipeline-bar .pb-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(58,122,92,.28);
-      background: linear-gradient(180deg, #4b8b6a 0%, #3a7a5c 100%);
-      color: var(--paper-strong);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-weight: 500;
-      box-shadow: 0 8px 22px rgba(58,122,92,.18);
-    }
-    .pipeline-bar .pb-link:hover {
-      background: linear-gradient(180deg, #548f70 0%, #346f55 100%);
-    }
-    .pipeline-bar .pb-cta {
-      flex: 0 0 auto;
-      margin-left: auto;
-    }
-
-    /* â”€â”€ Quote verification banner â”€â”€ */
-    .verify-banner {
-      margin-top: 16px;
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.5);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .vb-text {
-      font-size: .9rem;
-      color: rgba(24,33,38,.78);
-    }
-    .vb-text strong { color: var(--ink); font-weight: 600; }
-    .vb-stat {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -.04em;
-      color: var(--sage);
-      white-space: nowrap;
-    }
-    .vb-stat span {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .6rem;
-      color: var(--muted);
-      vertical-align: middle;
-      margin-left: 4px;
-    }
-
-    /* â”€â”€ Footer â”€â”€ */
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: .58rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    footer a {
-      color: var(--steel);
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* â”€â”€ Responsive â”€â”€ */
-    @media (max-width: 860px) {
-      .hero-head { grid-template-columns: 1fr; }
-      .hero-article { justify-self: stretch; }
-      .dashboard-grid { grid-template-columns: 1fr; }
-      .inventory-viz { grid-template-columns: 1fr; }
-      .gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .two-col { grid-template-columns: 1fr; }
-      .coverage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sky-col {
-        grid-template-columns: minmax(68px, 92px) minmax(0, 1fr) auto;
-        gap: 10px;
-      }
-      .sky-count {
-        font-size: .58rem;
-        text-align: right;
-      }
-      .sky-wrap {
-        height: 14px;
-      }
-      .sky-label {
-        font-size: .54rem;
-      }
-      .pipeline-bar {
-        align-items: stretch;
-      }
-      .pipeline-bar .pb-cta {
-        width: 100%;
-      }
-      .pipeline-bar .pb-link {
-        width: 100%;
-        justify-content: center;
-      }
-      .source-row {
-        align-items: flex-start;
-      }
-    }
-    @media (max-width: 560px) {
-      .gauge-grid { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: 1fr; }
-      .coverage-grid { grid-template-columns: 1fr; }
-      .skyline { gap: 8px; }
-      .sky-col {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-          "label count"
-          "bar bar";
-        gap: 6px 10px;
-      }
-      .sky-count {
-        text-align: right;
-      }
-      .sky-label {
-        text-align: left;
-      }
-      .sky-wrap {
-        height: 12px;
-      }
-      .compare-head {
-        flex-direction: column;
-      }
-      .compare-stat {
-        align-items: flex-start;
-        text-align: left;
-      }
-      .density-grid { grid-template-columns: 1fr; }
-      .stat-rail { flex-direction: column; }
-      .hero-article { padding: 20px; }
-      .hero-article-list { max-height: 360px; }
-      .hero-article-footer { align-items: flex-start; }
-    }
-  </style>
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #benchmark .head-grid > h2 { grid-column: 1 / span 6; } #benchmark .head-grid > div { grid-column: 7 / -1; }
+    #benchmark .bench > .chart { grid-column: auto / span 6; } #benchmark .cc__plot { height: 220px; }
+    #corpus .corpus > figure { grid-column: 1 / span 7; } #corpus .counts { grid-column: 8 / -1; }
+    #corpus .hb > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } #corpus .hb { gap: var(--s-5); }
+    #analysis .grid.fill > .frame--fill { flex: 0 0 auto; aspect-ratio: 5 / 4; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+  }
+  @media (min-width: 640px) and (max-width: 1279px) { #analysis { --h: 2; } }
+  /* three stored findings under the source-quotes statement: the claim, the vendor's sentence, the report */
+  .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-8); }
+  .finding blockquote { margin: 0; font-size: var(--t-body); line-height: 1.55; color: var(--ink); }
+  .finding .finding__src { margin-top: auto; padding-top: var(--s-3); color: var(--muted); font-size: 15px; }
+  @media (max-width: 1023px) { .findings { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-7); } }
+</style>
 </head>
 <body>
+<!-- type: software (site-kind software)
+     deal: hero centred, nav nav-centre, close close-word, footer footer-statement, rhythm dark-band, buttons pill, mark dots, ground sage,
+           palette: the client's own (OPTIC graphite #182126, steel #295a6f) via start.mjs brand, pairing schibsted, radius sharp
+     effect: grain-gradient in the hero window's frame
+     moments: word-highlight (#source, the statement), iris-opens (#corpus, the dark band) -->
 
-  <!-- Topbar -->
-  <nav class="topbar">
-    <div class="topbar-brand">
-      OPTIC
-      <span class="topbar-tag">Open Provenance Threat Intelligence Corpus</span>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>OPTIC</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#benchmark">Benchmark</a></div>
+      <div class="nav__item"><a class="nav__link" href="#method">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#corpus">Corpus</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#analysis">Analysis</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a>
     </div>
-    <div class="topnav">
-      <a href="#overview">Overview</a>
-      <a href="#metrics">Metrics</a>
-    </div>
-  </nav>
-
-  <div class="page">
-
-    <!-- Hero -->
-    <header class="hero" id="overview">
-      <div class="hero-head">
-        <div class="hero-copy-block">
-          <div class="strap">Threat Intelligence Database</div>
-          <h1 class="hero-title"><em>OP</em>TIC</h1>
-          <div class="hero-sub">Every finding tied to its source</div>
-          <p class="hero-lede">
-            Search adversary activity, malware, techniques, and victim targeting in one place, with the source text preserved so you can verify every claim before you use it.
-          </p>
-        </div>
-        <aside class="hero-article">
-          <div class="hero-article-kicker">Published analysis</div>
-          <div class="hero-article-list">
-            <article class="hero-article-item">
-              <div class="hero-article-item-head">
-                <h2 class="hero-article-title">UNC3886 Threat Model</h2>
-                <span class="hero-article-status">Latest report</span>
-              </div>
-              <p class="hero-article-copy">
-                A defensive model for Juniper, Fortinet, VMware ESXi, vCenter, VMCI, TACACS, and management-plane risk.
-              </p>
-              <div class="hero-article-meta">
-                <span>UNC3886</span>
-                <span>June 7, 2026</span>
-              </div>
-              <div class="hero-article-footer">
-                <a class="hero-article-link" href="https://opticlab.net/unc3886">Read UNC3886 threat model</a>
-              </div>
-            </article>
-            <article class="hero-article-item">
-              <div class="hero-article-item-head">
-                <h2 class="hero-article-title">UNC6201 Threat Model</h2>
-                <span class="hero-article-status">Featured read</span>
-              </div>
-              <p class="hero-article-copy">
-                A defensive model for Dell RecoverPoint compromise, recovery-plane risk, VMware pivot validation, and sourced detection logic.
-              </p>
-              <div class="hero-article-meta">
-                <span>UNC6201</span>
-                <span>May 31, 2026</span>
-              </div>
-              <div class="hero-article-footer">
-                <a class="hero-article-link" href="https://opticlab.net/unc6201">Read UNC6201 threat model</a>
-              </div>
-            </article>
-            <article class="hero-article-item">
-              <div class="hero-article-item-head">
-                <h2 class="hero-article-title">The Canvas Extortion Case</h2>
-                <span class="hero-article-status">Featured read</span>
-              </div>
-              <p class="hero-article-copy">
-                What ShinyHunters claimed, what Instructure confirmed, and how cloud-account attacks turn app data into ransom material.
-              </p>
-              <div class="hero-article-meta">
-                <span>ShinyHunters</span>
-                <span>May 8, 2026</span>
-              </div>
-              <div class="hero-article-footer">
-                <a class="hero-article-link" href="shinyhunters.html">Read ShinyHunters report</a>
-              </div>
-            </article>
-            <article class="hero-article-item">
-              <div class="hero-article-item-head">
-                <h2 class="hero-article-title">Economy of Pressure</h2>
-                <span class="hero-article-status">Featured read</span>
-              </div>
-              <p class="hero-article-copy">
-                Pakistan-linked operations stay narrow, persistent, and cheap across India-focused campaigns.
-              </p>
-              <div class="hero-article-meta">
-                <span>Pakistan</span>
-                <span>April 5, 2026</span>
-              </div>
-              <div class="hero-article-footer">
-                <a class="hero-article-link" href="pakistan.html">Read Pakistan report</a>
-              </div>
-            </article>
-            <article class="hero-article-item">
-              <div class="hero-article-item-head">
-                <h2 class="hero-article-title">Iran Ecosystem Report</h2>
-                <span class="hero-article-status">Featured read</span>
-              </div>
-              <p class="hero-article-copy">
-                Eight years of quiet Iranian access across global critical sectors.
-              </p>
-              <div class="hero-article-meta">
-                <span>Iran</span>
-                <span>March 25, 2026</span>
-              </div>
-              <div class="hero-article-footer">
-                <a class="hero-article-link" href="iran.html">Read Iran report</a>
-              </div>
-            </article>
-          </div>
-        </aside>
-      </div>
-
-    </header>
-
-    <section class="section" id="metrics">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Why this is useful</div>
-          <h2 class="section-title">What you can trust and work with</h2>
-        </div>
-        <span class="section-note">1,078 articles · 981 current extractions · 4 data sources · Mar 28, 2026</span>
-      </div>
-
-      <div class="dashboard-grid">
-        <div class="card">
-          <div class="card-kicker">Verifiable sourcing</div>
-          <h3 class="viz-title">Most extracted findings can be checked against preserved source text</h3>
-          <p class="viz-sub">For an analyst, this is the core question: can you validate the database quickly instead of re-reading every report from scratch?</p>
-
-          <div class="compare-list">
-            <div class="compare-row">
-              <div class="compare-head">
-                <div>
-                  <div class="compare-label">Findings with source quotes</div>
-                  <div class="compare-detail">40,122 of 40,476 extracted findings preserve source text, so you can verify the claim instead of trusting a summary.</div>
-                </div>
-                <div class="compare-stat">
-                  <strong>99.1%</strong>
-                  <span>354 findings require source review</span>
-                </div>
-              </div>
-              <div class="compare-track"><div class="compare-fill sage" style="width:99.1%"></div></div>
-            </div>
-            <div class="compare-row">
-              <div class="compare-head">
-                <div>
-                  <div class="compare-label">Directly stated in the source</div>
-                  <div class="compare-detail">32,081 of 40,476 findings come from explicit language in the report, helping you separate stated facts from inferred context.</div>
-                </div>
-                <div class="compare-stat">
-                  <strong>79.3%</strong>
-                  <span>8,395 require analyst judgment</span>
-                </div>
-              </div>
-              <div class="compare-track"><div class="compare-fill amber" style="width:79.3%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-kicker">Current coverage</div>
-          <h3 class="viz-title">Actor attribution and sector targeting remain strong across the latest extracted corpus</h3>
-          <p class="viz-sub">These coverage rates tell you whether the current searchable corpus supports actor tracking and targeting analysis, not just isolated lookups.</p>
-
-          <div class="compare-list">
-            <div class="compare-row">
-              <div class="compare-head">
-                <div>
-                  <div class="compare-label">Reports with named threat actors</div>
-                  <div class="compare-detail">650 of 981 extracted reports include a normalized actor reference, which makes actor-centric pivots useful rather than sparse.</div>
-                </div>
-                <div class="compare-stat">
-                  <strong>66.3%</strong>
-                  <span>331 reports without actor context</span>
-                </div>
-              </div>
-              <div class="compare-track"><div class="compare-fill signal" style="width:66.3%"></div></div>
-            </div>
-            <div class="compare-row">
-              <div class="compare-head">
-                <div>
-                  <div class="compare-label">Reports with sector targeting</div>
-                  <div class="compare-detail">700 of 981 extracted reports identify victim sectors or industry targeting, which supports campaign scoping and sector research.</div>
-                </div>
-                <div class="compare-stat">
-                  <strong>71.4%</strong>
-                  <span>281 reports without sector detail</span>
-                </div>
-              </div>
-              <div class="compare-track"><div class="compare-fill steel" style="width:71.4%"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="metrics-grid metrics-grid-duo">
-        <div class="metric-card c-amber">
-          <div class="m-label">Searchable IOCs</div>
-          <span class="m-value">15,617</span>
-          <p class="m-sub">Enough indicator depth for enrichment, hunting pivots, and historical lookups across the latest extracted corpus.</p>
-          <div class="m-detail">15.9 searchable IOCs per extracted report</div>
-        </div>
-        <div class="metric-card c-steel">
-          <div class="m-label">Connected relationships</div>
-          <span class="m-value">2,607</span>
-          <p class="m-sub">Linked actors, malware, techniques, victims, and infrastructure let you move from one fact to the next without rebuilding the chain by hand.</p>
-          <div class="m-detail">2.7 linked relationships per extracted report</div>
-        </div>
-      </div>
-
-      <div class="dashboard-grid section-cluster">
-        <div class="card">
-          <div class="card-kicker">Research pivots</div>
-          <h3 class="viz-title">Malware leads the database, with strong actor, ATT&amp;CK, and CVE coverage across all sources</h3>
-          <p class="viz-sub">This mix shows whether the database helps with adversary profiling, technical analysis, and vulnerability context, not just IOC storage.</p>
-
-          <div class="skyline skyline-entity">
-            <div class="sky-col">
-              <div class="sky-count">2,697</div>
-              <div class="sky-wrap"><div class="sky-bar amber" style="--bar-size:100%"></div></div>
-              <div class="sky-label">Malware</div>
-            </div>
-            <div class="sky-col">
-              <div class="sky-count">939</div>
-              <div class="sky-wrap"><div class="sky-bar signal" style="--bar-size:34.8%"></div></div>
-              <div class="sky-label">Actors</div>
-            </div>
-            <div class="sky-col">
-              <div class="sky-count">479</div>
-              <div class="sky-wrap"><div class="sky-bar" style="--bar-size:17.8%"></div></div>
-              <div class="sky-label">ATT&amp;CK</div>
-            </div>
-            <div class="sky-col">
-              <div class="sky-count">646</div>
-              <div class="sky-wrap"><div class="sky-bar sage" style="--bar-size:24.0%"></div></div>
-              <div class="sky-label">CVEs</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-kicker">Usable coverage</div>
-          <h3 class="viz-title">Most ingested articles already have a current extraction in the searchable corpus</h3>
-          <p class="viz-sub">The archive is ahead of the latest extraction pass, but the searchable slice already covers the vast majority of ingested articles.</p>
-
-          <div class="band-card">
-            <div class="compare-head">
-              <div>
-                <div class="compare-label">Articles with current extractions</div>
-                <div class="compare-detail">981 of 1,078 ingested articles currently have a latest extraction record in Postgres. The remaining 97 are loaded in the archive but still need a current extraction pass.</div>
-              </div>
-              <div class="compare-stat">
-                <strong>91.0%</strong>
-                <span>97 articles pending extraction</span>
-              </div>
-            </div>
-            <div class="band split-band">
-              <div class="done" style="width:91.0%"></div>
-              <div class="remaining" style="width:9.0%"></div>
-            </div>
-            <div class="legend-list">
-              <div class="legend-row">
-                <span class="legend-key"><span class="legend-dot sage"></span>Current extraction coverage</span>
-                <strong>981</strong>
-              </div>
-              <div class="legend-row">
-                <span class="legend-key"><span class="legend-dot signal"></span>Ingested without current extraction</span>
-                <strong>97</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card source-mix-card">
-        <div class="card-kicker">Source mix</div>
-        <h3 class="viz-title">Article inventory is now distributed across four ingested data sources</h3>
-        <p class="viz-sub">This horizontal bar measures total ingested article volume by source. Extraction coverage above shows how much of that inventory already has a current normalized result.</p>
-
-        <div class="source-band" role="img" aria-label="Article counts by source: Google Mandiant 402, Cisco Talos 293, Microsoft Security 236, CrowdStrike 147.">
-          <div class="source-segment signal" style="width:37.3%"></div>
-          <div class="source-segment steel" style="width:27.2%"></div>
-          <div class="source-segment amber" style="width:21.9%"></div>
-          <div class="source-segment sage" style="width:13.6%"></div>
-        </div>
-
-        <div class="source-list">
-          <div class="source-row">
-            <div class="source-meta">
-              <span class="legend-dot signal"></span>
-              <span class="source-name">Google/Mandiant</span>
-              <span class="source-count">402 articles</span>
-            </div>
-            <span class="source-share">37.3%</span>
-          </div>
-          <div class="source-row">
-            <div class="source-meta">
-              <span class="legend-dot steel"></span>
-              <span class="source-name">Cisco Talos</span>
-              <span class="source-count">293 articles</span>
-            </div>
-            <span class="source-share">27.2%</span>
-          </div>
-          <div class="source-row">
-            <div class="source-meta">
-              <span class="legend-dot amber"></span>
-              <span class="source-name">Microsoft Security</span>
-              <span class="source-count">236 articles</span>
-            </div>
-            <span class="source-share">21.9%</span>
-          </div>
-          <div class="source-row">
-            <div class="source-meta">
-              <span class="legend-dot sage"></span>
-              <span class="source-name">CrowdStrike</span>
-              <span class="source-count">147 articles</span>
-            </div>
-            <span class="source-share">13.6%</span>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <div class="pipeline-bar">
-      <div class="pb-main">
-        <div class="pb-label">At a glance</div>
-        <div class="pb-items">
-          <div class="pb-item">Data sources <strong>4</strong></div>
-          <div class="pb-item">Article inventory <strong>1,078</strong></div>
-          <div class="pb-item">Current extractions <strong>981</strong></div>
-          <div class="pb-item">Core strength <strong>source-linked findings</strong></div>
-          <div class="pb-item">Updated <strong>Mar 28, 2026</strong></div>
-        </div>
-      </div>
-      <div class="pb-cta">
-        <a class="pb-link" href="https://github.com/RubiksTwist/opticLab/releases/latest" target="_blank" rel="noopener">Download latest release</a>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-      <div>OPTIC - Open Provenance Threat Intelligence Corpus</div>
-      <div class="footer-links">
-        <a href="https://github.com/RubiksTwist/opticLab" target="_blank" rel="noopener">Project on GitHub</a>
-        <a href="https://www.linkedin.com/in/alex-cheung-878632290/" target="_blank" rel="noopener">Alex Cheung on LinkedIn</a>
-      </div>
-      <div>Not affiliated with Google, Mandiant, or MITRE - MIT License</div>
-    </footer>
-
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
+</header>
 
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#run"><span>Open-source release coming</span><span class="muted">What is public now</span></a>
+        <h1 id="hero-h">Threat-intel database for AI agents</h1>
+        <p class="hero__lead">OPTIC holds 3,637 reports from six security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="benchmark.html">See the benchmark</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="3636" role="img" aria-label="An agent calls OPTIC's who_uses tool for PlugX and gets 33 actors in 54 reports, each with a quoted sentence, vendor, date and link">
+        <div class="ly-piece mcp" aria-hidden="true">
+          <div class="mcp__bar"><span><i></i><i></i><i></i></span><span>Agent session <span class="mcp__hide">/</span> <b>OPTIC MCP</b></span></div>
+          <div class="mcp__side">
+            <p>Tools</p>
+            <span class="mcp__tool">actor_brief</span>
+            <span class="mcp__tool is-on">who_uses</span>
+            <span class="mcp__tool">whats_new</span>
+            <span class="mcp__tool">claim_evidence</span>
+            <span class="mcp__tool">report_counts</span>
+          </div>
+          <div class="mcp__main">
+            <div class="mcp__call">who_uses(<span>"PlugX"</span>)</div>
+            <div class="mcp__head">PlugX: 33 threat actors in 54 reports from 4 vendors use, deploy, exploit, or abuse it.</div>
+            <div class="mcp__row">
+              <span><b>Mustang Panda</b> <small>14 reports, 4 vendors, 2018-06-15 to 2025-12-15</small></span>
+              <q>Researchers have previously observed MUSTANG PANDA using HTML smuggling to deliver PlugX malware (in a campaign known as 'SmugX').</q>
+              <span class="mcp__src">Sophos 2025-12-15 sophos.com/en-us/blog/game-of-clones-sophos-and-the-mitre-attck-enterprise-2025-evaluations</span>
+            </div>
+            <p class="mcp__more">Also APT41 (4 reports, 3 vendors), APT10 (2 reports, 2 vendors), Bronze Union (4 reports, 1 vendor) and 29 more named actors, each with its quote.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="benchmark" style="--hm: 2" aria-labelledby="benchmark-h">
+    <div class="wrap">
+      <div class="grid head-grid">
+        <h2 class="span-6" id="benchmark-h">OPTIC against web search on 15 questions</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Two agents on Claude Opus 5.5 answered the same pre-registered questions in five rounds. A blind checker judged every citation. OPTIC used less than half the tokens. It was slower, at 37 minutes against 29.</p>
+          <p><a class="link" href="benchmark.html">See the full benchmark</a></p>
+        </div>
+      </div>
+      <div class="grid bench">
+        <figure class="chart span-6" data-chart>
+          <h3>Total tokens in 5 rounds</h3>
+          <div class="legend"><span class="s-db"><i></i>OPTIC MCP, 5.4M in all</span><span class="s-web"><i></i>Web search, 11.4M in all</span></div>
+          <div class="cc" role="group" aria-label="Total tokens per round">
+            <div class="cc__plot">
+              <svg class="cc__svg" aria-hidden="true" focusable="false"><line class="base" x1="8.0%" x2="100%" y1="100.00%" y2="100.00%"/><text class="tick" x="0" y="100.00%" dy="0">0</text><line class="grid" x1="8.0%" x2="100%" y1="68.75%" y2="68.75%"/><text class="tick" x="0" y="68.75%" dy="4">1M</text><line class="grid" x1="8.0%" x2="100%" y1="37.50%" y2="37.50%"/><text class="tick" x="0" y="37.50%" dy="4">2M</text><line class="grid" x1="8.0%" x2="100%" y1="6.25%" y2="6.25%"/><text class="tick" x="0" y="6.25%" dy="4">3M</text><svg x="8.00%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="59.06%" width="24" height="40.94%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="52.75%" width="24" height="47.25%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">1</text></svg><svg x="26.40%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="70.75%" width="24" height="29.25%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="37.51%" width="24" height="62.49%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">2</text></svg><svg x="44.80%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="69.84%" width="24" height="30.16%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="6.39%" width="24" height="93.61%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">3</text></svg><svg x="63.20%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="56.47%" width="24" height="43.53%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="22.53%" width="24" height="77.47%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">4</text></svg><svg x="81.60%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="75.00%" width="24" height="25.00%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="25.13%" width="24" height="74.87%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">5</text></svg></svg>
+              <div class="cc__hits"><span class="cc__gutter" aria-hidden="true"></span><div class="cc__group" tabindex="0" role="img" data-tip="Round 1|1,310,066|1,511,882" aria-label="Round 1: OPTIC MCP 1,310,066 tokens, web search 1,511,882 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 2|936,051|1,999,836" aria-label="Round 2: OPTIC MCP 936,051 tokens, web search 1,999,836 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 3|965,249|2,995,454" aria-label="Round 3: OPTIC MCP 965,249 tokens, web search 2,995,454 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 4|1,392,942|2,478,959" aria-label="Round 4: OPTIC MCP 1,392,942 tokens, web search 2,478,959 tokens"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 5|799,848|2,395,850" aria-label="Round 5: OPTIC MCP 799,848 tokens, web search 2,395,850 tokens"></div></div>
+            </div>
+          </div>
+          <p class="bench-note">Most of the gap is web search re-reading the pages it fetched. Counting fresh tokens alone, OPTIC used 537,543 and web search used 629,920.</p>
+        </figure>
+        <figure class="chart span-6" data-chart>
+          <h3>Tool calls in 5 rounds</h3>
+          <div class="legend"><span class="s-db"><i></i>OPTIC MCP, 63 in all</span><span class="s-web"><i></i>Web search, 311 in all</span></div>
+          <div class="cc" role="group" aria-label="Tool calls per round">
+            <div class="cc__plot">
+              <svg class="cc__svg" aria-hidden="true" focusable="false"><line class="base" x1="8.0%" x2="100%" y1="100.00%" y2="100.00%"/><text class="tick" x="0" y="100.00%" dy="0">0</text><line class="grid" x1="8.0%" x2="100%" y1="71.43%" y2="71.43%"/><text class="tick" x="0" y="71.43%" dy="4">20</text><line class="grid" x1="8.0%" x2="100%" y1="42.86%" y2="42.86%"/><text class="tick" x="0" y="42.86%" dy="4">40</text><line class="grid" x1="8.0%" x2="100%" y1="14.29%" y2="14.29%"/><text class="tick" x="0" y="14.29%" dy="4">60</text><svg x="8.00%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="75.71%" width="24" height="24.29%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="11.43%" width="24" height="88.57%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">1</text></svg><svg x="26.40%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="84.29%" width="24" height="15.71%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="12.86%" width="24" height="87.14%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">2</text></svg><svg x="44.80%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="84.29%" width="24" height="15.71%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="5.71%" width="24" height="94.29%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">3</text></svg><svg x="63.20%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="78.57%" width="24" height="21.43%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="15.71%" width="24" height="84.29%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">4</text></svg><svg x="81.60%" width="18.40%" overflow="visible"><rect class="b-db" x="50%" y="87.14%" width="24" height="12.86%" rx="4" transform="translate(-25 0)"/><rect class="b-db" x="50%" y="100%" width="24" height="4" transform="translate(-25 -4)"/><rect class="b-web" x="50%" y="10.00%" width="24" height="90.00%" rx="4" transform="translate(1 0)"/><rect class="b-web" x="50%" y="100%" width="24" height="4" transform="translate(1 -4)"/><text class="xl" x="50%" y="100%" dy="22">5</text></svg></svg>
+              <div class="cc__hits"><span class="cc__gutter" aria-hidden="true"></span><div class="cc__group" tabindex="0" role="img" data-tip="Round 1|17|62" aria-label="Round 1: OPTIC MCP 17 tool calls, web search 62 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 2|11|61" aria-label="Round 2: OPTIC MCP 11 tool calls, web search 61 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 3|11|66" aria-label="Round 3: OPTIC MCP 11 tool calls, web search 66 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 4|15|59" aria-label="Round 4: OPTIC MCP 15 tool calls, web search 59 tool calls"></div><div class="cc__group" tabindex="0" role="img" data-tip="Round 5|9|63" aria-label="Round 5: OPTIC MCP 9 tool calls, web search 63 tool calls"></div></div>
+            </div>
+          </div>
+          <h3 class="seg-h">313 supported links for OPTIC, 203 for web search</h3>
+          <div class="seg" role="img" aria-label="Supported actor-to-tool links: 160 found only by OPTIC, 153 by both, 50 only by web search">
+            <span class="s-db" style="--v:160">160</span><span class="s-both" style="--v:153">153</span><span class="s-web" style="--v:50">50</span>
+          </div>
+          <div class="legend"><span class="s-db"><i></i>Only OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only web search</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="source" data-moment="word-highlight" aria-label="Source quotes" style="--hm: 2">
+    <div class="wrap">
+      <p class="t-label">Source quotes</p>
+      <p class="mo-wh__text">Every finding in OPTIC keeps <strong>the sentence it came from</strong>. When an agent says a group uses a tool, it can show you the vendor's own words, the date and the link.</p>
+      <div class="findings">
+        <article class="card finding">
+          <h3>Mustang Panda uses PlugX</h3>
+          <blockquote>&ldquo;Researchers have previously observed MUSTANG PANDA using HTML smuggling to deliver PlugX malware (in a campaign known as &lsquo;SmugX&rsquo;).&rdquo;</blockquote>
+          <p class="finding__src">Sophos, Dec 15, 2025</p>
+          <p><a class="link" href="https://www.sophos.com/en-us/blog/game-of-clones-sophos-and-the-mitre-attck-enterprise-2025-evaluations" aria-label="Read the Sophos report that says Mustang Panda uses PlugX">Read the report</a></p>
+        </article>
+        <article class="card finding">
+          <h3>Storm-0501 uses Sabbath ransomware</h3>
+          <blockquote>&ldquo;The threat actor initially deployed Sabbath ransomware in an attack against United States school districts in 2021.&rdquo;</blockquote>
+          <p class="finding__src">Microsoft Security, Aug 27, 2025</p>
+          <p><a class="link" href="https://www.microsoft.com/en-us/security/blog/2025/08/27/storm-0501s-evolving-techniques-lead-to-cloud-based-ransomware/" aria-label="Read the Microsoft Security report that says Storm-0501 uses Sabbath ransomware">Read the report</a></p>
+        </article>
+        <article class="card finding">
+          <h3>UAT-8837 uses Certipy</h3>
+          <blockquote>&ldquo;The threat actor uses a combination of tools in their post-compromise hands-on-keyboard operations, including Earthworm, Sharphound, DWAgent, and Certipy.&rdquo;</blockquote>
+          <p class="finding__src">Cisco Talos, Jan 15, 2026</p>
+          <p><a class="link" href="https://blog.talosintelligence.com/uat-8837/" aria-label="Read the Cisco Talos report that says UAT-8837 uses Certipy">Read the report</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <div class="grid head-grid">
+        <h2 class="span-6" id="method-h">How OPTIC reads a report. <span class="muted">Code checks every model step.</span></h2>
+        <div class="span-6 start-7 stack-4">
+          <p>GLM 5.3 Flash re-read the corpus in November 2026. It scored 88.4 to Claude Haiku 5.5's 89.4 at a sixth of the cost. Claude Sonnet then removed the 41% of inferred ATT&amp;CK mappings that lacked support.</p>
+          <p><a class="link" href="method.html">Read the method</a></p>
+        </div>
+      </div>
+      <div class="panel pipeline">
+        <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "free", "size": "band", "motion": {"pulse": "none"},
+          "alt": "A vendor report goes through a pattern pass in code, a read by GLM 5.3 Flash, and technique and link passes. Grounding gates and relationship votes check the result before it goes into PostgreSQL. The MCP tools read from PostgreSQL.",
+          "nodes": [
+            {"id": "rep", "label": "Vendor report", "icon": "ui:file-text", "meta": "3,637", "at": [0.09, 0.3], "atCompact": [0.5, 0.07]},
+            {"id": "pat", "label": "Pattern pass", "icon": "ui:scan-search", "meta": "Code", "at": [0.36, 0.3], "atCompact": [0.5, 0.21]},
+            {"id": "glm", "label": "GLM 5.3 Flash", "icon": "ui:bot", "meta": "Model", "at": [0.63, 0.3], "atCompact": [0.5, 0.36]},
+            {"id": "pas", "label": "Technique, link passes", "icon": "ui:list-checks", "meta": "Model", "at": [0.9, 0.3], "atCompact": [0.5, 0.5]},
+            {"id": "gat", "label": "Gates and votes", "icon": "ui:shield-check", "meta": "Code and model", "at": [0.9, 0.74], "atCompact": [0.5, 0.64]},
+            {"id": "pg", "label": "PostgreSQL", "icon": "postgres", "at": [0.55, 0.74], "atCompact": [0.5, 0.79]},
+            {"id": "mcp", "label": "MCP tools", "icon": "ui:plug", "meta": "5 tools", "at": [0.2, 0.74], "atCompact": [0.5, 0.93]}
+          ],
+          "edges": [{"from": "rep", "to": "pat"}, {"from": "pat", "to": "glm"}, {"from": "glm", "to": "pas"}, {"from": "pas", "to": "gat", "curve": "elbow"}, {"from": "gat", "to": "pg"}, {"from": "pg", "to": "mcp"}]
+        }</script></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="corpus" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="corpus-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="corpus-h">Reports by vendor. <span class="muted">Data current at Nov 30, 2026.</span></h2></div>
+      <div class="grid corpus">
+        <figure class="span-7" role="group" aria-label="Reports by vendor">
+          <div class="hb">
+            <div tabindex="0" data-tip="Unit 42|978" aria-label="Unit 42: 978 reports"><span class="hb__name">Unit 42</span><span class="hb__track"><span class="hb__bar" style="--v:84%"></span><span class="hb__v">978</span></span></div>
+            <div tabindex="0" data-tip="Sophos|787" aria-label="Sophos: 787 reports"><span class="hb__name">Sophos</span><span class="hb__track"><span class="hb__bar" style="--v:67.6%"></span><span class="hb__v">787</span></span></div>
+            <div tabindex="0" data-tip="Cisco Talos|666" aria-label="Cisco Talos: 666 reports"><span class="hb__name">Cisco Talos</span><span class="hb__track"><span class="hb__bar" style="--v:57.2%"></span><span class="hb__v">666</span></span></div>
+            <div tabindex="0" data-tip="Google/Mandiant|448" aria-label="Google/Mandiant: 448 reports"><span class="hb__name">Google/Mandiant</span><span class="hb__track"><span class="hb__bar" style="--v:38.5%"></span><span class="hb__v">448</span></span></div>
+            <div tabindex="0" data-tip="Microsoft Security|406" aria-label="Microsoft Security: 406 reports"><span class="hb__name">Microsoft Security</span><span class="hb__track"><span class="hb__bar" style="--v:34.9%"></span><span class="hb__v">406</span></span></div>
+            <div tabindex="0" data-tip="CrowdStrike|352" aria-label="CrowdStrike: 352 reports"><span class="hb__name">CrowdStrike</span><span class="hb__track"><span class="hb__bar" style="--v:30.2%"></span><span class="hb__v">352</span></span></div>
+          </div>
+        </figure>
+        <ul class="rows rows--spec span-4 start-9 counts" aria-label="Corpus counts">
+          <li><span class="rows__name">Findings</span><span class="rows__value">164,721</span></li>
+          <li><span class="rows__name">With a source quote</span><span class="rows__value">99.99%</span></li>
+          <li><span class="rows__name">Relationships</span><span class="rows__value">34,729</span></li>
+          <li><span class="rows__name">Actors</span><span class="rows__value">2,579</span></li>
+          <li><span class="rows__name">Malware families</span><span class="rows__value">7,351</span></li>
+          <li><span class="rows__name">CVEs</span><span class="rows__value">3,315</span></li>
+          <li><span class="rows__name">ATT&amp;CK technique IDs</span><span class="rows__value">782</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="tools-h">Five read-only MCP tools. <span class="muted">Each answer cites vendor, date and URL.</span></h2></div>
+      <div class="frame frame--lit fill tools-frame">
+      <div class="ui ui-tools tools-win">
+        <div class="mcp__bar"><span><i></i><i></i><i></i></span><span>OPTIC MCP <span class="mcp__hide">/</span> <b>Tools</b></span></div>
+        <table class="tools">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it answers</th><th scope="col">Arguments</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>actor_brief</code></th><td>A cross-vendor profile of one actor: names, attribution, tools, CVEs and targets.</td><td><code>actor, since</code></td></tr>
+          <tr><th scope="row"><code>who_uses</code></th><td>Which actors use a malware, tool, service or CVE.</td><td><code>name, since, limit</code></td></tr>
+          <tr><th scope="row"><code>whats_new</code></th><td>Reports since a date, and what appeared for the first time.</td><td><code>since, vendor, limit</code></td></tr>
+          <tr><th scope="row"><code>claim_evidence</code></th><td>Every quoted statement linking two named things.</td><td><code>subject, object</code></td></tr>
+          <tr><th scope="row"><code>report_counts</code></th><td>Reports per year or quarter that mention a set of names.</td><td><code>names, by, since</code></td></tr>
+        </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="analysis" style="--hm: 2" aria-labelledby="analysis-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="analysis-h">Published analysis. <span class="muted">Threat models and reports, newest first.</span></h2></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="unc3886" tabindex="0"><a class="rows__name" href="unc3886">UNC3886 threat model</a><p>A threat model for Juniper routers, Fortinet appliances, and VMware ESXi and vCenter.</p><span class="rows__value">Jun 7, 2026</span></li>
+          <li data-peek-to="unc6201" tabindex="0"><a class="rows__name" href="unc6201">UNC6201 threat model</a><p>How an attacker who exploits Dell RecoverPoint could reach VMware.</p><span class="rows__value">May 31, 2026</span></li>
+          <li data-peek-to="shinyhunters" tabindex="0"><a class="rows__name" href="shinyhunters.html">The Canvas extortion case: ShinyHunters</a><p>What ShinyHunters claimed about Canvas, and what Instructure confirmed.</p><span class="rows__value">May 8, 2026</span></li>
+          <li data-peek-to="pakistan" tabindex="0"><a class="rows__name" href="pakistan.html">Economy of pressure: Pakistan</a><p>Most targets are in India. The tools are cheap and easy to replace.</p><span class="rows__value">Apr 5, 2026</span></li>
+          <li data-peek-to="iran" tabindex="0"><a class="rows__name" href="iran.html">Patient operators: Iran</a><p>Eight years of Iran-linked access to government, telecom and defense networks.</p><span class="rows__value">Mar 25, 2026</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="unc3886" src="assets/articles/unc3886.jpg" alt="The first screen of the UNC3886 threat model" width="1300" height="1150" loading="lazy" data-source="client" data-subject="UNC3886 article page">
+          <img class="frame__img" data-peek-for="unc6201" src="assets/articles/unc6201.jpg" alt="The first screen of the UNC6201 threat model" width="1300" height="1150" loading="lazy" data-source="client" data-subject="UNC6201 article page" hidden>
+          <img class="frame__img" data-peek-for="shinyhunters" src="assets/articles/shinyhunters.jpg" alt="The first screen of The Canvas extortion case: ShinyHunters" width="1300" height="1150" loading="lazy" data-source="client" data-subject="ShinyHunters article page" hidden>
+          <img class="frame__img" data-peek-for="pakistan" src="assets/articles/pakistan.jpg" alt="The first screen of Economy of pressure: Pakistan" width="1300" height="1150" loading="lazy" data-source="client" data-subject="Pakistan article page" hidden>
+          <img class="frame__img" data-peek-for="iran" src="assets/articles/iran.jpg" alt="The first screen of Patient operators: Iran" width="1300" height="1150" loading="lazy" data-source="client" data-subject="Iran article page" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word" id="run">
+      <div class="section-head--split">
+        <div class="stack-4">
+          <h2 id="close-h">Run OPTIC yourself</h2>
+          <p class="t-lead">The PostgreSQL schema and a March 2026 database snapshot are on GitHub now. The application code and MCP server are being prepared for open-source release.</p>
+          <p class="t-small muted">OPTIC runs on PostgreSQL 16. The current corpus is about 2.3 GB, including extraction history.</p>
+        </div>
+        <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">OPTIC</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 footer__col"><h3>Site</h3><ul><li><a href="benchmark.html">Benchmark</a></li><li><a href="method.html">Method</a></li><li><a href="#analysis">Analysis</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/RubiksTwist/opticLab#readme">Project on GitHub</a></li><li><a href="https://github.com/RubiksTwist/opticLab/releases/latest">Download the March 2026 snapshot</a></li><li><a href="https://github.com/RubiksTwist/opticLab/blob/main/LICENSE">MIT License</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Contact</h3><ul><li><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 OPTIC, Open Provenance Threat Intelligence Corpus</span>
+        <span>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+  /* the charts' hover layer: one tooltip per chart, the same on keyboard focus; text set with textContent */
+  (() => {
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
+    const line = (txt, cls) => { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = txt; return p; };
+    const show = (el) => {
+      const [a, b, c] = el.dataset.tip.split('|');
+      tip.replaceChildren();
+      if (c !== undefined) {
+        const unit = el.closest('[data-chart]').querySelector('h3').textContent.startsWith('Tool') ? 'tool calls' : 'tokens';
+        tip.append(line(a, 'tip__t'));
+        const p1 = line('', 's-db'); p1.append(Object.assign(document.createElement('b'), { textContent: b }), ` ${unit}, OPTIC MCP`);
+        const p2 = line('', 's-web'); p2.append(Object.assign(document.createElement('b'), { textContent: c }), ` ${unit}, web search`);
+        tip.append(p1, p2);
+      } else {
+        const p = line('', ''); p.style.setProperty('--c', '#3f8fd0'); p.append(Object.assign(document.createElement('b'), { textContent: b }), ` reports, ${a}`); tip.append(p);
+      }
+      tip.hidden = false;
+      const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+      let x = r.left + r.width / 2 - t.width / 2 + scrollX; x = Math.max(scrollX + 8, Math.min(x, scrollX + innerWidth - t.width - 8));
+      tip.style.left = x + 'px'; tip.style.top = (r.top + scrollY - t.height - 8) + 'px';
+    };
+    const hide = () => { tip.hidden = true; };
+    document.querySelectorAll('[data-tip]').forEach((el) => {
+      el.addEventListener('pointerenter', () => show(el)); el.addEventListener('pointerleave', hide);
+      el.addEventListener('focus', () => show(el)); el.addEventListener('blur', hide);
+    });
+  })();
+</script>
 </body>
 </html>
-
