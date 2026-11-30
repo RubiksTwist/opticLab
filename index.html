@@ -133,10 +133,15 @@
   @media (max-width: 639px) { #tools .tools-frame { flex: 1 0 auto; } }
   /* a phone: each article link is a 44px tap target */
   @media (max-width: 639px) { #analysis .rows__name { display: inline-flex; align-items: center; min-height: 44px; } }
+  /* on a phone the list and the preview stack, so the grid takes its content's height and the section grows with it */
+  @media (max-width: 639px) { #analysis > .wrap > .grid.fill { flex: 0 0 auto; } }
   /* the article screenshots in the peek list */
   #analysis .frame--photo .frame__img { object-position: left top; }
   /* the article pages share the homepage paper: a hairline edge keeps the preview reading as a page */
   #analysis .frame--photo { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  /* the preview is a thumbnail of the article page: the frame keeps the image's own shape (1300 x 1150), so the
+     image is never enlarged or cropped */
+  #analysis .grid.fill > .frame--fill { flex: 0 0 auto; height: auto; aspect-ratio: 1300 / 1150; align-self: start; width: 100%; box-shadow: 0 12px 32px -18px rgb(24 33 38 / .35); }
   #analysis .rows__value { font-variant-numeric: normal; }
   .head-grid { margin-bottom: var(--head-gap); }
   .counts .rows__name { color: var(--ink); }
@@ -152,10 +157,8 @@
     #benchmark .bench > .chart { grid-column: auto / span 6; } #benchmark .cc__plot { height: 220px; }
     #corpus .corpus > figure { grid-column: 1 / span 7; } #corpus .counts { grid-column: 8 / -1; }
     #corpus .hb > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } #corpus .hb { gap: var(--s-5); }
-    #analysis .grid.fill > .frame--fill { flex: 0 0 auto; aspect-ratio: 5 / 4; }
     .closing__links .grid > .footer__col { grid-column: auto / span 4; }
   }
-  @media (min-width: 640px) and (max-width: 1279px) { #analysis { --h: 2; } }
   /* three stored findings under the source-quotes statement: the claim, the vendor's sentence, the report */
   .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-8); }
   .finding blockquote { margin: 0; font-size: var(--t-body); line-height: 1.55; color: var(--ink); }
@@ -370,7 +373,7 @@
     </div>
   </section>
 
-  <section class="section" id="analysis" style="--hm: 2" aria-labelledby="analysis-h">
+  <section class="section" id="analysis" aria-labelledby="analysis-h">
     <div class="wrap">
       <div class="section-head"><h2 id="analysis-h">Published analysis. <span class="muted">Threat models and reports, newest first.</span></h2></div>
       <div class="grid grid--top fill" data-peek>
@@ -393,7 +396,7 @@
   </section>
 </main>
 
-<footer class="footer closing footer--statement g2m" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word" id="run">
       <div class="section-head--split">
@@ -404,7 +407,6 @@
         </div>
         <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">OPTIC</p>
     </div>
     <div class="closing__links">
       <div class="grid">
