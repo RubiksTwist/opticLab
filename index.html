@@ -133,8 +133,10 @@
   @media (max-width: 639px) { #tools .tools-frame { flex: 1 0 auto; } }
   /* a phone: each article link is a 44px tap target */
   @media (max-width: 639px) { #analysis .rows__name { display: inline-flex; align-items: center; min-height: 44px; } }
-  /* on a phone the list and the preview stack, so the grid takes its content's height and the section grows with it */
-  @media (max-width: 639px) { #analysis > .wrap > .grid.fill { flex: 0 0 auto; } }
+  /* the preview keeps its own shape, so the grid takes its content's height and the section grows with it at every
+     width; from 1280 the section is at least one screen, not exactly one, so a short window never lays it over the footer */
+  #analysis > .wrap > .grid.fill { flex: 0 0 auto; }
+  @media (min-width: 1280px) { #analysis { height: auto; min-height: 100vh; min-height: 100svh; } }
   /* the article screenshots in the peek list */
   #analysis .frame--photo .frame__img { object-position: left top; }
   /* the article pages share the homepage paper: a hairline edge keeps the preview reading as a page */
