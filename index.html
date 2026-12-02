@@ -129,10 +129,18 @@
   .tools td:last-child code { color: #8fc3e6; font-size: 14px; }
   @media (max-width: 767px) { .tools thead { display: none; } .tools tr { display: grid; gap: 4px; padding: 14px 16px; border-top: 1px solid rgb(255 255 255 / .08); }
     .tools th, .tools td { padding: 0; border: 0; width: auto !important; } .tools td:last-child { display: none; } }
-  /* a phone: the tool window grows to its five rows instead of clipping them to the screen */
-  @media (max-width: 639px) { #tools .tools-frame { flex: 1 0 auto; } }
+  /* a phone: the tool window grows to its five rows instead of clipping them to the screen; tighter rows keep the
+     heading and all five tools on one screen */
+  @media (max-width: 639px) {
+    #tools .tools-frame { flex: 1 0 auto; padding: 12px; } .tools-win .mcp__bar { height: 36px; }
+    .tools tr { padding: 8px 14px; gap: 0; } .tools tbody th code { line-height: 1.3; } .tools td { font-size: 15px; line-height: 1.4; }
+  }
+  /* a phone: the hero's pill runs from the container's left line to its right, like the buttons under it */
+  @media (max-width: 639px) { .hero--centred .hero__c > .pill { justify-self: stretch; justify-content: center; } }
   /* a phone: each article link is a 44px tap target */
   @media (max-width: 639px) { #analysis .rows__name { display: inline-flex; align-items: center; min-height: 44px; } }
+  /* a phone: the list and its preview take two screens (--hm: 2); the rows share the rest as air, not a blank band */
+  @media (max-width: 639px) { #analysis .rows > li { padding-block: var(--s-6); } }
   /* the preview keeps its own shape, so the grid takes its content's height and the section grows with it at every
      width; from 1280 the section is at least one screen, not exactly one, so a short window never lays it over the footer */
   #analysis > .wrap > .grid.fill { flex: 0 0 auto; }
@@ -160,6 +168,18 @@
     #corpus .corpus > figure { grid-column: 1 / span 7; } #corpus .counts { grid-column: 8 / -1; }
     #corpus .hb > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } #corpus .hb { gap: var(--s-5); }
     .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+    /* every section exactly one screen, so each starts on a whole screen */
+    #corpus { --mo-gap: 20px; }
+    #corpus > .wrap > .corpus { flex: 1 1 auto; }
+    #corpus .corpus > figure { display: flex; flex-direction: column; }
+    #corpus .hb { flex: 1 1 auto; align-content: space-between; }
+    #corpus .counts { display: grid; align-content: space-between; }
+    #source .finding { padding-block: var(--s-5); }
+    #source .findings { margin-top: var(--s-5); }
+    /* the preview under the list takes the rest of the screen at full width: the top of the article page, cut at
+       the bottom and never enlarged (at most the image's own height at this width) */
+    #analysis > .wrap > .grid.fill { flex: 1 0 auto; }
+    #analysis .grid.fill > .frame--fill { flex: 1 1 0; aspect-ratio: auto; min-height: 160px; max-height: calc((100vw - 2 * var(--gut)) * 1150 / 1300); }
   }
   /* three stored findings under the source-quotes statement: the claim, the vendor's sentence, the report */
   .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-8); }
@@ -375,7 +395,7 @@
     </div>
   </section>
 
-  <section class="section" id="analysis" aria-labelledby="analysis-h">
+  <section class="section" id="analysis" style="--hm: 2" aria-labelledby="analysis-h">
     <div class="wrap">
       <div class="section-head"><h2 id="analysis-h">Published analysis. <span class="muted">Threat models and reports, newest first.</span></h2></div>
       <div class="grid grid--top fill" data-peek>
@@ -398,7 +418,7 @@
   </section>
 </main>
 
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--statement g2m" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word" id="run">
       <div class="section-head--split">
