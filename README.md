@@ -1,77 +1,74 @@
-# OPTICLab
+# OPTIC
 
-Public release bundle for OPTIC database materials.
+OPTIC is a threat intelligence corpus built from vendor research reports. Every actor, malware family, tool, CVE and relationship in it cites the report it came from, with the vendor, the publication date, the URL and the quoted sentence.
 
-This folder is intended to become the public GitHub repo contents for the database release. The static dashboard, schema, and orientation docs live in the repo. The PostgreSQL dump is staged under `release-assets/` so it can be uploaded as a GitHub Release asset instead of being committed into source control.
+OPTIC has two public parts:
 
-## Current corpus framing
+| Part | Where | What it is |
+| --- | --- | --- |
+| Corpus | [Releases in this repo](https://github.com/RubiksTwist/opticLab/releases/latest) | A SQLite database of the current corpus. A new release is published whenever the corpus changes. |
+| MCP server | [RubiksTwist/optic-mcp](https://github.com/RubiksTwist/optic-mcp) | Five read-only tools that let Claude, Codex or another MCP client query the corpus. |
 
-Use this distinction consistently in public copy:
+The MCP server downloads the corpus for you, so most people only need the MCP server.
 
-- `571` normalized Mandiant archive articles are preserved on disk.
-- `402` corpus-policy-filtered articles make up the current analyst-usable operational corpus.
-- Preferred wording: `402 analyst-usable reports in the production corpus, built from a 571-report normalized archive.`
+## Quick start
 
-This distinction matters because the operational corpus is the cleaner production search set. Archive-only articles remain preserved for review and reprocessing but are intentionally excluded from the production corpus.
+Use Python 3.11 or later.
 
-## Public release snapshot
-
-The downloadable PostgreSQL dump in `release-assets/` has been refreshed from the live `optic` PostgreSQL database on March 28, 2026.
-
-## Included
-
-- `index.html`: static dashboard copy reflecting the current operational corpus / normalized archive distinction.
-- `iran.html`: companion report linked from the dashboard and served as `/iran` on Cloudflare Pages.
-- `schema.sql`: PostgreSQL DDL for the OPTIC schema.
-- `schema-overview.md`: table-by-table explanation of the data model.
-- `release-assets/optic-postgres-2026-03-28.dump`: PostgreSQL custom-format dump for the March 28 public snapshot.
-- `release-assets/SHA256SUMS.txt`: checksum manifest for the dump.
-
-## Snapshot Metrics
-
-Snapshot source: live `optic` PostgreSQL database on March 28, 2026.
-
-| Metric | Value |
-| --- | --- |
-| Reports indexed | `1,103` |
-| Findings with source quotes | `37,949 / 38,312` (`99.1%`) |
-| Explicit findings | `30,700 / 38,312` (`80.1%`) |
-| Reports with named threat actors | `659 / 1,103` (`59.7%`) |
-| Reports with sector targeting | `717 / 1,103` (`65.0%`) |
-| Searchable IOCs | `16,283` |
-| Connected relationships | `2,665` |
-
-Additional release context:
-
-- The current working dashboard copy still distinguishes a narrower `402`-report analyst-usable operational corpus built from a `571`-article normalized archive.
-- The downloadable asset is a broader March 28, 2026 PostgreSQL snapshot with `1,103` reports loaded into PostgreSQL.
-- Public copy should not conflate the broader PostgreSQL snapshot with the narrower analyst-facing production corpus.
-
-## Restore
-
-Requirements:
-
-- PostgreSQL 16 client tools (`createdb` and `pg_restore`)
-- An empty target database
-
-Restore the release asset into a fresh database:
-
-```bash
-createdb opticlab
-pg_restore --clean --if-exists --no-owner --no-privileges -d opticlab release-assets/optic-postgres-2026-03-28.dump
+```sh
+python -m pip install git+https://github.com/RubiksTwist/optic-mcp
+optic-mcp download --dir ./data
+claude mcp add --transport stdio optic -- optic-mcp serve --db /absolute/path/to/data/optic-current.sqlite
 ```
 
-If you only want to inspect the schema before restoring data, review `schema.sql` directly or apply it to an empty database first.
+`optic-mcp download` fetches the latest release from this repo, checks it against `SHA256SUMS` and unpacks it. Setup for Claude Desktop and Codex is in the [MCP server README](https://github.com/RubiksTwist/optic-mcp#connect-a-client).
+
+The tools:
+
+- `actor_brief`: one actor across vendors, with names, attribution, tools, exploited CVEs, targets and latest reports.
+- `who_uses`: which actors use a given malware, tool, service or CVE.
+- `whats_new`: reports published since a date, and what the corpus saw for the first time.
+- `claim_evidence`: the stored links between two names, with their quotes.
+- `report_counts`: how many reports mention one or more names per year or quarter.
+
+## The corpus
+
+The December 6, 2026 release holds 4,406 reports from seven vendors, published from 2005 to December 2026:
+
+| Vendor | Reports |
+| --- | ---: |
+| Unit 42 | 979 |
+| Sophos | 788 |
+| Cisco Talos | 667 |
+| Kaspersky (Securelist) | 609 |
+| CrowdStrike | 507 |
+| Google/Mandiant | 448 |
+| Microsoft Security | 408 |
+
+It has 39,714 relationships, including 16,477 links from threat actors to malware or tools.
+
+Each release has these files:
+
+- `optic-current.sqlite.xz` and `optic-current.sqlite.zip`: the same database in two formats. Unpacked, it is about 1 GB.
+- `SHA256SUMS`: checksums for every file.
+- `manifest.json`: table counts, the database's SHA-256 and the reports new in that release.
+- `README.txt`: column types, what was left out, and example queries.
+- `sqlite-schema.sql` and `postgresql-schema.sql`: the schema in both databases.
+
+You can query the database without the MCP server:
+
+```sh
+sqlite3 -readonly optic-current.sqlite
+```
+
+A release holds one extraction per report, the one OPTIC prefers. Earlier extraction versions stay in OPTIC's working database.
+
+## This repository
+
+This repo also holds the [opticlab.net](https://opticlab.net) website. `index.html`, `benchmark.html`, `method.html` and the report pages are the site. `schema.sql` is the PostgreSQL schema, and `schema-overview.md` explains the tables.
 
 ## Licensing
 
-Frontend and schema code in this repository are licensed under the MIT License. Database snapshots, release assets, and written analytical content in this repository are licensed under CC BY-NC 4.0.
+Website and schema code in this repo are MIT licensed. The MCP server is MIT licensed in its own repo. OPTIC database snapshots and derived data are licensed under CC BY-NC 4.0, as described in [LICENSE-DATA.md](LICENSE-DATA.md).
 
-Underlying source reporting, trademarks, and third-party intelligence content remain the property of their respective owners, including Mandiant / Google Threat Intelligence.
-
-## Release Notes
-
-- Upload `release-assets/optic-postgres-2026-03-28.dump` as the GitHub Release asset for this snapshot.
-- Keep `schema.sql`, `schema-overview.md`, `index.html`, and this README in the public repo.
-- Do not describe the March 28 dump as the same thing as the `402`-report production corpus. Public copy should distinguish the operational corpus from the broader `1,103`-report PostgreSQL snapshot.
-- Verify the release asset against `release-assets/SHA256SUMS.txt` after upload.
+The reports OPTIC quotes, and the vendors' trademarks, belong to their publishers. A release grants no rights to that material.
