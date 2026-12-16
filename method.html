@@ -49,14 +49,14 @@
   <div class="wrap">
     <header class="doc-head">
       <h1>How OPTIC is built</h1>
-      <p class="lede">OPTIC reads threat reports published by six security vendors and stores what they say in a database. It records the actors, the malware and tools they used, who they targeted, the ATT&amp;CK techniques, and how those connect. A language model does the reading. Code checks every answer against the report text before anything is stored. Every stored finding keeps the sentence it came from.</p>
+      <p class="lede">OPTIC reads threat reports published by seven security vendors and stores what they say in a database. It records the actors, the malware and tools they used, who they targeted, the ATT&amp;CK techniques, and how those connect. A language model does the reading. Code checks every answer against the report text before anything is stored. Every stored finding keeps the sentence it came from.</p>
     </header>
 
     <dl class="figs">
-      <div><dt>Extraction models</dt><dd><span class="fig">GLM 5.3 Flash</span><span class="sub">It made 3,621 of the 3,637 current extractions. The other 16 are hand-built source packs. Claude Sonnet then made two passes over the corpus: a link pass that added about 3,000 links, and a check that removed 22,735 inferred ATT&amp;CK mappings.</span></dd></div>
+      <div><dt>Extraction models</dt><dd><span class="fig">GLM 5.3 Flash</span><span class="sub">It made 3,764 of the 4,412 current extractions. Claude Sonnet 5.5 read 488 Kaspersky reports, GPT-6.2 Sol and GPT-6 Luna read 144 CrowdStrike reports, and the other 16 are hand-built source packs. Claude Sonnet then made two passes over the corpus: a link pass that added about 3,000 links, and a check that removed 22,735 inferred ATT&amp;CK mappings.</span></dd></div>
       <div><dt>Last full run</dt><dd><span class="fig">Nov 23 to 28, 2026</span><span class="sub">The whole corpus was re-extracted with the current pipeline.</span></dd></div>
       <div><dt>Model calls per report</dt><dd><span class="fig">5 or more</span><span class="sub">A main read, a technique pass per section, a link pass, and two checking votes.</span></dd></div>
-      <div><dt>Findings with a quote</dt><dd><span class="fig">99.99%</span><span class="sub">164,704 of 164,721 findings keep their source sentence.</span></dd></div>
+      <div><dt>Findings with a quote</dt><dd><span class="fig">99.99%</span><span class="sub">204,958 of 204,975 findings keep their source sentence.</span></dd></div>
     </dl>
 
     <section class="block" aria-labelledby="steps-h" style="margin-top: var(--s-9)">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OPTIC: threat-intel database for AI agents</title>
-<meta name="description" content="OPTIC holds 3,637 reports from six security vendors and ties every finding to its source sentence. AI agents query it through OPTIC's own MCP server.">
+<meta name="description" content="OPTIC holds 4,412 reports from seven security vendors and ties every finding to its source sentence. AI agents query it through OPTIC's own MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OPTIC: threat-intel database for AI agents">
 <meta property="og:description" content="OPTIC ties every finding in vendor threat reports to its source sentence. Agents query it over MCP.">
@@ -103,14 +103,14 @@
   #benchmark .bench-note { margin-top: var(--s-4); max-width: 60ch; }
 
   /* vendor bars on the dark band: one series, value at the tip */
-  .hb { display: grid; gap: 56px; padding-top: var(--s-4); }
+  .hb { display: grid; gap: 42px; padding-top: var(--s-4); }
   .hb > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s-4); align-items: center; }
   .hb__name { font-size: 16px; }
   .hb__track { display: flex; align-items: center; gap: var(--s-3); }
   .hb__bar { height: 24px; width: var(--v); background: #3f8fd0; border-radius: 0 4px 4px 0; }
   .hb__v { font-variant-numeric: tabular-nums; font-size: 16px; }
   @media (max-width: 639px) {
-    #corpus .hb { gap: 8px; padding-top: 0; } #corpus .hb > div { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; }
+    #corpus .hb { gap: 6px; padding-top: 0; } #corpus .hb > div { grid-template-columns: 136px minmax(0, 1fr); gap: 12px; }
     #corpus .hb__name, #corpus .hb__v { font-size: 15px; } #corpus .hb__bar { height: 20px; }
     #corpus .counts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
     #corpus .counts > li { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }
@@ -221,7 +221,7 @@
       <div class="hero__c">
         <a class="pill" href="#run"><span>The OPTIC MCP server is public</span><span class="muted">Run it yourself</span></a>
         <h1 id="hero-h">Threat-intel database for AI agents</h1>
-        <p class="hero__lead">OPTIC holds 3,637 reports from six security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
+        <p class="hero__lead">OPTIC holds 4,412 reports from seven security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="benchmark.html">See the benchmark</a>
@@ -333,7 +333,7 @@
         <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "free", "size": "band", "motion": {"pulse": "none"},
           "alt": "A vendor report goes through a pattern pass in code, a read by GLM 5.3 Flash, and technique and link passes. Grounding gates and relationship votes check the result before it goes into PostgreSQL. The MCP tools read from PostgreSQL.",
           "nodes": [
-            {"id": "rep", "label": "Vendor report", "icon": "ui:file-text", "meta": "3,637", "at": [0.09, 0.3], "atCompact": [0.5, 0.07]},
+            {"id": "rep", "label": "Vendor report", "icon": "ui:file-text", "meta": "4,412", "at": [0.09, 0.3], "atCompact": [0.5, 0.07]},
             {"id": "pat", "label": "Pattern pass", "icon": "ui:scan-search", "meta": "Code", "at": [0.36, 0.3], "atCompact": [0.5, 0.21]},
             {"id": "glm", "label": "GLM 5.3 Flash", "icon": "ui:bot", "meta": "Model", "at": [0.63, 0.3], "atCompact": [0.5, 0.36]},
             {"id": "pas", "label": "Technique, link passes", "icon": "ui:list-checks", "meta": "Model", "at": [0.9, 0.3], "atCompact": [0.5, 0.5]},
@@ -349,26 +349,27 @@
 
   <section class="section ground-inverse" id="corpus" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="corpus-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="corpus-h">Reports by vendor. <span class="muted">Data current at Nov 30, 2026.</span></h2></div>
+      <div class="section-head"><h2 id="corpus-h">Reports by vendor. <span class="muted">Data current at Dec 16, 2026.</span></h2></div>
       <div class="grid corpus">
         <figure class="span-7" role="group" aria-label="Reports by vendor">
           <div class="hb">
-            <div tabindex="0" data-tip="Unit 42|978" aria-label="Unit 42: 978 reports"><span class="hb__name">Unit 42</span><span class="hb__track"><span class="hb__bar" style="--v:84%"></span><span class="hb__v">978</span></span></div>
-            <div tabindex="0" data-tip="Sophos|787" aria-label="Sophos: 787 reports"><span class="hb__name">Sophos</span><span class="hb__track"><span class="hb__bar" style="--v:67.6%"></span><span class="hb__v">787</span></span></div>
-            <div tabindex="0" data-tip="Cisco Talos|666" aria-label="Cisco Talos: 666 reports"><span class="hb__name">Cisco Talos</span><span class="hb__track"><span class="hb__bar" style="--v:57.2%"></span><span class="hb__v">666</span></span></div>
-            <div tabindex="0" data-tip="Google/Mandiant|448" aria-label="Google/Mandiant: 448 reports"><span class="hb__name">Google/Mandiant</span><span class="hb__track"><span class="hb__bar" style="--v:38.5%"></span><span class="hb__v">448</span></span></div>
-            <div tabindex="0" data-tip="Microsoft Security|406" aria-label="Microsoft Security: 406 reports"><span class="hb__name">Microsoft Security</span><span class="hb__track"><span class="hb__bar" style="--v:34.9%"></span><span class="hb__v">406</span></span></div>
-            <div tabindex="0" data-tip="CrowdStrike|352" aria-label="CrowdStrike: 352 reports"><span class="hb__name">CrowdStrike</span><span class="hb__track"><span class="hb__bar" style="--v:30.2%"></span><span class="hb__v">352</span></span></div>
+            <div tabindex="0" data-tip="Unit 42|980" aria-label="Unit 42: 980 reports"><span class="hb__name">Unit 42</span><span class="hb__track"><span class="hb__bar" style="--v:84.0%"></span><span class="hb__v">980</span></span></div>
+            <div tabindex="0" data-tip="Sophos|790" aria-label="Sophos: 790 reports"><span class="hb__name">Sophos</span><span class="hb__track"><span class="hb__bar" style="--v:67.7%"></span><span class="hb__v">790</span></span></div>
+            <div tabindex="0" data-tip="Cisco Talos|669" aria-label="Cisco Talos: 669 reports"><span class="hb__name">Cisco Talos</span><span class="hb__track"><span class="hb__bar" style="--v:57.3%"></span><span class="hb__v">669</span></span></div>
+            <div tabindex="0" data-tip="Kaspersky|609" aria-label="Kaspersky: 609 reports"><span class="hb__name">Kaspersky</span><span class="hb__track"><span class="hb__bar" style="--v:52.2%"></span><span class="hb__v">609</span></span></div>
+            <div tabindex="0" data-tip="CrowdStrike|507" aria-label="CrowdStrike: 507 reports"><span class="hb__name">CrowdStrike</span><span class="hb__track"><span class="hb__bar" style="--v:43.5%"></span><span class="hb__v">507</span></span></div>
+            <div tabindex="0" data-tip="Google/Mandiant|448" aria-label="Google/Mandiant: 448 reports"><span class="hb__name">Google/Mandiant</span><span class="hb__track"><span class="hb__bar" style="--v:38.4%"></span><span class="hb__v">448</span></span></div>
+            <div tabindex="0" data-tip="Microsoft Security|409" aria-label="Microsoft Security: 409 reports"><span class="hb__name">Microsoft Security</span><span class="hb__track"><span class="hb__bar" style="--v:35.1%"></span><span class="hb__v">409</span></span></div>
           </div>
         </figure>
         <ul class="rows rows--spec span-4 start-9 counts" aria-label="Corpus counts">
-          <li><span class="rows__name">Findings</span><span class="rows__value">164,721</span></li>
+          <li><span class="rows__name">Findings</span><span class="rows__value">204,975</span></li>
           <li><span class="rows__name">With a source quote</span><span class="rows__value">99.99%</span></li>
-          <li><span class="rows__name">Relationships</span><span class="rows__value">34,729</span></li>
-          <li><span class="rows__name">Actors</span><span class="rows__value">2,579</span></li>
-          <li><span class="rows__name">Malware families</span><span class="rows__value">7,351</span></li>
-          <li><span class="rows__name">CVEs</span><span class="rows__value">3,315</span></li>
-          <li><span class="rows__name">ATT&amp;CK technique IDs</span><span class="rows__value">782</span></li>
+          <li><span class="rows__name">Relationships</span><span class="rows__value">39,722</span></li>
+          <li><span class="rows__name">Actors</span><span class="rows__value">2,700</span></li>
+          <li><span class="rows__name">Malware families</span><span class="rows__value">8,580</span></li>
+          <li><span class="rows__name">CVEs</span><span class="rows__value">4,194</span></li>
+          <li><span class="rows__name">ATT&amp;CK technique IDs</span><span class="rows__value">901</span></li>
         </ul>
       </div>
     </div>
