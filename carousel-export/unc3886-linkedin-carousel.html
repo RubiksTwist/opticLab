@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPTIC Lab LinkedIn Carousel - UNC3886</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #162129;
+      --muted: #617078;
+      --line: rgba(22,33,41,.11);
+      --focus: #245e72;
+      --signal: #b24f35;
+      --amber: #9a6b24;
+      --green: #526f56;
+      --soft: #edf0eb;
+      --paper: rgba(255,255,255,.84);
+      --shadow: 0 18px 50px rgba(31,48,58,.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef1ec;
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0 48px;
+    }
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(22,33,41,.08);
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(circle at 84% 14%, rgba(178,79,53,.13), transparent 28%),
+        radial-gradient(circle at 8% 86%, rgba(36,94,114,.12), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.7), rgba(238,241,236,.74) 330px, #eef1ec),
+        repeating-linear-gradient(90deg, rgba(22,33,41,.035) 0 1px, transparent 1px 90px);
+      padding: 56px 64px;
+    }
+    .frame {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font: 600 .64rem/1 "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--focus);
+    }
+    .brand:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+    .strap {
+      margin-top: 34px;
+      font: 600 .68rem/1.3 "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--signal);
+    }
+    h1, h2, h3, p { margin: 0; }
+    .title {
+      margin-top: 16px;
+      font: 800 108px/.88 "Bricolage Grotesque", sans-serif;
+      letter-spacing: 0;
+      max-width: 10ch;
+    }
+    .title em,
+    .title .accent {
+      color: var(--focus);
+      font-style: normal;
+    }
+    .lede {
+      margin-top: 24px;
+      max-width: 31ch;
+      font-size: 1.48rem;
+      line-height: 1.52;
+      color: rgba(22,33,41,.84);
+    }
+    .deck {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .pill,
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font: 600 .66rem/1 "IBM Plex Mono", monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--focus);
+    }
+    .pill:nth-child(2n),
+    .chip:nth-child(2n) { color: var(--signal); }
+    .panel {
+      margin-top: 34px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 55px rgba(31,48,58,.07);
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .head h3 {
+      font: 800 1.24rem/1.1 "Bricolage Grotesque", sans-serif;
+    }
+    .small {
+      font: 600 .62rem/1.35 "IBM Plex Mono", monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.66);
+    }
+    .mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(178,79,53,.12);
+      color: var(--signal);
+      font: 800 1rem/1 "Bricolage Grotesque", sans-serif;
+    }
+    strong span {
+      display: block;
+      margin-bottom: 4px;
+      font: 600 .58rem/1 "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+    strong {
+      display: block;
+      font: 800 1.2rem/1.1 "Bricolage Grotesque", sans-serif;
+      color: var(--ink);
+    }
+    .layer p,
+    .card p,
+    .metric p,
+    .linkbox p {
+      margin-top: 8px;
+      font-size: 1.06rem;
+      line-height: 1.44;
+      color: rgba(22,33,41,.78);
+    }
+    .flow {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 48px 176px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.7);
+    }
+    .step b {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(36,94,114,.12);
+      color: var(--focus);
+      font: 800 .9rem/1 "Bricolage Grotesque", sans-serif;
+    }
+    .step strong {
+      font-size: 1.06rem;
+    }
+    .step span {
+      color: rgba(22,33,41,.76);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .grid2 {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .grid3 {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card,
+    .metric,
+    .linkbox {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .card h3,
+    .linkbox h3 {
+      margin-top: 10px;
+      font: 800 1.48rem/1.08 "Bricolage Grotesque", sans-serif;
+    }
+    .metric strong {
+      margin-top: 12px;
+      font-size: 3.4rem;
+      line-height: .9;
+      color: var(--focus);
+    }
+    .metric:nth-child(2) strong { color: var(--signal); }
+    .metric:nth-child(3) strong { color: var(--amber); }
+    .quote {
+      margin-top: 24px;
+      padding: 22px 24px;
+      border-left: 6px solid var(--signal);
+      border-radius: 12px;
+      background: rgba(255,255,255,.66);
+      font: 600 1.62rem/1.32 "Source Serif 4", Georgia, serif;
+      color: var(--ink);
+    }
+    .cta {
+      margin-top: 34px;
+      display: grid;
+      gap: 18px;
+    }
+    .url {
+      margin-top: 18px;
+      display: inline-flex;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(36,94,114,.09);
+      color: var(--focus);
+      font: 700 .72rem/1 "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .url:hover { color: var(--signal); }
+    .footer {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font: 600 .62rem/1.2 "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    @media print {
+      @page { size: 1080px 1350px; margin: 0; }
+      body { padding: 0; gap: 0; background: none; }
+      .slide { margin: 0; border: none; box-shadow: none; break-after: page; page-break-after: always; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+<section class="slide">
+  <div class="frame">
+    <div class="top"><div class="brand">opticLab.net</div><div class="tag">UNC3886 threat model</div></div>
+    <div class="strap">Network devices - security appliances - virtualization</div>
+    <h1 class="title">UNC3886 <em>Threat Model.</em></h1>
+    <p class="lede">UNC3886 concentrates on infrastructure control paths: routers, Fortinet appliances, ESXi, vCenter, VMware Tools, VMCI, and the identities that administer them.</p>
+    <div class="deck">
+      <div class="pill">Juniper</div>
+      <div class="pill">Fortinet</div>
+      <div class="pill">VMware</div>
+      <div class="pill">TACACS</div>
+    </div>
+    <div class="panel">
+      <div class="head"><h3>The defender read</h3><div class="small">Infrastructure access across the source pack</div></div>
+      <div class="stack">
+        <div class="layer">
+          <div class="mark">01</div>
+          <div><strong><span>Source pack</span>Bounded source record</strong><p>13 local Google/Mandiant source files and 122 direct UNC3886 relationship rows support the model.</p></div>
+        </div>
+        <div class="layer">
+          <div class="mark">02</div>
+          <div><strong><span>Asset class</span>Management-plane systems</strong><p>The core risk is durable access inside infrastructure administrators already trust.</p></div>
+        </div>
+        <div class="layer">
+          <div class="mark">03</div>
+          <div><strong><span>Evidence rule</span>Keep context separate</strong><p>Broad zero-day trend rows, Ivanti context, and UNC5221 material stay outside direct UNC3886 claims by default.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Short version - source record in article</span><span>opticlab.net/unc3886</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="top"><div class="brand">opticLab.net</div><div class="tag">Threat model step 1</div></div>
+    <div class="strap">Evidence-aware attack chain</div>
+    <h2 class="title" style="font-size:92px;max-width:10ch;">Admin accounts first.</h2>
+    <div class="panel">
+      <div class="head"><h3>Modeled chain</h3><div class="small">Caveated where the sources are caveated</div></div>
+      <div class="flow">
+        <div class="step"><b>1</b><strong>Initial access</strong><span>Caveated. Exposure and exploit context are strong; the first victim entry path still needs local proof.</span></div>
+        <div class="step"><b>2</b><strong>Identity control</strong><span>TACACS, vCenter, ESXi, Fortinet, and service accounts become the trust boundary.</span></div>
+        <div class="step"><b>3</b><strong>Execution</strong><span>Shell, scripts, process injection, VMware Tools Guest Operations, and appliance commands.</span></div>
+        <div class="step"><b>4</b><strong>Persistence</strong><span>TINYSHELL, malicious VIBs, VMCI backdoors, and Fortinet malware keep access close to infrastructure.</span></div>
+        <div class="step"><b>5</b><strong>Pivot</strong><span>Validate movement from devices and appliances into vCenter, ESXi hosts, guest VMs, and management networks.</span></div>
+      </div>
+      <div class="quote">Patch the CVEs first. Then check if your logs can show who accessed what.</div>
+    </div>
+    <div class="footer"><span>Modeled path for defender testing</span><span>opticlab.net/unc3886</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="top"><div class="brand">opticLab.net</div><div class="tag">Threat model step 2</div></div>
+    <div class="strap">Juniper / Fortinet / VMware</div>
+    <h2 class="title" style="font-size:88px;max-width:11ch;">Check routers, firewalls, and hypervisors.</h2>
+    <p class="lede" style="max-width:34ch;">Routers run for years without a reboot. Hypervisors have minimal logging. That's where UNC3886 plants itself.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="small">Network and security appliances</div>
+        <h3>Routers and Fortinet management</h3>
+        <p>Review Junos OS integrity, TACACS behavior, FortiGate, FortiManager, FortiAnalyzer, scripts, file writes, SSH, and appliance-to-virtualization paths.</p>
+        <div class="deck">
+          <div class="chip">TINYSHELL</div>
+          <div class="chip">GHOSTTOWN</div>
+          <div class="chip">CASTLETAP</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="small">Virtualization control plane</div>
+        <h3>ESXi, vCenter, Tools, VMCI</h3>
+        <p>Validate VIB inventory, VMCI sockets, vCenter tasks, Guest Operations, service accounts, hostd logs, vmsvc logs, and guest process telemetry.</p>
+        <div class="deck">
+          <div class="chip">VIRTUALPITA</div>
+          <div class="chip">VMCI</div>
+          <div class="chip">hostd.log</div>
+        </div>
+      </div>
+    </div>
+    <div class="quote">Pull your TACACS logs. Pull your FortiManager logs. Who logged in, when, and from where?</div>
+    <div class="footer"><span>Infrastructure telemetry beats endpoint assumptions</span><span>opticlab.net/unc3886</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="top"><div class="brand">opticLab.net</div><div class="tag">Threat model step 3</div></div>
+    <div class="strap">Evidence boundaries matter</div>
+    <h2 class="title" style="font-size:82px;max-width:11ch;">We traced 6 CVEs directly.</h2>
+    <div class="panel">
+      <div class="head"><h3>The data</h3><div class="small">Direct findings from our sources</div></div>
+      <div class="grid3">
+        <div class="metric">
+          <div class="small">Direct CVEs</div>
+          <strong>6</strong>
+          <ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2022-22948</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2022-41328</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2022-42475</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2023-20867</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2023-34048</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2025-21590</li>
+          </ul>
+        </div>
+        <div class="metric">
+          <div class="small">Tools / malware</div>
+          <strong>19</strong>
+          <ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">TINYSHELL</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">GHOSTTOWN</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CASTLETAP</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">THINCRUST</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">TABLEFLIP</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">VIRTUALPITA</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4; color: var(--muted);">+ 13 more</li>
+          </ul>
+        </div>
+        <div class="metric">
+          <div class="small">Excluded</div>
+          <strong>0</strong>
+          <ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">UNC5221</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">BRICKSTORM</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">CVE-2025-0282</li>
+            <li style="padding: 4px 0; font-size: 0.95rem; line-height: 1.4;">Zero-day trends</li>
+          </ul>
+          <p style="margin: 12px 0 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.4;">Unless directly linked to UNC3886</p>
+        </div>
+      </div>
+      <div class="quote">We list 6 CVEs directly tied to UNC3886. The rest stays in the "context" pile until we find the connection.</div>
+    </div>
+    <div class="footer"><span>Context-only sources are labeled in the full appendix</span><span>opticlab.net/unc3886</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="top"><div class="brand">opticLab.net</div><div class="tag">Threat model close</div></div>
+    <div class="strap">Read the full article and source record</div>
+    <h2 class="title" style="font-size:92px;max-width:10ch;">Baseline your logs now.</h2>
+    <p class="lede" style="max-width:34ch;">Use the article as the evidence record, then start from the management-plane logs that prove who accessed what.</p>
+    <div class="cta">
+      <div class="linkbox">
+        <div>
+          <h3>Full UNC3886 article</h3>
+          <p>All evidence, source boundaries, detection logic, and relationship inventory for the model.</p>
+        </div>
+        <a class="url" href="https://opticlab.net/unc3886">opticlab.net/unc3886</a>
+      </div>
+      <div class="linkbox">
+        <div>
+          <h3>OPTIC Lab</h3>
+          <p>Browse the research archive, schemas, and generated threat-model work behind the carousel.</p>
+        </div>
+        <a class="url" href="https://opticlab.net">opticlab.net</a>
+      </div>
+    </div>
+    <div class="footer"><span>Carousel summary - published article is the evidence record</span><span>opticlab.net/unc3886</span></div>
+  </div>
+</section>
+</body>
+</html>

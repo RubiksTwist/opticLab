@@ -5,3 +5,5 @@ carousel-export/slide-*.png
 release-assets/*.sql.gz
 .taste-skill/
 __pycache__/
+carousel-export/*.pdf
+carousel-export/*-cover.png

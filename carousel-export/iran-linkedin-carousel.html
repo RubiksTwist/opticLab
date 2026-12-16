@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>opticLab.net LinkedIn Carousel - Patient Operators</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6ecef;
+      --paper: #f7f8f6;
+      --paper-strong: #ffffff;
+      --ink: #182126;
+      --muted: #5b6971;
+      --line: rgba(24,33,38,.12);
+      --steel: #295a6f;
+      --steel-soft: rgba(41,90,111,.10);
+      --steel-mid: rgba(41,90,111,.18);
+      --signal: #c24a3a;
+      --signal-soft: rgba(194,74,58,.10);
+      --signal-mid: rgba(194,74,58,.22);
+      --amber: #c88b2a;
+      --amber-soft: rgba(200,139,42,.10);
+      --shadow: 0 18px 50px rgba(31,48,58,.09);
+      --shadow-sm: 0 8px 24px rgba(31,48,58,.08);
+    }
+
+    * , *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.5), transparent 280px),
+        linear-gradient(180deg, #e7edf0 0%, #edf0ec 100%);
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0 48px;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.52), transparent 300px),
+        linear-gradient(180deg, #e7edf0 0%, #edf0ec 100%);
+      border: 1px solid rgba(24,33,38,.08);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      padding: 58px 64px 56px;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(194,74,58,.11), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(41,90,111,.09), transparent 38%);
+      pointer-events: none;
+    }
+
+    .frame {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .66rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--steel);
+      font-weight: 500;
+    }
+
+    .brand::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      flex-shrink: 0;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+    }
+
+    .strap {
+      margin-top: 38px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--signal);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .strap::after {
+      content: "";
+      width: 74px;
+      height: 1px;
+      background: var(--signal);
+      opacity: .55;
+    }
+
+    .hero-title {
+      margin: 18px 0 0;
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 126px;
+      line-height: .88;
+      letter-spacing: -.07em;
+      font-weight: 800;
+      max-width: 8ch;
+    }
+
+    .hero-title em {
+      color: var(--signal);
+      font-style: normal;
+    }
+
+    .cover-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 42px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .cover-copy {
+      min-width: 0;
+    }
+
+    .cover-title {
+      margin: 0;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-preline {
+      display: block;
+      font-size: 72px;
+      line-height: .9;
+      letter-spacing: -.05em;
+      font-weight: 700;
+      color: var(--signal);
+    }
+
+    .hero-line {
+      display: block;
+      font-size: 118px;
+      line-height: .86;
+      letter-spacing: -.07em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .lede {
+      margin-top: 28px;
+      max-width: 34ch;
+      font-size: 1.42rem;
+      line-height: 1.62;
+      color: rgba(24,33,38,.84);
+    }
+
+    .cover-copy .lede {
+      max-width: 29ch;
+      font-size: 1.52rem;
+      line-height: 1.54;
+    }
+
+    .cover-map-card {
+      margin-top: 78px;
+      justify-self: end;
+      transform: translateX(28px);
+      padding: 18px 20px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cover-map-head {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(24,33,38,.08);
+    }
+
+    .cover-map-head h3 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.72rem;
+      line-height: .96;
+      letter-spacing: -.04em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cover-map-head .fig-meta {
+      justify-self: start;
+    }
+
+    .cover-map-table {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cover-map-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(24,33,38,.06);
+    }
+
+    .cover-map-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cover-country {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.04;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cover-surface {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cover-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(41,90,111,.18);
+      background: rgba(41,90,111,.16);
+      color: #244f63;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .54rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .deck-meta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow-sm);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .68rem;
+      letter-spacing: .04em;
+      color: var(--steel);
+    }
+
+    .url-pills {
+      margin-top: auto;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .url-pill {
+      min-width: 0;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.82);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .url-label {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .6rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .url-value {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.22rem;
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin-top: 34px;
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 74px;
+      line-height: .92;
+      letter-spacing: -.06em;
+      font-weight: 800;
+      max-width: 10ch;
+    }
+
+    .section-title.wide-title {
+      max-width: 13ch;
+    }
+
+    .section-intro {
+      margin-top: 18px;
+      max-width: 42ch;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: rgba(24,33,38,.82);
+    }
+
+    .figure-followup {
+      margin-top: 10px;
+      width: 100%;
+      max-width: none;
+    }
+
+    .figure-followup p {
+      margin: 0;
+      max-width: 66ch;
+      font-size: .97rem;
+      line-height: 1.58;
+      color: rgba(24,33,38,.74);
+    }
+
+    .figure-card {
+      margin-top: 28px;
+      padding: 22px 24px 24px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fig-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .fig-head h3 {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 2rem;
+      line-height: .96;
+      letter-spacing: -.04em;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .fig-meta {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .figure-card figcaption {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(24,33,38,.10);
+      font-size: .97rem;
+      line-height: 1.58;
+      color: rgba(24,33,38,.74);
+      max-width: none;
+    }
+
+    .figure-insight {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(194,74,58,.14);
+      background: linear-gradient(180deg, rgba(194,74,58,.07), rgba(41,90,111,.04));
+    }
+
+    .figure-insight-label {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .58rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--signal);
+    }
+
+    .figure-insight p {
+      margin: 8px 0 0;
+      font-size: .95rem;
+      line-height: 1.55;
+      color: rgba(24,33,38,.82);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      padding: 0 12px 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      vertical-align: bottom;
+    }
+
+    .matrix-table td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid rgba(24,33,38,.06);
+      vertical-align: top;
+      font-size: .98rem;
+      line-height: 1.5;
+      color: rgba(24,33,38,.82);
+    }
+
+    .matrix-table tr:last-child td { border-bottom: none; }
+
+    .matrix-country {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-prov {
+      display: block;
+      margin-top: 4px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .56rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+
+    .sector-chip {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin: 2px 4px 0 0;
+      background: var(--steel-soft);
+      color: var(--steel);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .58rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border: 1px solid rgba(41,90,111,.12);
+    }
+
+    .grid-3 {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px 22px 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.76));
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card.kicker-signal { border-color: rgba(194,74,58,.18); }
+    .card.kicker-steel { border-color: rgba(41,90,111,.16); }
+    .card.kicker-amber { border-color: rgba(200,139,42,.16); }
+
+    .card-kicker {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.62rem;
+      line-height: 1;
+      letter-spacing: -.04em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-copy {
+      font-size: 1rem;
+      line-height: 1.62;
+      color: rgba(24,33,38,.8);
+    }
+
+    .card-copy strong { color: var(--ink); }
+
+    .quote-band {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(194,74,58,.18);
+      background: var(--signal-soft);
+      box-shadow: var(--shadow-sm);
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: rgba(24,33,38,.84);
+    }
+
+    .sequence {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .sequence-figure {
+      margin-top: 34px;
+    }
+
+    .sequence-figure .sequence {
+      margin-top: 0;
+    }
+
+    .sequence-figure figcaption {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(24,33,38,.10);
+      max-width: 70ch;
+      font-size: .97rem;
+      line-height: 1.58;
+      color: rgba(24,33,38,.74);
+    }
+
+    .step {
+      padding: 22px 18px 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.76));
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--signal-soft);
+      color: var(--signal);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .74rem;
+      font-weight: 500;
+    }
+
+    .step-title {
+      margin-top: 16px;
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      font-weight: 700;
+    }
+
+    .step-copy {
+      margin-top: 10px;
+      font-size: .95rem;
+      line-height: 1.56;
+      color: rgba(24,33,38,.78);
+    }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .trade-card {
+      padding: 14px 14px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(24,33,38,.10);
+      background: rgba(255,255,255,.82);
+      min-width: 0;
+    }
+
+    .trade-id {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .56rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+    }
+
+    .trade-card h4 {
+      margin: 8px 0 0;
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .trade-card p {
+      margin: 8px 0 0;
+      font-size: .84rem;
+      line-height: 1.45;
+      color: rgba(24,33,38,.76);
+    }
+
+    .trade-foot {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trade-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(41,90,111,.12);
+      overflow: hidden;
+    }
+
+    .trade-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--signal), var(--steel));
+    }
+
+    .trade-count {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .55rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lane-grid {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lane-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .58rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+    }
+
+    .lane-actors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .actor-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .58rem;
+      letter-spacing: .04em;
+      background: var(--steel-soft);
+      color: var(--steel);
+      border: 1px solid rgba(41,90,111,.14);
+    }
+
+    .footer-line {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .63rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+    }
+
+    .cta-stack {
+      margin-top: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .cta-card {
+      padding: 26px 28px 28px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta-title {
+      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      font-size: 2rem;
+      line-height: .98;
+      letter-spacing: -.05em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cta-copy {
+      margin-top: 8px;
+      max-width: 38ch;
+      font-size: 1.04rem;
+      line-height: 1.58;
+      color: rgba(24,33,38,.8);
+    }
+
+    .cta-url {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: .9rem;
+      line-height: 1.4;
+      color: var(--steel);
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--steel-mid);
+      background: var(--steel-soft);
+      max-width: 300px;
+      text-align: right;
+    }
+
+    .bottom-note {
+      margin-top: 24px;
+      max-width: 42ch;
+      font-size: 1.1rem;
+      line-height: 1.62;
+      color: rgba(24,33,38,.82);
+    }
+
+    @media print {
+      @page {
+        size: 1080px 1350px;
+        margin: 0;
+      }
+
+      html, body {
+        background: none;
+      }
+
+      body {
+        padding: 0;
+        gap: 0;
+      }
+
+      .slide {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <div class="frame">
+      <div class="topline">
+        <div class="brand">opticLab.net</div>
+        <div class="tag">Open Provenance Threat Intelligence Corpus</div>
+      </div>
+
+      <div class="strap">Iran &middot; Cyber Operations &middot; 2017&ndash;2025</div>
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <h1 class="hero-title cover-title">
+            <span class="hero-preline">Iran's</span>
+            <span class="hero-line">Patient</span>
+            <span class="hero-line">Operators</span>
+          </h1>
+          <p class="lede">The access wasn't built this month. Iran-linked operators spent eight years quietly inside government, aerospace, energy, and telecommunications networks &mdash; largely below detection thresholds. Here's what the documented record shows.</p>
+        </div>
+        <figure class="cover-map-card">
+          <div class="cover-map-head">
+            <h3>Target map</h3>
+            <div class="fig-meta">Documented surface</div>
+          </div>
+          <div class="cover-map-table" role="table" aria-label="Iran target map snapshot">
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">Israel</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">shipping</span>
+                <span class="cover-chip">energy</span>
+                <span class="cover-chip">healthcare</span>
+                <span class="cover-chip">government</span>
+              </div>
+            </div>
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">Albania</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">government</span>
+                <span class="cover-chip">disruption</span>
+              </div>
+            </div>
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">US</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">government</span>
+                <span class="cover-chip">research</span>
+                <span class="cover-chip">policy</span>
+              </div>
+            </div>
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">Turkey</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">government</span>
+                <span class="cover-chip">aerospace</span>
+                <span class="cover-chip">defense</span>
+              </div>
+            </div>
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">UAE</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">aerospace</span>
+                <span class="cover-chip">defense</span>
+              </div>
+            </div>
+            <div class="cover-map-row" role="row">
+              <div class="cover-country" role="cell">Azerbaijan</div>
+              <div class="cover-surface" role="cell">
+                <span class="cover-chip">NGOs</span>
+                <span class="cover-chip">activists</span>
+                <span class="cover-chip">media</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="deck-meta">
+        <div class="meta-pill">11 Google/Mandiant seed reports</div>
+        <div class="meta-pill">4 cited Cisco Talos articles</div>
+        <div class="meta-pill">Interactive feature at opticlab.net/iran</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="topline">
+        <div class="brand">opticLab.net</div>
+        <div class="tag">Article insight 1</div>
+      </div>
+
+      <div class="strap">Iran's Target Map</div>
+      <h2 class="section-title">Politics Drives Targeting.</h2>
+      <figure class="figure-card">
+        <div class="fig-head">
+          <h3>Cases that matter most</h3>
+          <span class="fig-meta">Target map readout</span>
+        </div>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="width: 23%;">Case</th>
+              <th style="width: 28%;">Documented surface</th>
+              <th style="width: 49%;">Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="matrix-country">Israel</div>
+                <span class="matrix-prov">5 reports · first explicit 2022</span>
+              </td>
+              <td>
+                <span class="sector-chip">shipping</span>
+                <span class="sector-chip">energy</span>
+                <span class="sector-chip">healthcare</span>
+                <span class="sector-chip">government</span>
+              </td>
+              <td>Sustained surveillance and access-building against strategically exposed sectors rather than overt signaling.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="matrix-country">Albania</div>
+                <span class="matrix-prov">3 reports · disruption case</span>
+              </td>
+              <td>
+                <span class="sector-chip">government</span>
+                <span class="sector-chip">public effect</span>
+              </td>
+              <td>The exception in the corpus: coercive signaling, where visible disruption is part of the political objective.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="matrix-country">Turkey</div>
+                <span class="matrix-prov">Talos before seed corpus</span>
+              </td>
+              <td>
+                <span class="sector-chip">government</span>
+                <span class="sector-chip">aerospace</span>
+                <span class="sector-chip">defense</span>
+              </td>
+              <td>Talos documents government targeting earlier than the Mandiant seed set, suggesting the access history runs deeper than the reporting surface shows.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="matrix-country">United States</div>
+                <span class="matrix-prov">research and government</span>
+              </td>
+              <td>
+                <span class="sector-chip">government</span>
+                <span class="sector-chip">research</span>
+                <span class="sector-chip">policy</span>
+              </td>
+              <td>Shows the campaign was not confined to the Middle East. Research, policy, and government communities also sat inside the surveillance picture.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="matrix-country">United Kingdom</div>
+                <span class="matrix-prov">paired with U.S. targeting</span>
+              </td>
+              <td>
+                <span class="sector-chip">government</span>
+                <span class="sector-chip">research</span>
+                <span class="sector-chip">think tanks</span>
+              </td>
+              <td>Reinforces that the target set follows political and policy relevance, not just regional proximity or infrastructure access.</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="matrix-country">Azerbaijan</div>
+                <span class="matrix-prov">surveillance outlier</span>
+              </td>
+              <td>
+                <span class="sector-chip">NGOs</span>
+                <span class="sector-chip">activists</span>
+                <span class="sector-chip">media</span>
+              </td>
+              <td>A different victim profile than the rest of the map, centered on civil-society visibility rather than strategic industry or infrastructure.</td>
+            </tr>
+          </tbody>
+        </table>
+        <figcaption>What looks like a country list is really a political map: Israel and Albania carry different logics, Turkey appears earlier than the seed corpus alone suggests, and Azerbaijan sits outside the main infrastructure-and-industry pattern.</figcaption>
+      </figure>
+
+      <div class="footer-line">
+        <span>Read the full feature</span>
+        <span>opticlab.net/iran</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="topline">
+        <div class="brand">opticLab.net</div>
+        <div class="tag">Article insight 2</div>
+      </div>
+
+      <div class="strap">Iran's Tradecraft</div>
+      <h2 class="section-title wide-title">Ordinary steps, durable access.</h2>
+      <figure class="figure-card">
+        <div class="fig-head">
+          <h3>Documented intrusion sequence</h3>
+          <div class="fig-meta">OPTIC technique layer · 11 seed reports</div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-card">
+            <div class="trade-id">T1204.002</div>
+            <h4>Malicious file execution</h4>
+            <p>User action opens the path.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:55%;"></span></div>
+              <div class="trade-count">6/11</div>
+            </div>
+          </div>
+          <div class="trade-card">
+            <div class="trade-id">T1078</div>
+            <h4>Valid account use</h4>
+            <p>Activity begins to look authorized.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:45%;"></span></div>
+              <div class="trade-count">5/11</div>
+            </div>
+          </div>
+          <div class="trade-card">
+            <div class="trade-id">T1071.001</div>
+            <h4>Application-layer C2</h4>
+            <p>Control rides inside expected web traffic.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:36%;"></span></div>
+              <div class="trade-count">4/11</div>
+            </div>
+          </div>
+          <div class="trade-card">
+            <div class="trade-id">T1068</div>
+            <h4>Privilege escalation</h4>
+            <p>A limited foothold becomes durable reach.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:36%;"></span></div>
+              <div class="trade-count">4/11</div>
+            </div>
+          </div>
+          <div class="trade-card">
+            <div class="trade-id">T1070.001</div>
+            <h4>Indicator removal</h4>
+            <p>Logs and artifacts are cleaned before discovery.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:27%;"></span></div>
+              <div class="trade-count">3/11</div>
+            </div>
+          </div>
+          <div class="trade-card">
+            <div class="trade-id">T1572</div>
+            <h4>Protocol tunneling</h4>
+            <p>Sessions move into harder-to-inspect channels.</p>
+            <div class="trade-foot">
+              <div class="trade-bar"><span class="trade-fill" style="width:27%;"></span></div>
+              <div class="trade-count">3/11</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Techniques are ordered by their position in the intrusion sequence, not by report frequency.</figcaption>
+        <div class="figure-insight">
+          <div class="figure-insight-label">Why it matters</div>
+          <p>The sequence becomes harder to see as it progresses: a malicious file becomes account activity, web traffic, privilege, and cleanup. By the time tunneling and indicator removal appear, defenders are no longer looking at a single suspicious event but at an environment adjusted to tolerate the intruder.</p>
+        </div>
+      </figure>
+
+      <div class="footer-line">
+        <span>Interactive figures and source notes</span>
+        <span>opticlab.net/iran</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="topline">
+        <div class="brand">opticLab.net</div>
+        <div class="tag">Article insight 3</div>
+      </div>
+
+      <div class="strap">Iran's Operators</div>
+      <h2 class="section-title">The ecosystem works as a division of labor.</h2>
+      <div class="lane-grid">
+        <div class="card kicker-signal">
+          <div class="lane-tag">Surveillance</div>
+          <div class="card-title">People as collection infrastructure</div>
+          <div class="lane-actors">
+            <span class="actor-chip">APT42</span>
+            <span class="actor-chip">APT39</span>
+          </div>
+          <div class="card-copy">Long-horizon visibility operations against researchers, journalists, officials, travel data, and telecommunications-linked personal records.</div>
+        </div>
+        <div class="card kicker-steel">
+          <div class="lane-tag">Access maintenance</div>
+          <div class="card-title">Custodians of foothold access</div>
+          <div class="lane-actors">
+            <span class="actor-chip">APT34</span>
+            <span class="actor-chip">UNC1860</span>
+            <span class="actor-chip">MuddyWater context</span>
+          </div>
+          <div class="card-copy">Quiet persistence inside government and telecom environments, preserving access that other parts of the ecosystem can use later.</div>
+        </div>
+        <div class="card kicker-amber">
+          <div class="lane-tag">Strategic pressure</div>
+          <div class="card-title">Access turned into leverage</div>
+          <div class="lane-actors">
+            <span class="actor-chip">UNC1549</span>
+            <span class="actor-chip">UNC3890</span>
+            <span class="actor-chip">APT33</span>
+          </div>
+          <div class="card-copy">Operations touching shipping, energy, healthcare, aerospace, and defense where technical access and geopolitical pressure converge.</div>
+        </div>
+        <div class="card">
+          <div class="lane-tag">Disruption edge</div>
+          <div class="card-title">Visible effect, selective use</div>
+          <div class="lane-actors">
+            <span class="actor-chip">UNC788</span>
+            <span class="actor-chip">HomeLand Justice</span>
+          </div>
+          <div class="card-copy">The Albania ROADSWEEP case shows what happens when the ecosystem shifts from patient access to public coercive signaling.</div>
+        </div>
+      </div>
+
+      <div class="figure-insight">
+        <div class="figure-insight-label">Why it matters</div>
+        <p>These lanes are different jobs in the same ecosystem. Some actors collect on people, some preserve footholds inside networks, some turn access into geopolitical leverage, and the Albania case shows what that system looks like when patient access gives way to public effect.</p>
+      </div>
+      <div class="footer-line">
+        <span>Project and methodology</span>
+        <span>opticlab.net</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="topline">
+        <div class="brand">opticLab.net</div>
+        <div class="tag">Call to action</div>
+      </div>
+
+      <div class="strap">Read more</div>
+      <h2 class="section-title">Read the article. Explore the project.</h2>
+      <p class="section-intro">If you want the full argument, the figures, and the linked source record, start with the Iran feature. If you want the larger corpus and the methodology behind it, start with opticLab.net.</p>
+
+      <div class="cta-stack">
+        <div class="cta-card">
+          <div>
+            <div class="cta-title">Patient Operators</div>
+            <div class="cta-copy">Read the full feature on Iran's cyber operations, 2017 through 2025, with interactive figures and source-linked evidence.</div>
+          </div>
+          <div class="cta-url">opticlab.net/iran</div>
+        </div>
+
+        <div class="cta-card">
+          <div>
+            <div class="cta-title">opticLab.net</div>
+            <div class="cta-copy">Explore the Open Provenance Threat Intelligence Corpus and the editorial features built from it.</div>
+          </div>
+          <div class="cta-url">opticlab.net</div>
+        </div>
+      </div>
+
+      <p class="bottom-note">Built for researchers, analysts, journalists, and defenders who want source-grounded threat intelligence that stays readable.</p>
+
+      <div class="footer-line">
+        <span>Open provenance threat intelligence corpus</span>
+        <span>opticlab.net</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
