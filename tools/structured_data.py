@@ -1,7 +1,8 @@
 """Write schema.org JSON-LD into each page between <!-- jsonld:start --> and <!-- jsonld:end --> in <head>.
 
-The homepage describes the corpus as a Dataset; each case page is an Article. Dates are the ones the homepage lists.
-Rerun after changing the table below: python tools/structured_data.py
+The homepage describes the corpus as a Dataset; every other page is an Article. Case-page dates are the ones the
+homepage lists; method and benchmark date from the commit that published them (7bdddb2).
+build_benchmark.py calls main() after rewriting its page. Rerun after changing the table below: python tools/structured_data.py
 Validate with https://search.google.com/test/rich-results.
 """
 import json
@@ -41,6 +42,8 @@ ARTICLES = {  # page: (headline, datePublished)
     "shinyhunters": ("The Canvas extortion case: ShinyHunters", "2026-05-08"),
     "unc6201": ("UNC6201 threat model", "2026-05-31"),
     "unc3886": ("UNC3886 threat model", "2026-06-07"),
+    "method": ("How OPTIC extracts and checks vendor reports", "2026-11-30"),
+    "benchmark": ("A pre-registered benchmark of OPTIC against web search", "2026-11-30"),
 }
 
 
@@ -71,9 +74,14 @@ def write(path: Path, data: dict) -> None:
         print(path.relative_to(ROOT))
 
 
-write(ROOT / "index.html", DATASET)
-for page, (headline, published) in ARTICLES.items():
-    for path in (ROOT / f"{page}.html", ROOT / page / "index.html"):
-        if path.exists():
-            meta = re.search(r'<meta name="description" content="([^"]*)"', path.read_text(encoding="utf-8"))
-            write(path, article(page, headline, published, meta.group(1).replace("&amp;", "&")))
+def main() -> None:
+    write(ROOT / "index.html", DATASET)
+    for page, (headline, published) in ARTICLES.items():
+        for path in (ROOT / f"{page}.html", ROOT / page / "index.html"):
+            if path.exists():
+                meta = re.search(r'<meta name="description" content="([^"]*)"', path.read_text(encoding="utf-8"))
+                write(path, article(page, headline, published, meta.group(1).replace("&amp;", "&")))
+
+
+if __name__ == "__main__":
+    main()
