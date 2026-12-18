@@ -322,6 +322,9 @@ def main() -> None:
         DATA.write_text(json.dumps(extract(json.loads(args.summary.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
     PAGE.write_text(render(json.loads(DATA.read_text(encoding="utf-8"))), encoding="utf-8")
     print(f"wrote {PAGE.relative_to(ROOT)} from {DATA.relative_to(ROOT)}")
+    from structured_data import main as write_structured_data  # the rewrite above drops the page's JSON-LD
+
+    write_structured_data()
 
 
 if __name__ == "__main__":
