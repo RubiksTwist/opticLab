@@ -185,7 +185,7 @@ TEMPLATE = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f7f5">
-<link rel="canonical" href="https://opticlab.net/benchmark.html">
+<link rel="canonical" href="https://opticlab.net/benchmark">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,8 +201,8 @@ TEMPLATE = """<!doctype html>
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="./"><span class="mark" data-mark="dots" aria-hidden="true"></span>OPTIC</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="benchmark.html" aria-current="page">Benchmark</a></div>
-      <div class="nav__item"><a class="nav__link" href="method.html">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/benchmark" aria-current="page">Benchmark</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method">Method</a></div>
       <div class="nav__item"><a class="nav__link" href="./#corpus">Corpus</a></div>
       <div class="nav__item"><a class="nav__link" href="./#tools">Tools</a></div>
       <div class="nav__item"><a class="nav__link" href="./#analysis">Analysis</a></div>
@@ -296,7 +296,7 @@ TEMPLATE = """<!doctype html>
     </section>
 
     <footer class="doc-foot">
-      <nav aria-label="Footer"><a href="./">OPTIC home</a><a href="method.html">Method</a><a href="https://github.com/RubiksTwist/opticLab">Project on GitHub</a><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></nav>
+      <nav aria-label="Footer"><a href="./">OPTIC home</a><a href="/method">Method</a><a href="https://github.com/RubiksTwist/opticLab">Project on GitHub</a><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></nav>
       <p>OPTIC, Open Provenance Threat Intelligence Corpus. MIT License.</p>
       <p>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</p>
     </footer>

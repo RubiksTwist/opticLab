@@ -317,7 +317,7 @@ function enterSteps(hero, h1, media) {
   // settles by itself (motion.css), even when it carries words of its own (a menu card, a note)
   const out = [];
   const take = el => {
-    if (el === h1 || el.contains(h1) || out.includes(el) || el.matches('img, picture, video, canvas, .frame__img')) return;
+    if (el === h1 || el.contains(h1) || out.includes(el) || el.matches('img, picture, video, canvas, .frame__img, [data-enter-still]')) return;
     if (media.includes(el) || media.some(m => el.contains(m))) return;
     if (el.matches('.btn-row')) { [...el.children].forEach(take); return; }
     const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());

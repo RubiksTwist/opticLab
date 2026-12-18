@@ -1,0 +1,79 @@
+"""Write schema.org JSON-LD into each page between <!-- jsonld:start --> and <!-- jsonld:end --> in <head>.
+
+The homepage describes the corpus as a Dataset; each case page is an Article. Dates are the ones the homepage lists.
+Rerun after changing the table below: python tools/structured_data.py
+Validate with https://search.google.com/test/rich-results.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://opticlab.net"
+AUTHOR = {"@type": "Person", "name": "Alex Cheung", "url": "https://www.linkedin.com/in/alex-cheung-878632290/"}
+LICENSE = "https://creativecommons.org/licenses/by-nc/4.0/"
+LATEST = "https://github.com/RubiksTwist/opticLab/releases/latest/download/"
+
+DATASET = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "OPTIC threat-intelligence corpus",
+    "description": ("Findings extracted from threat reports by seven security vendors (Google/Mandiant, Unit 42, Microsoft, "
+                    "Cisco Talos, Sophos, CrowdStrike and Kaspersky): threat actors, malware, tools, CVEs, ATT&CK "
+                    "techniques and the relationships between them. Every finding is tied to the sentence in the report "
+                    "it came from. A new SQLite snapshot is released whenever the corpus changes."),
+    "url": f"{SITE}/",
+    "sameAs": "https://github.com/RubiksTwist/opticLab",
+    "keywords": ["threat intelligence", "cyber threat actors", "MITRE ATT&CK", "malware", "CVE", "MCP"],
+    "license": LICENSE,
+    "isAccessibleForFree": True,
+    "creator": AUTHOR,
+    "distribution": [
+        {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": LATEST + "optic-current.sqlite.zip"},
+        {"@type": "DataDownload", "encodingFormat": "application/x-xz", "contentUrl": LATEST + "optic-current.sqlite.xz"},
+        {"@type": "DataDownload", "encodingFormat": "application/sql", "contentUrl": LATEST + "postgresql-schema.sql"},
+    ],
+}
+
+ARTICLES = {  # page: (headline, datePublished)
+    "iran": ("Patient operators: Iran's cyber operations, 2017 to 2025", "2026-03-25"),
+    "pakistan": ("Economy of pressure: Pakistan's cyber operations, 2019 to 2025", "2026-04-05"),
+    "shinyhunters": ("The Canvas extortion case: ShinyHunters", "2026-05-08"),
+    "unc6201": ("UNC6201 threat model", "2026-05-31"),
+    "unc3886": ("UNC3886 threat model", "2026-06-07"),
+}
+
+
+def article(page: str, headline: str, published: str, description: str) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": headline,
+        "description": description,
+        "datePublished": published,
+        "author": AUTHOR,
+        "publisher": {"@type": "Organization", "name": "OPTIC", "url": f"{SITE}/"},
+        "image": f"{SITE}/share.jpg",
+        "mainEntityOfPage": f"{SITE}/{page}",
+        "license": LICENSE,
+    }
+
+
+def write(path: Path, data: dict) -> None:
+    text = path.read_text(encoding="utf-8")
+    block = ('<!-- jsonld:start -->\n<script type="application/ld+json">\n'
+             + json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
+             + "\n</script>\n<!-- jsonld:end -->")
+    marked = re.compile(r"<!-- jsonld:start -->.*?<!-- jsonld:end -->", re.S)
+    new = marked.sub(lambda _: block, text) if marked.search(text) else text.replace("</head>", block + "\n</head>", 1)
+    if new != text:
+        path.write_text(new, encoding="utf-8")
+        print(path.relative_to(ROOT))
+
+
+write(ROOT / "index.html", DATASET)
+for page, (headline, published) in ARTICLES.items():
+    for path in (ROOT / f"{page}.html", ROOT / page / "index.html"):
+        if path.exists():
+            meta = re.search(r'<meta name="description" content="([^"]*)"', path.read_text(encoding="utf-8"))
+            write(path, article(page, headline, published, meta.group(1).replace("&amp;", "&")))

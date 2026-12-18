@@ -187,6 +187,50 @@
   .finding .finding__src { margin-top: auto; padding-top: var(--s-3); color: var(--muted); font-size: 15px; }
   @media (max-width: 1023px) { .findings { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-7); } }
 </style>
+<!-- jsonld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "OPTIC threat-intelligence corpus",
+  "description": "Findings extracted from threat reports by seven security vendors (Google/Mandiant, Unit 42, Microsoft, Cisco Talos, Sophos, CrowdStrike and Kaspersky): threat actors, malware, tools, CVEs, ATT&CK techniques and the relationships between them. Every finding is tied to the sentence in the report it came from. A new SQLite snapshot is released whenever the corpus changes.",
+  "url": "https://opticlab.net/",
+  "sameAs": "https://github.com/RubiksTwist/opticLab",
+  "keywords": [
+    "threat intelligence",
+    "cyber threat actors",
+    "MITRE ATT&CK",
+    "malware",
+    "CVE",
+    "MCP"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Person",
+    "name": "Alex Cheung",
+    "url": "https://www.linkedin.com/in/alex-cheung-878632290/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://github.com/RubiksTwist/opticLab/releases/latest/download/optic-current.sqlite.zip"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/x-xz",
+      "contentUrl": "https://github.com/RubiksTwist/opticLab/releases/latest/download/optic-current.sqlite.xz"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/sql",
+      "contentUrl": "https://github.com/RubiksTwist/opticLab/releases/latest/download/postgresql-schema.sql"
+    }
+  ]
+}
+</script>
+<!-- jsonld:end -->
 </head>
 <body>
 <!-- type: software (site-kind software)
@@ -221,10 +265,10 @@
       <div class="hero__c">
         <a class="pill" href="#run"><span>The OPTIC MCP server is public</span><span class="muted">Run it yourself</span></a>
         <h1 id="hero-h">Threat-intel database for AI agents</h1>
-        <p class="hero__lead">OPTIC holds 4,412 reports from seven security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
+        <p class="hero__lead" data-enter-still>OPTIC holds 4,412 reports from seven security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="benchmark.html">See the benchmark</a>
+          <a class="btn btn--secondary" href="/benchmark">See the benchmark</a>
         </div>
       </div>
       <div class="hero__window" data-fx="grain-gradient" data-fx-seed="3636" role="img" aria-label="An agent calls OPTIC's who_uses tool for PlugX and gets 33 actors in 54 reports, each with a quoted sentence, vendor, date and link">
@@ -259,7 +303,7 @@
         <h2 class="span-6" id="benchmark-h">OPTIC against web search on 15 questions</h2>
         <div class="span-6 start-7 stack-4">
           <p>Two agents on Claude Opus 5.5 answered the same pre-registered questions in five rounds. A blind checker judged every citation. OPTIC used less than half the tokens. It was slower, at 37 minutes against 29.</p>
-          <p><a class="link" href="benchmark.html">See the full benchmark</a></p>
+          <p><a class="link" href="/benchmark">See the full benchmark</a></p>
         </div>
       </div>
       <div class="grid bench">
@@ -326,7 +370,7 @@
         <h2 class="span-6" id="method-h">How OPTIC reads a report. <span class="muted">Code checks every model step.</span></h2>
         <div class="span-6 start-7 stack-4">
           <p>GLM 5.3 Flash re-read the corpus in November 2026. It scored 88.4 to Claude Haiku 5.5's 89.4 at a sixth of the cost. Claude Sonnet then removed the 41% of inferred ATT&amp;CK mappings that lacked support.</p>
-          <p><a class="link" href="method.html">Read the method</a></p>
+          <p><a class="link" href="/method">Read the method</a></p>
         </div>
       </div>
       <div class="panel pipeline">
@@ -403,9 +447,9 @@
         <ul class="rows span-6">
           <li data-peek-to="unc3886" tabindex="0"><a class="rows__name" href="unc3886">UNC3886 threat model</a><p>A threat model for Juniper routers, Fortinet appliances, and VMware ESXi and vCenter.</p><span class="rows__value">Jun 7, 2026</span></li>
           <li data-peek-to="unc6201" tabindex="0"><a class="rows__name" href="unc6201">UNC6201 threat model</a><p>How an attacker who exploits Dell RecoverPoint could reach VMware.</p><span class="rows__value">May 31, 2026</span></li>
-          <li data-peek-to="shinyhunters" tabindex="0"><a class="rows__name" href="shinyhunters.html">The Canvas extortion case: ShinyHunters</a><p>What ShinyHunters claimed about Canvas, and what Instructure confirmed.</p><span class="rows__value">May 8, 2026</span></li>
-          <li data-peek-to="pakistan" tabindex="0"><a class="rows__name" href="pakistan.html">Economy of pressure: Pakistan</a><p>Most targets are in India. The tools are cheap and easy to replace.</p><span class="rows__value">Apr 5, 2026</span></li>
-          <li data-peek-to="iran" tabindex="0"><a class="rows__name" href="iran.html">Patient operators: Iran</a><p>Eight years of Iran-linked access to government, telecom and defense networks.</p><span class="rows__value">Mar 25, 2026</span></li>
+          <li data-peek-to="shinyhunters" tabindex="0"><a class="rows__name" href="/shinyhunters">The Canvas extortion case: ShinyHunters</a><p>What ShinyHunters claimed about Canvas, and what Instructure confirmed.</p><span class="rows__value">May 8, 2026</span></li>
+          <li data-peek-to="pakistan" tabindex="0"><a class="rows__name" href="/pakistan">Economy of pressure: Pakistan</a><p>Most targets are in India. The tools are cheap and easy to replace.</p><span class="rows__value">Apr 5, 2026</span></li>
+          <li data-peek-to="iran" tabindex="0"><a class="rows__name" href="/iran">Patient operators: Iran</a><p>Eight years of Iran-linked access to government, telecom and defense networks.</p><span class="rows__value">Mar 25, 2026</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" data-peek-for="unc3886" src="assets/articles/unc3886.jpg" alt="The first screen of the UNC3886 threat model" width="1300" height="1150" loading="lazy" data-source="client" data-subject="UNC3886 article page">
@@ -433,7 +477,7 @@
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 footer__col"><h3>Site</h3><ul><li><a href="benchmark.html">Benchmark</a></li><li><a href="method.html">Method</a></li><li><a href="#analysis">Analysis</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Site</h3><ul><li><a href="/benchmark">Benchmark</a></li><li><a href="/method">Method</a></li><li><a href="#analysis">Analysis</a></li></ul></div>
         <div class="span-4 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/RubiksTwist/opticLab#readme">Project on GitHub</a></li><li><a href="https://github.com/RubiksTwist/optic-mcp">MCP server on GitHub</a></li><li><a href="https://github.com/RubiksTwist/opticLab/releases/latest">Download the latest snapshot</a></li><li><a href="https://github.com/RubiksTwist/opticLab/blob/main/LICENSE">MIT License</a></li></ul></div>
         <div class="span-4 footer__col"><h3>Contact</h3><ul><li><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></li></ul></div>
       </div>

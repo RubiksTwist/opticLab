@@ -258,7 +258,8 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 /* Once on load the hero enters (motion.js enter(), motion.md): the h1 line by line out of word masks,
    then its lead, each button and its facts 60ms apart, the picture settling; about 1.1 s.
    Markup: data-enter on the hero <section> and the one head line that sets html.m-enter before the
-   first paint (with its 700ms safety mark, m-enter-done). Only the words wait, and only in that window
+   first paint (with its 700ms safety mark, m-enter-done). A block marked data-enter-still never waits:
+   put it on the page's largest text (the lead), which Google times as the page's main content. Only the words wait, and only in that window
    until motion.js takes over (.is-entering): no script, reduced motion, print and data-motion="off"
    show the hero as written; a script later than the mark finds the words fading in here.
    The pictures (a photograph, a window, the collage) are never hidden, so nothing blinks or flashes
@@ -267,7 +268,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
    entrance starts or the mark passes. */
 @media screen and (prefers-reduced-motion: no-preference) {
   html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)):not([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage,
+    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)):not([data-enter-still], [data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage,
          :has([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage)) { opacity: 0; }
   /* the mark passed before motion.js arrived: the words fade in instead of appearing at once */
   html.m-enter.m-enter-done:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
