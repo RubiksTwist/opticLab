@@ -7,7 +7,9 @@ Validate with https://search.google.com/test/rich-results.
 """
 import json
 import re
+from datetime import date, datetime, time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://opticlab.net"
@@ -47,13 +49,18 @@ ARTICLES = {  # page: (headline, datePublished)
 }
 
 
+def published_at(day: str) -> str:
+    """Google's Rich Results Test wants a time and offset: midnight US Eastern keeps the listed day."""
+    return datetime.combine(date.fromisoformat(day), time(), ZoneInfo("America/New_York")).isoformat()
+
+
 def article(page: str, headline: str, published: str, description: str) -> dict:
     return {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": headline,
         "description": description,
-        "datePublished": published,
+        "datePublished": published_at(published),
         "author": AUTHOR,
         "publisher": {"@type": "Organization", "name": "OPTIC", "url": f"{SITE}/"},
         "image": f"{SITE}/share.jpg",
