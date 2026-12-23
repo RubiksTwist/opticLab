@@ -5,7 +5,8 @@
 Download the release with: gh release download -R RubiksTwist/opticLab -p optic-current.sqlite.xz
 Every figure goes to data/corpus.json and to the elements that name it: <b data-n="reports">7,596</b>. The vendor
 bars and the name chart are rebuilt between the corpus:vendors and corpus:names markers. Attributes cannot hold an
-element, so meta descriptions are matched by pattern. The script fails when a page lacks a figure it should show.
+element, so meta descriptions are matched by pattern. The script fails when a page lacks a figure it should show, or
+when an example on the home page is not in the release (tools/check_home_examples.py).
 
 A finding is one mention row: an entity in a report, with its quote. Threat actors are groups, so APT29 and Midnight
 Blizzard count once. Malware families and CVEs are distinct names. Technique IDs are the IDs as reports gave them.
@@ -147,6 +148,7 @@ def main() -> None:
                    lambda m: f"{m[1]}\n{readme_block(corpus, figures, lead)}\n{m[2]}", "README.md")
     readme.write_text(text, encoding="utf-8", newline="\n")
     subprocess.run([sys.executable, str(ROOT / "tools" / "structured_data.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "check_home_examples.py"), sys.argv[1]], check=True)
     print(json.dumps({k: v for k, v in corpus.items() if k != "vendors"}, indent=1))
 
 
