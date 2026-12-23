@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OPTIC: threat-intel database for AI agents</title>
-<meta name="description" content="OPTIC holds 4,412 reports from seven security vendors and ties every finding to its source sentence. AI agents query it through OPTIC's own MCP server.">
+<meta name="description" content="OPTIC holds 7,596 reports from 24 security research teams and ties every finding to its source sentence. AI agents query it through OPTIC's own MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OPTIC: threat-intel database for AI agents">
 <meta property="og:description" content="OPTIC ties every finding in vendor threat reports to its source sentence. Agents query it over MCP.">
@@ -103,18 +103,18 @@
   #benchmark .bench-note { margin-top: var(--s-4); max-width: 60ch; }
 
   /* vendor bars on the dark band: one series, value at the tip */
-  .hb { display: grid; gap: 42px; padding-top: var(--s-4); }
+  .hb { display: grid; gap: 18px; padding-top: var(--s-4); }
+  .hb__rest { margin-top: var(--s-5); max-width: 68ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
   .hb > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s-4); align-items: center; }
   .hb__name { font-size: 16px; }
   .hb__track { display: flex; align-items: center; gap: var(--s-3); }
   .hb__bar { height: 24px; width: var(--v); background: #3f8fd0; border-radius: 0 4px 4px 0; }
-  .hb__v { font-variant-numeric: tabular-nums; font-size: 16px; }
+  .hb__v { font-variant-numeric: lining-nums; font-size: 16px; }
   @media (max-width: 639px) {
     #corpus .hb { gap: 6px; padding-top: 0; } #corpus .hb > div { grid-template-columns: 136px minmax(0, 1fr); gap: 12px; }
     #corpus .hb__name, #corpus .hb__v { font-size: 15px; } #corpus .hb__bar { height: 20px; }
     #corpus .counts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
     #corpus .counts > li { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }
-    #corpus .counts > li:nth-child(2) { padding-top: 0; }
     #corpus .counts .rows__value { grid-column: 1; grid-row: 2; text-align: left; }
   }
 
@@ -193,7 +193,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "OPTIC threat-intelligence corpus",
-  "description": "Findings extracted from threat reports by seven security vendors (Google/Mandiant, Unit 42, Microsoft, Cisco Talos, Sophos, CrowdStrike and Kaspersky): threat actors, malware, tools, CVEs, ATT&CK techniques and the relationships between them. Every finding is tied to the sentence in the report it came from. A new SQLite snapshot is released whenever the corpus changes.",
+  "description": "Findings extracted from 7,596 reports from 24 security research teams, among them Google/Mandiant, Unit 42, Microsoft, Cisco Talos, Sophos, CrowdStrike and Kaspersky: threat actors, malware, tools, CVEs, ATT&CK techniques and the relationships between them. Every finding is tied to the sentence in the report it came from. A new SQLite snapshot is released whenever the corpus changes.",
   "url": "https://opticlab.net/",
   "sameAs": "https://github.com/RubiksTwist/opticLab",
   "keywords": [
@@ -265,13 +265,13 @@
       <div class="hero__c">
         <a class="pill" href="#run"><span>The OPTIC MCP server is public</span><span class="muted">Run it yourself</span></a>
         <h1 id="hero-h">Threat-intel database for AI agents</h1>
-        <p class="hero__lead" data-enter-still>OPTIC holds 4,412 reports from seven security vendors and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
+        <p class="hero__lead" data-enter-still>OPTIC holds 7,596 reports from 24 security research teams and ties every finding to the sentence it came from. Agents query it through OPTIC's own MCP server.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="/benchmark">See the benchmark</a>
         </div>
       </div>
-      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="3636" role="img" aria-label="An agent calls OPTIC's who_uses tool for PlugX and gets 33 actors in 54 reports, each with a quoted sentence, vendor, date and link">
+      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="3636" role="img" aria-label="An agent calls OPTIC's who_uses tool for PlugX and gets 43 actors in 102 reports, each with a quoted sentence, vendor, date and link">
         <div class="ly-piece mcp" aria-hidden="true">
           <div class="mcp__bar"><span><i></i><i></i><i></i></span><span>Agent session <span class="mcp__hide">/</span> <b>OPTIC MCP</b></span></div>
           <div class="mcp__side">
@@ -284,13 +284,13 @@
           </div>
           <div class="mcp__main">
             <div class="mcp__call">who_uses(<span>"PlugX"</span>)</div>
-            <div class="mcp__head">PlugX: 33 threat actors in 54 reports from 4 vendors use, deploy, exploit, or abuse it.</div>
+            <div class="mcp__head">PlugX: 43 threat actors in 102 reports from 14 vendors use, deploy, exploit, or abuse it.</div>
             <div class="mcp__row">
-              <span><b>Mustang Panda</b> <small>14 reports, 4 vendors, 2018-06-15 to 2025-12-15</small></span>
-              <q>Researchers have previously observed MUSTANG PANDA using HTML smuggling to deliver PlugX malware (in a campaign known as 'SmugX').</q>
-              <span class="mcp__src">Sophos 2025-12-15 sophos.com/en-us/blog/game-of-clones-sophos-and-the-mitre-attck-enterprise-2025-evaluations</span>
+              <span><b>Mustang Panda</b> <small>42 reports, 12 vendors, 2018-06-15 to 2026-08-14</small></span>
+              <q>HoneyMyte used PlugX as the initial post-compromise implant to deploy the CoolClient components.</q>
+              <span class="mcp__src">Kaspersky 2026-08-14 securelist.com/honeymyte-coolclient-driver-rootkit/121028</span>
             </div>
-            <p class="mcp__more">Also APT41 (4 reports, 3 vendors), APT10 (2 reports, 2 vendors), Bronze Union (4 reports, 1 vendor) and 29 more named actors, each with its quote.</p>
+            <p class="mcp__more">Also APT41 (8 reports, 6 vendors), LuckyMouse (7 reports, 4 vendors), APT10 (4 reports, 3 vendors) and 39 more named actors, each with its quote.</p>
           </div>
         </div>
       </div>
@@ -369,17 +369,17 @@
       <div class="grid head-grid">
         <h2 class="span-6" id="method-h">How OPTIC reads a report. <span class="muted">Code checks every model step.</span></h2>
         <div class="span-6 start-7 stack-4">
-          <p>GLM 5.3 Flash re-read the corpus in November 2026. It scored 88.4 to Claude Haiku 5.5's 89.4 at a sixth of the cost. Claude Sonnet then removed the 41% of inferred ATT&amp;CK mappings that lacked support.</p>
+          <p>GLM 5.3 Flash and Claude Sonnet 5.5 read most of the corpus. Code drops any name or quote that is not in the report. In November 2026 Claude Sonnet checked the inferred ATT&amp;CK mappings and removed the 41% that lacked support. New reports get the same check.</p>
           <p><a class="link" href="/method">Read the method</a></p>
         </div>
       </div>
       <div class="panel pipeline">
         <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "free", "size": "band", "motion": {"pulse": "none"},
-          "alt": "A vendor report goes through a pattern pass in code, a read by GLM 5.3 Flash, and technique and link passes. Grounding gates and relationship votes check the result before it goes into PostgreSQL. The MCP tools read from PostgreSQL.",
+          "alt": "A vendor report goes through a pattern pass in code, a read by a language model, and technique and link passes. Grounding gates and relationship votes check the result before it goes into PostgreSQL. The MCP tools read from PostgreSQL.",
           "nodes": [
-            {"id": "rep", "label": "Vendor report", "icon": "ui:file-text", "meta": "4,412", "at": [0.09, 0.3], "atCompact": [0.5, 0.07]},
+            {"id": "rep", "label": "Vendor report", "icon": "ui:file-text", "meta": "7,596", "at": [0.09, 0.3], "atCompact": [0.5, 0.07]},
             {"id": "pat", "label": "Pattern pass", "icon": "ui:scan-search", "meta": "Code", "at": [0.36, 0.3], "atCompact": [0.5, 0.21]},
-            {"id": "glm", "label": "GLM 5.3 Flash", "icon": "ui:bot", "meta": "Model", "at": [0.63, 0.3], "atCompact": [0.5, 0.36]},
+            {"id": "glm", "label": "Main read", "icon": "ui:bot", "meta": "Model", "at": [0.63, 0.3], "atCompact": [0.5, 0.36]},
             {"id": "pas", "label": "Technique, link passes", "icon": "ui:list-checks", "meta": "Model", "at": [0.9, 0.3], "atCompact": [0.5, 0.5]},
             {"id": "gat", "label": "Gates and votes", "icon": "ui:shield-check", "meta": "Code and model", "at": [0.9, 0.74], "atCompact": [0.5, 0.64]},
             {"id": "pg", "label": "PostgreSQL", "icon": "postgres", "at": [0.55, 0.74], "atCompact": [0.5, 0.79]},
@@ -393,27 +393,34 @@
 
   <section class="section ground-inverse" id="corpus" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="corpus-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="corpus-h">Reports by vendor. <span class="muted">Data current at Dec 16, 2026.</span></h2></div>
+      <div class="section-head"><h2 id="corpus-h">Reports by vendor. <span class="muted">Data current at <span data-n="as-of">Dec 23, 2026</span>.</span></h2></div>
       <div class="grid corpus">
         <figure class="span-7" role="group" aria-label="Reports by vendor">
+          <!-- corpus:vendors -->
           <div class="hb">
-            <div tabindex="0" data-tip="Unit 42|980" aria-label="Unit 42: 980 reports"><span class="hb__name">Unit 42</span><span class="hb__track"><span class="hb__bar" style="--v:84.0%"></span><span class="hb__v">980</span></span></div>
-            <div tabindex="0" data-tip="Sophos|790" aria-label="Sophos: 790 reports"><span class="hb__name">Sophos</span><span class="hb__track"><span class="hb__bar" style="--v:67.7%"></span><span class="hb__v">790</span></span></div>
-            <div tabindex="0" data-tip="Cisco Talos|669" aria-label="Cisco Talos: 669 reports"><span class="hb__name">Cisco Talos</span><span class="hb__track"><span class="hb__bar" style="--v:57.3%"></span><span class="hb__v">669</span></span></div>
-            <div tabindex="0" data-tip="Kaspersky|609" aria-label="Kaspersky: 609 reports"><span class="hb__name">Kaspersky</span><span class="hb__track"><span class="hb__bar" style="--v:52.2%"></span><span class="hb__v">609</span></span></div>
-            <div tabindex="0" data-tip="CrowdStrike|507" aria-label="CrowdStrike: 507 reports"><span class="hb__name">CrowdStrike</span><span class="hb__track"><span class="hb__bar" style="--v:43.5%"></span><span class="hb__v">507</span></span></div>
-            <div tabindex="0" data-tip="Google/Mandiant|448" aria-label="Google/Mandiant: 448 reports"><span class="hb__name">Google/Mandiant</span><span class="hb__track"><span class="hb__bar" style="--v:38.4%"></span><span class="hb__v">448</span></span></div>
-            <div tabindex="0" data-tip="Microsoft Security|409" aria-label="Microsoft Security: 409 reports"><span class="hb__name">Microsoft Security</span><span class="hb__track"><span class="hb__bar" style="--v:35.1%"></span><span class="hb__v">409</span></span></div>
+            <div tabindex="0" data-tip="Unit 42|1,016" aria-label="Unit 42: 1,016 reports"><span class="hb__name">Unit 42</span><span class="hb__track"><span class="hb__bar" style="--v:84.0%"></span><span class="hb__v">1,016</span></span></div>
+            <div tabindex="0" data-tip="Cisco Talos|794" aria-label="Cisco Talos: 794 reports"><span class="hb__name">Cisco Talos</span><span class="hb__track"><span class="hb__bar" style="--v:65.6%"></span><span class="hb__v">794</span></span></div>
+            <div tabindex="0" data-tip="Sophos|794" aria-label="Sophos: 794 reports"><span class="hb__name">Sophos</span><span class="hb__track"><span class="hb__bar" style="--v:65.6%"></span><span class="hb__v">794</span></span></div>
+            <div tabindex="0" data-tip="Kaspersky|632" aria-label="Kaspersky: 632 reports"><span class="hb__name">Kaspersky</span><span class="hb__track"><span class="hb__bar" style="--v:52.3%"></span><span class="hb__v">632</span></span></div>
+            <div tabindex="0" data-tip="CrowdStrike|511" aria-label="CrowdStrike: 511 reports"><span class="hb__name">CrowdStrike</span><span class="hb__track"><span class="hb__bar" style="--v:42.2%"></span><span class="hb__v">511</span></span></div>
+            <div tabindex="0" data-tip="Microsoft Security|492" aria-label="Microsoft Security: 492 reports"><span class="hb__name">Microsoft Security</span><span class="hb__track"><span class="hb__bar" style="--v:40.7%"></span><span class="hb__v">492</span></span></div>
+            <div tabindex="0" data-tip="Google/Mandiant|449" aria-label="Google/Mandiant: 449 reports"><span class="hb__name">Google/Mandiant</span><span class="hb__track"><span class="hb__bar" style="--v:37.1%"></span><span class="hb__v">449</span></span></div>
+            <div tabindex="0" data-tip="Trend Micro|434" aria-label="Trend Micro: 434 reports"><span class="hb__name">Trend Micro</span><span class="hb__track"><span class="hb__bar" style="--v:35.9%"></span><span class="hb__v">434</span></span></div>
+            <div tabindex="0" data-tip="Malwarebytes|334" aria-label="Malwarebytes: 334 reports"><span class="hb__name">Malwarebytes</span><span class="hb__track"><span class="hb__bar" style="--v:27.6%"></span><span class="hb__v">334</span></span></div>
+            <div tabindex="0" data-tip="Zscaler|316" aria-label="Zscaler: 316 reports"><span class="hb__name">Zscaler</span><span class="hb__track"><span class="hb__bar" style="--v:26.1%"></span><span class="hb__v">316</span></span></div>
+            <div tabindex="0" data-tip="Fortinet|315" aria-label="Fortinet: 315 reports"><span class="hb__name">Fortinet</span><span class="hb__track"><span class="hb__bar" style="--v:26.0%"></span><span class="hb__v">315</span></span></div>
           </div>
+          <p class="hb__rest">13 more: ESET&nbsp;204, Recorded Future&nbsp;202, Proofpoint&nbsp;186, AhnLab&nbsp;181, Symantec&nbsp;165, Sekoia&nbsp;110, Elastic&nbsp;101, The DFIR Report&nbsp;78, Expel&nbsp;76, Lab52&nbsp;68, Volexity&nbsp;50, HP Wolf Security&nbsp;49, Google TAG&nbsp;39</p>
+          <!-- /corpus:vendors -->
         </figure>
         <ul class="rows rows--spec span-4 start-9 counts" aria-label="Corpus counts">
-          <li><span class="rows__name">Findings</span><span class="rows__value">204,975</span></li>
-          <li><span class="rows__name">With a source quote</span><span class="rows__value">99.99%</span></li>
-          <li><span class="rows__name">Relationships</span><span class="rows__value">39,722</span></li>
-          <li><span class="rows__name">Actors</span><span class="rows__value">2,700</span></li>
-          <li><span class="rows__name">Malware families</span><span class="rows__value">8,580</span></li>
-          <li><span class="rows__name">CVEs</span><span class="rows__value">4,194</span></li>
-          <li><span class="rows__name">ATT&amp;CK technique IDs</span><span class="rows__value">901</span></li>
+          <li><span class="rows__name">Findings</span><span class="rows__value" data-n="findings">338,760</span></li>
+          <li><span class="rows__name">With a source quote</span><span class="rows__value" data-n="quoted-share">99.99%</span></li>
+          <li><span class="rows__name">Relationships</span><span class="rows__value" data-n="relationships">53,368</span></li>
+          <li><span class="rows__name">Threat actors</span><span class="rows__value" data-n="actors">2,850</span></li>
+          <li><span class="rows__name">Malware families</span><span class="rows__value" data-n="malware">12,311</span></li>
+          <li><span class="rows__name">CVEs</span><span class="rows__value" data-n="cves">4,650</span></li>
+          <li><span class="rows__name">ATT&amp;CK technique IDs</span><span class="rows__value" data-n="techniques">954</span></li>
         </ul>
       </div>
     </div>
@@ -470,7 +477,7 @@
         <div class="stack-4">
           <h2 id="close-h">Run OPTIC yourself</h2>
           <p class="t-lead">The MCP server and the database are on GitHub. Download one SQLite file, point the MCP server at it, and ask your AI client.</p>
-          <p class="t-small muted">A new snapshot is published whenever the corpus changes. It holds the current extractions with their quotes and is about 110 MB compressed. The ingestion code is not public yet.</p>
+          <p class="t-small muted">A new snapshot is published whenever the corpus changes. It holds the current extractions with their quotes and is about 180 MB compressed. The ingestion code is not public yet.</p>
         </div>
         <a class="btn btn--primary" href="https://github.com/RubiksTwist/optic-mcp">Get the MCP server<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
@@ -483,7 +490,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 OPTIC, Open Provenance Threat Intelligence Corpus</span>
-        <span>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</span>
+        <span>Not affiliated with the security vendors it quotes, the makers of the models it uses, or MITRE</span>
       </div>
     </div>
   </div>

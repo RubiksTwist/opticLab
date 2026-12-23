@@ -1,0 +1,51 @@
+{
+ "release": "daily-20261223T114957Z-2ead5fc2",
+ "as_of": "2026-12-23",
+ "reports": 7596,
+ "vendors": {
+  "Unit 42": 1016,
+  "Cisco Talos": 794,
+  "Sophos": 794,
+  "Kaspersky": 632,
+  "CrowdStrike": 511,
+  "Microsoft Security": 492,
+  "Google/Mandiant": 449,
+  "Trend Micro": 434,
+  "Malwarebytes": 334,
+  "Zscaler": 316,
+  "Fortinet": 315,
+  "ESET": 204,
+  "Recorded Future": 202,
+  "Proofpoint": 186,
+  "AhnLab": 181,
+  "Symantec": 165,
+  "Sekoia": 110,
+  "Elastic": 101,
+  "The DFIR Report": 78,
+  "Expel": 76,
+  "Lab52": 68,
+  "Volexity": 50,
+  "HP Wolf Security": 49,
+  "Google TAG": 39
+ },
+ "findings": 338760,
+ "quoted": 338743,
+ "relationships": 53368,
+ "actor_software_links": 21802,
+ "actors": 2850,
+ "malware": 12311,
+ "cves": 4650,
+ "techniques": 954,
+ "provenance": {
+  "derived": 30027,
+  "explicit": 226138,
+  "inferred": 82595
+ },
+ "readers": {
+  "GLM 5.3 Flash": 3780,
+  "Claude Sonnet 5.5": 3396,
+  "Claude Haiku 5.5": 260,
+  "GPT-6": 144,
+  "Built by hand": 16
+ }
+}

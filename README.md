@@ -33,23 +33,42 @@ The tools:
 
 ## The corpus
 
-The December 6, 2026 release holds 4,406 reports from seven vendors, published from 2005 to December 2026:
+<!-- corpus:start -->
+The December 23, 2026 release holds 7,596 reports from 24 security research teams:
 
-| Vendor | Reports |
+| Source | Reports |
 | --- | ---: |
-| Unit 42 | 979 |
-| Sophos | 788 |
-| Cisco Talos | 667 |
-| Kaspersky (Securelist) | 609 |
-| CrowdStrike | 507 |
-| Google/Mandiant | 448 |
-| Microsoft Security | 408 |
+| Unit 42 | 1,016 |
+| Cisco Talos | 794 |
+| Sophos | 794 |
+| Kaspersky | 632 |
+| CrowdStrike | 511 |
+| Microsoft Security | 492 |
+| Google/Mandiant | 449 |
+| Trend Micro | 434 |
+| Malwarebytes | 334 |
+| Zscaler | 316 |
+| Fortinet | 315 |
+| ESET | 204 |
+| Recorded Future | 202 |
+| Proofpoint | 186 |
+| AhnLab | 181 |
+| Symantec | 165 |
+| Sekoia | 110 |
+| Elastic | 101 |
+| The DFIR Report | 78 |
+| Expel | 76 |
+| Lab52 | 68 |
+| Volexity | 50 |
+| HP Wolf Security | 49 |
+| Google TAG | 39 |
 
-It has 39,714 relationships, including 16,477 links from threat actors to malware or tools.
+It has 53,368 relationships, including 21,802 links from threat actors to malware or tools.
+<!-- corpus:end -->
 
 Each release has these files:
 
-- `optic-current.sqlite.xz` and `optic-current.sqlite.zip`: the same database in two formats. Unpacked, it is about 1 GB.
+- `optic-current.sqlite.xz` and `optic-current.sqlite.zip`: the same database in two formats. Unpacked, it is about 1.5 GB.
 - `SHA256SUMS`: checksums for every file.
 - `manifest.json`: table counts, the database's SHA-256 and the reports new in that release.
 - `README.txt`: column types, what was left out, and example queries.

@@ -73,14 +73,14 @@
   <div class="wrap">
     <header class="doc-head">
       <h1>How OPTIC is built</h1>
-      <p class="lede">OPTIC reads threat reports published by seven security vendors and stores what they say in a database. It records the actors, the malware and tools they used, who they targeted, the ATT&amp;CK techniques, and how those connect. A language model does the reading. Code checks every answer against the report text before anything is stored. Every stored finding keeps the sentence it came from.</p>
+      <p class="lede">OPTIC reads threat reports published by <span data-n="sources">24</span> security research teams and stores what they say in a database. It records the actors, the malware and tools they used, who they targeted, the ATT&amp;CK techniques, and how those connect. A language model does the reading. Code checks every answer against the report text before anything is stored. Every stored finding keeps the sentence it came from.</p>
     </header>
 
     <dl class="figs">
-      <div><dt>Extraction models</dt><dd><span class="fig">GLM 5.3 Flash</span><span class="sub">It made 3,764 of the 4,412 current extractions. Claude Sonnet 5.5 read 488 Kaspersky reports, GPT-6.2 Sol and GPT-6 Luna read 144 CrowdStrike reports, and the other 16 are hand-built source packs. Claude Sonnet then made two passes over the corpus: a link pass that added about 3,000 links, and a check that removed 22,735 inferred ATT&amp;CK mappings.</span></dd></div>
-      <div><dt>Last full run</dt><dd><span class="fig">Nov 23 to 28, 2026</span><span class="sub">The whole corpus was re-extracted with the current pipeline.</span></dd></div>
+      <div><dt>Extraction models</dt><dd><span class="fig">GLM 5.3 Flash and Claude Sonnet 5.5</span><span class="sub">GLM read <span data-n="reader-glm">3,780</span> of the <span data-n="reports">7,596</span> reports and Sonnet read <span data-n="reader-sonnet">3,396</span>. Claude Haiku 5.5 read <span data-n="reader-haiku">260</span>, GPT-6 models read <span data-n="reader-gpt-6">144</span>, and the other <span data-n="reader-built">16</span> are hand-built source packs. In November, Claude Sonnet also made two passes over the corpus: a link pass that added about 3,000 links, and a check that removed 22,735 inferred ATT&amp;CK mappings.</span></dd></div>
+      <div><dt>Last full run</dt><dd><span class="fig">Nov 23 to 28, 2026</span><span class="sub">The whole corpus of that time was re-extracted with the current pipeline. Reports added since went through the same steps once, when they were loaded.</span></dd></div>
       <div><dt>Model calls per report</dt><dd><span class="fig">5 or more</span><span class="sub">A main read, a technique pass per section, a link pass, and two checking votes.</span></dd></div>
-      <div><dt>Findings with a quote</dt><dd><span class="fig">99.99%</span><span class="sub">204,958 of 204,975 findings keep their source sentence.</span></dd></div>
+      <div><dt>Findings with a quote</dt><dd><span class="fig" data-n="quoted-share">99.99%</span><span class="sub"><span data-n="quoted">338,743</span> of <span data-n="findings">338,760</span> findings keep their source sentence.</span></dd></div>
     </dl>
 
     <section class="block" aria-labelledby="steps-h" style="margin-top: var(--s-9)">
@@ -99,12 +99,12 @@
         </li>
         <li>
           <h3>Main read</h3><span class="kind kind--model">Model</span>
-          <p>GLM 5.3 Flash reads the report and returns structured JSON with actors and their role in the report, malware and tools, victim sectors and countries, techniques, and relationships such as "actor uses malware". The prompt asks the model for a quote from the report for every item. The model also classifies the post. Of the 3,621 posts it read, 3,116 are threat reports and 505 are defensive guidance, product news, or other. Non-reports keep no actors or victims.</p>
+          <p>A language model reads the report and returns structured JSON with actors and their role in the report, malware and tools, victim sectors and countries, techniques, and relationships such as "actor uses malware". The prompt asks the model for a quote from the report for every item. The model also classifies the post. In the November run, 3,116 of 3,621 posts were threat reports and 505 were defensive guidance, product news, or other. Non-reports keep no actors or victims.</p>
         </li>
         <li>
           <h3>Technique pass</h3><span class="kind kind--model">Model</span>
           <p>The report is split into sections of about 6,000 characters. For each section, a keyword search over ATT&amp;CK picks 40 candidate techniques. The model then maps the attacker behavior it sees to those candidates. On the extraction eval, this raised technique F1 from about 71 to 79.</p>
-          <p>Most of these mappings are inferred. The quote describes the behavior but does not name the technique. In a hand-graded sample of 80, 41% were correct. On 29 November 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes and rejected 22,768. OPTIC removed 22,735 of them. It kept the other 33, which belong to the 16 source packs that people built by hand. On the same 80, the check kept 31 of 33 correct mappings and removed 38 of 42 wrong ones. Across two runs, 83 to 86% of the mappings that remain are correct. The grader was Claude Opus, so the sample may overstate how well Sonnet did. The daily pipeline does not run this check on new reports yet. A GLM 5.3 Flash version of the check removed 21 of the 42 wrong mappings on the same sample, and 57% of the mappings it kept were correct.</p>
+          <p>Most of these mappings are inferred. The quote describes the behavior but does not name the technique. In a hand-graded sample of 80, 41% were correct. On 29 November 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes and rejected 22,768. OPTIC removed 22,735 of them. It kept the other 33, which belong to the 16 source packs that people built by hand. On the same 80, the check kept 31 of 33 correct mappings and removed 38 of 42 wrong ones. Across two runs, 83 to 86% of the mappings that remain are correct. The grader was Claude Opus, so the sample may overstate how well Sonnet did. New reports get the same check from the model that reads them. That matters, because a GLM 5.3 Flash version of the check removed 21 of the 42 wrong mappings on the same sample, and 57% of the mappings it kept were correct.</p>
         </li>
         <li>
           <h3>Link pass</h3><span class="kind kind--model">Model</span>
@@ -197,9 +197,9 @@
         <table>
           <thead><tr><th>Label</th><th>Meaning</th><th class="num">Findings</th></tr></thead>
           <tbody>
-            <tr><td>explicit</td><td>Stated in the report, or an identifier printed in it</td><td class="num">115,329</td></tr>
-            <tr><td>derived</td><td>A fixed transformation of report evidence, such as a vendor normalizer or a known-name match</td><td class="num">17,218</td></tr>
-            <tr><td>inferred</td><td>A model judgment the quote supports but does not state, mostly ATT&amp;CK mappings of described behavior</td><td class="num">32,174</td></tr>
+            <tr><td>explicit</td><td>Stated in the report, or an identifier printed in it</td><td class="num" data-n="provenance-explicit">226,138</td></tr>
+            <tr><td>derived</td><td>A fixed transformation of report evidence, such as a vendor normalizer or a known-name match</td><td class="num" data-n="provenance-derived">30,027</td></tr>
+            <tr><td>inferred</td><td>A model judgment the quote supports but does not state, mostly ATT&amp;CK mappings of described behavior</td><td class="num" data-n="provenance-inferred">82,595</td></tr>
           </tbody>
         </table>
       </div>
@@ -209,7 +209,7 @@
     <footer class="doc-foot">
       <nav aria-label="Footer"><a href="./">OPTIC home</a><a href="/benchmark">Benchmark</a><a href="https://github.com/RubiksTwist/opticLab">Project on GitHub</a><a href="https://www.linkedin.com/in/alex-cheung-878632290/">Alex Cheung on LinkedIn</a></nav>
       <p>OPTIC, Open Provenance Threat Intelligence Corpus. MIT License.</p>
-      <p>Not affiliated with Z.ai, Anthropic, Google, Mandiant, Palo Alto Networks, Sophos, Cisco, Microsoft, CrowdStrike, or MITRE</p>
+      <p>Not affiliated with the security vendors it quotes, the makers of the models it uses, or MITRE</p>
     </footer>
   </div>
 </main>
