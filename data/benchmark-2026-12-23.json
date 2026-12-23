@@ -1,0 +1,516 @@
+{
+ "source": "evals/web_search in the OPTIC repo, pre-registered 2026-12-23",
+ "model": "claude-opus-5-6",
+ "sets": {
+  "new": {
+   "rounds": [
+    {
+     "round": 1,
+     "questions": {
+      "Q66": {
+       "db": 21,
+       "web": 34,
+       "pool": 40
+      },
+      "Q67": {
+       "db": 1,
+       "web": 5,
+       "pool": 5
+      },
+      "Q68": {
+       "db": 9,
+       "web": 5,
+       "pool": 9
+      }
+     },
+     "items": {
+      "Q66": "gh0st RAT",
+      "Q67": "gsecdump",
+      "Q68": "CrackMapExec"
+     },
+     "supported": {
+      "db": 31,
+      "web": 44
+     },
+     "submitted": {
+      "db": 32,
+      "web": 45
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 58,
+       "all_tokens": 347777,
+       "wall_seconds": 134.6,
+       "list_price_usd": 1.0168738,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 63,
+       "all_tokens": 617661,
+       "wall_seconds": 266.7,
+       "list_price_usd": 1.7373860000000005,
+       "helper_tokens": 1214718
+      }
+     }
+    },
+    {
+     "round": 2,
+     "questions": {
+      "Q69": {
+       "db": 127,
+       "web": 28,
+       "pool": 136
+      },
+      "Q70": {
+       "db": 5,
+       "web": 3,
+       "pool": 6
+      },
+      "Q71": {
+       "db": 23,
+       "web": 8,
+       "pool": 28
+      }
+     },
+     "items": {
+      "Q69": "cmd",
+      "Q70": "ftp",
+      "Q71": "netsh"
+     },
+     "supported": {
+      "db": 155,
+      "web": 39
+     },
+     "submitted": {
+      "db": 180,
+      "web": 44
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 60,
+       "all_tokens": 1408190,
+       "wall_seconds": 265.6,
+       "list_price_usd": 3.0628273999999998,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 60,
+       "all_tokens": 434469,
+       "wall_seconds": 269.1,
+       "list_price_usd": 1.4356300999999996,
+       "helper_tokens": 1223847
+      }
+     }
+    },
+    {
+     "round": 3,
+     "questions": {
+      "Q72": {
+       "db": 10,
+       "web": 9,
+       "pool": 12
+      },
+      "Q73": {
+       "db": 28,
+       "web": 17,
+       "pool": 30
+      },
+      "Q74": {
+       "db": 22,
+       "web": 23,
+       "pool": 26
+      }
+     },
+     "items": {
+      "Q72": "ASPXSpy",
+      "Q73": "QuasarRAT",
+      "Q74": "ShadowPad"
+     },
+     "supported": {
+      "db": 60,
+      "web": 49
+     },
+     "submitted": {
+      "db": 64,
+      "web": 49
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 57,
+       "all_tokens": 582083,
+       "wall_seconds": 143.9,
+       "list_price_usd": 1.6739865999999999,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 62,
+       "all_tokens": 789676,
+       "wall_seconds": 359.0,
+       "list_price_usd": 1.9176968,
+       "helper_tokens": 1087132
+      }
+     }
+    },
+    {
+     "round": 4,
+     "questions": {
+      "Q75": {
+       "db": 49,
+       "web": 15,
+       "pool": 51
+      },
+      "Q76": {
+       "db": 30,
+       "web": 23,
+       "pool": 31
+      },
+      "Q77": {
+       "db": 5,
+       "web": 7,
+       "pool": 8
+      }
+     },
+     "items": {
+      "Q75": "Tor",
+      "Q76": "BloodHound",
+      "Q77": "Windows Credential Editor"
+     },
+     "supported": {
+      "db": 84,
+      "web": 45
+     },
+     "submitted": {
+      "db": 88,
+      "web": 50
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 62,
+       "all_tokens": 634022,
+       "wall_seconds": 155.4,
+       "list_price_usd": 1.571903,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 60,
+       "all_tokens": 564707,
+       "wall_seconds": 258.7,
+       "list_price_usd": 1.990887,
+       "helper_tokens": 1138644
+      }
+     }
+    },
+    {
+     "round": 5,
+     "questions": {
+      "Q78": {
+       "db": 20,
+       "web": 9,
+       "pool": 24
+      },
+      "Q79": {
+       "db": 2,
+       "web": 5,
+       "pool": 6
+      },
+      "Q80": {
+       "db": 3,
+       "web": 2,
+       "pool": 3
+      }
+     },
+     "items": {
+      "Q78": "Wevtutil",
+      "Q79": "pwdump",
+      "Q80": "SDelete"
+     },
+     "supported": {
+      "db": 25,
+      "web": 16
+     },
+     "submitted": {
+      "db": 29,
+      "web": 19
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 58,
+       "all_tokens": 341477,
+       "wall_seconds": 116.8,
+       "list_price_usd": 0.9046874,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 61,
+       "all_tokens": 429751,
+       "wall_seconds": 179.2,
+       "list_price_usd": 1.2751211000000002,
+       "helper_tokens": 1280955
+      }
+     }
+    }
+   ],
+   "overlap": {
+    "db_only": 222,
+    "both": 133,
+    "web_only": 60,
+    "web_only_not_held": 42
+   }
+  },
+  "repeat": {
+   "rounds": [
+    {
+     "round": 1,
+     "questions": {
+      "Q51": {
+       "db": 24,
+       "web": 19,
+       "pool": 28
+      },
+      "Q52": {
+       "db": 15,
+       "web": 17,
+       "pool": 23
+      },
+      "Q53": {
+       "db": 17,
+       "web": 16,
+       "pool": 19
+      }
+     },
+     "items": {
+      "Q51": "Nltest",
+      "Q52": "Systeminfo",
+      "Q53": "China Chopper"
+     },
+     "supported": {
+      "db": 56,
+      "web": 52
+     },
+     "submitted": {
+      "db": 58,
+      "web": 56
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 58,
+       "all_tokens": 439221,
+       "wall_seconds": 125.1,
+       "list_price_usd": 1.2858588,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 61,
+       "all_tokens": 466736,
+       "wall_seconds": 189.9,
+       "list_price_usd": 1.6496665999999998,
+       "helper_tokens": 1095884
+      }
+     }
+    },
+    {
+     "round": 2,
+     "questions": {
+      "Q54": {
+       "db": 21,
+       "web": 26,
+       "pool": 36
+      },
+      "Q55": {
+       "db": 27,
+       "web": 23,
+       "pool": 35
+      },
+      "Q56": {
+       "db": 12,
+       "web": 10,
+       "pool": 14
+      }
+     },
+     "items": {
+      "Q54": "Reg",
+      "Q55": "Tasklist",
+      "Q56": "njRAT"
+     },
+     "supported": {
+      "db": 60,
+      "web": 59
+     },
+     "submitted": {
+      "db": 71,
+      "web": 68
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 58,
+       "all_tokens": 500516,
+       "wall_seconds": 131.2,
+       "list_price_usd": 1.316035,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 62,
+       "all_tokens": 513522,
+       "wall_seconds": 237.9,
+       "list_price_usd": 1.6721551999999997,
+       "helper_tokens": 1108042
+      }
+     }
+    },
+    {
+     "round": 3,
+     "questions": {
+      "Q57": {
+       "db": 27,
+       "web": 25,
+       "pool": 34
+      },
+      "Q58": {
+       "db": 9,
+       "web": 8,
+       "pool": 9
+      },
+      "Q59": {
+       "db": 32,
+       "web": 27,
+       "pool": 41
+      }
+     },
+     "items": {
+      "Q57": "ipconfig",
+      "Q58": "NBTscan",
+      "Q59": "Ping"
+     },
+     "supported": {
+      "db": 68,
+      "web": 60
+     },
+     "submitted": {
+      "db": 75,
+      "web": 66
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 52,
+       "all_tokens": 265005,
+       "wall_seconds": 120.7,
+       "list_price_usd": 0.9599690000000001,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 60,
+       "all_tokens": 373274,
+       "wall_seconds": 206.0,
+       "list_price_usd": 1.5593381000000002,
+       "helper_tokens": 1154195
+      }
+     }
+    },
+    {
+     "round": 4,
+     "questions": {
+      "Q60": {
+       "db": 16,
+       "web": 16,
+       "pool": 20
+      },
+      "Q61": {
+       "db": 21,
+       "web": 26,
+       "pool": 30
+      },
+      "Q62": {
+       "db": 18,
+       "web": 12,
+       "pool": 19
+      }
+     },
+     "items": {
+      "Q60": "netstat",
+      "Q61": "PlugX",
+      "Q62": "BITSAdmin"
+     },
+     "supported": {
+      "db": 55,
+      "web": 54
+     },
+     "submitted": {
+      "db": 58,
+      "web": 61
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 57,
+       "all_tokens": 743263,
+       "wall_seconds": 181.4,
+       "list_price_usd": 1.798785,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 60,
+       "all_tokens": 410242,
+       "wall_seconds": 225.0,
+       "list_price_usd": 1.6778967000000002,
+       "helper_tokens": 1237747
+      }
+     }
+    },
+    {
+     "round": 5,
+     "questions": {
+      "Q63": {
+       "db": 37,
+       "web": 27,
+       "pool": 38
+      },
+      "Q64": {
+       "db": 20,
+       "web": 12,
+       "pool": 23
+      },
+      "Q65": {
+       "db": 16,
+       "web": 19,
+       "pool": 22
+      }
+     },
+     "items": {
+      "Q63": "certutil",
+      "Q64": "PowerSploit",
+      "Q65": "PoisonIvy"
+     },
+     "supported": {
+      "db": 73,
+      "web": 58
+     },
+     "submitted": {
+      "db": 75,
+      "web": 59
+     },
+     "cost": {
+      "db": {
+       "tool_calls": 60,
+       "all_tokens": 515034,
+       "wall_seconds": 177.1,
+       "list_price_usd": 1.443459,
+       "helper_tokens": 0
+      },
+      "web": {
+       "tool_calls": 61,
+       "all_tokens": 474258,
+       "wall_seconds": 218.7,
+       "list_price_usd": 1.7319872,
+       "helper_tokens": 1088054
+      }
+     }
+    }
+   ],
+   "overlap": {
+    "db_only": 108,
+    "both": 204,
+    "web_only": 79,
+    "web_only_not_held": 22
+   }
+  }
+ }
+}

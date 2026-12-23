@@ -25,6 +25,7 @@
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8) var(--s-6); }
 .pair .block-head h2 { font-size: var(--t-h3); }
 @media (max-width: 1023px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .pair { row-gap: 0; } .pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; } .pair .block-head { align-content: start; } } /* heading, legend and chart line up */
 
 /* figures: plain ruled columns, no boxes */
 .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); margin: 0; }
@@ -48,7 +49,7 @@
 .cc__svg line.base { stroke: color-mix(in oklab, var(--ink) 35%, transparent); shape-rendering: crispEdges; }
 .cc__svg text { font: 400 13px var(--font-text); fill: var(--muted); font-variant-numeric: tabular-nums; }
 .cc__svg text.xl { text-anchor: middle; }
-.cc__hits { position: absolute; inset: 0; display: grid; grid-template-columns: 8% repeat(5, minmax(0, 1fr)); }
+.cc__hits { position: absolute; inset: 0; display: grid; grid-template-columns: 8% repeat(var(--n, 5), minmax(0, 1fr)); }
 .cc__group { cursor: default; outline-offset: 2px; }
 .cc__group:hover, .cc__group:focus-visible { background: color-mix(in oklab, var(--ink) 5%, transparent); }
 
