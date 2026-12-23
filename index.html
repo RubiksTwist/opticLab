@@ -247,7 +247,7 @@
   .vs .vs__name { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: 0; }
   .vs .vs__better { color: var(--muted); font-size: 15px; }
   .vs dl { margin: 0; display: grid; gap: 6px; grid-column: 1 / -1; }
-  .vs__line { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
+  .vs__line { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
   .vs dt { font-size: 15px; } .vs dd { margin: 0; display: flex; align-items: center; gap: var(--s-3); padding-right: 68px; }
   .vs__bar { height: 20px; width: var(--v); flex: none; background: var(--c); border-radius: 0 4px 4px 0; }
   .vs__v { font-size: 16px; font-weight: 500; white-space: nowrap; font-variant-numeric: lining-nums; }
@@ -380,7 +380,7 @@
       <div class="hero__say">
         <p class="hero__lead" data-enter-still>Security companies publish thousands of reports about hackers. OPTIC turns them into one database that an AI assistant can search. Each answer comes with the sentence, date and link behind it.</p>
         <div class="hero__go">
-          <!-- benchmark:hero --><a class="hero__proof" href="#benchmark"><span><b>355</b> sourced answers with OPTIC</span> <span><b>193</b> with web search, same 15 questions</span></a><!-- /benchmark:hero -->
+          <!-- benchmark:hero --><a class="hero__proof" href="#benchmark"><span><b>667</b> sourced answers with OPTIC</span> <span><b>476</b> with web search, same 30 questions</span></a><!-- /benchmark:hero -->
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/RubiksTwist/opticLab">Get OPTIC on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
             <a class="btn btn--secondary" href="#tools">See example answers</a>
@@ -416,19 +416,18 @@
   <section class="section" id="benchmark" aria-labelledby="benchmark-h">
     <div class="wrap">
       <div class="grid head-grid">
-        <!-- benchmark:heading --><h2 class="span-7" id="benchmark-h">OPTIC found 355 sourced answers. Web search found 193.</h2><!-- /benchmark:heading -->
+        <!-- benchmark:heading --><h2 class="span-7" id="benchmark-h">OPTIC helped both Claude models find more</h2><!-- /benchmark:heading -->
         <div class="span-5 start-8 stack-4">
-          <p>In December 2026, two agents on Claude Opus 5.6 listed every hacking group that uses a given tool. Each answer needed a report that supports it. A blind checker read every one.</p>
+          <p>In December 2026, Claude Opus 5.6 and Opus 5.5 listed every hacking group that uses a given tool, for 30 tools. Without OPTIC, they used web search. Each answer needed a report that supports it, and a blind checker read every one.</p>
           <p><a class="link" href="/benchmark">See the full benchmark</a></p>
         </div>
       </div>
           <!-- benchmark:home --><ul class="vs">
-            <li><p class="vs__name">Sourced answers</p><p class="vs__better">More is better</p><dl><div class="vs__line s-db"><dt>OPTIC</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">355</span></dd></div><div class="vs__line s-web"><dt>Web search</dt><dd><span class="vs__bar" style="--v:54.4%"></span><span class="vs__v">193</span></dd></div></dl></li>
-            <li><p class="vs__name">Share the checker accepted</p><p class="vs__better">More is better</p><dl><div class="vs__line s-db"><dt>OPTIC</dt><dd><span class="vs__bar" style="--v:96.9%"></span><span class="vs__v">90%</span></dd></div><div class="vs__line s-web"><dt>Web search</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">93%</span></dd></div></dl></li>
-            <li><p class="vs__name">Time</p><p class="vs__better">Less is better</p><dl><div class="vs__line s-db"><dt>OPTIC</dt><dd><span class="vs__bar" style="--v:61.3%"></span><span class="vs__v">14 min</span></dd></div><div class="vs__line s-web"><dt>Web search</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">22 min</span></dd></div></dl></li>
-            <li><p class="vs__name">Tokens</p><p class="vs__better">Fewer is better</p><dl><div class="vs__line s-db"><dt>OPTIC</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">3.3M</span></dd></div><div class="vs__line s-web"><dt>Web search</dt><dd><span class="vs__bar" style="--v:85.6%"></span><span class="vs__v">2.8M</span></dd></div></dl></li>
+            <li><p class="vs__name">Sourced answers</p><p class="vs__better">More is better</p><dl><div class="vs__line s-db"><dt>OPTIC + Opus 5.6</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">667</span></dd></div><div class="vs__line s-db"><dt>OPTIC + Opus 5.5</dt><dd><span class="vs__bar" style="--v:87.4%"></span><span class="vs__v">583</span></dd></div><div class="vs__line s-web"><dt>Opus 5.6</dt><dd><span class="vs__bar" style="--v:71.4%"></span><span class="vs__v">476</span></dd></div><div class="vs__line s-web"><dt>Opus 5.5</dt><dd><span class="vs__bar" style="--v:55.3%"></span><span class="vs__v">369</span></dd></div></dl></li>
+            <li><p class="vs__name">Time</p><p class="vs__better">Less is better</p><dl><div class="vs__line s-db"><dt>OPTIC + Opus 5.6</dt><dd><span class="vs__bar" style="--v:46.7%"></span><span class="vs__v">26 min</span></dd></div><div class="vs__line s-db"><dt>OPTIC + Opus 5.5</dt><dd><span class="vs__bar" style="--v:47.7%"></span><span class="vs__v">26 min</span></dd></div><div class="vs__line s-web"><dt>Opus 5.6</dt><dd><span class="vs__bar" style="--v:72.6%"></span><span class="vs__v">40 min</span></dd></div><div class="vs__line s-web"><dt>Opus 5.5</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">55 min</span></dd></div></dl></li>
+            <li><p class="vs__name">Tokens</p><p class="vs__better">Fewer is better</p><dl><div class="vs__line s-db"><dt>OPTIC + Opus 5.6</dt><dd><span class="vs__bar" style="--v:67.2%"></span><span class="vs__v">5.8M</span></dd></div><div class="vs__line s-db"><dt>OPTIC + Opus 5.5</dt><dd><span class="vs__bar" style="--v:75.3%"></span><span class="vs__v">6.5M</span></dd></div><div class="vs__line s-web"><dt>Opus 5.6</dt><dd><span class="vs__bar" style="--v:59.0%"></span><span class="vs__v">5.1M</span></dd></div><div class="vs__line s-web"><dt>Opus 5.5</dt><dd><span class="vs__bar" style="--v:100.0%"></span><span class="vs__v">8.6M</span></dd></div></dl></li>
           </ul>
-          <p class="vs__note">One question, about the Windows command line (<code>cmd</code>), gives 99 of OPTIC's 162 extra answers. On 15 older questions the gap was smaller, 312 against 283. Web search also used a smaller model to read pages, and its tokens are not counted here.</p><!-- /benchmark:home -->
+          <p class="vs__note">The checker accepted 91% to 93% of the answers in every setup. One question, about the Windows command line (<code>cmd</code>), adds a lot to the lead. Without it, Opus 5.6 found 540 against 448, and Opus 5.5 found 528 against 344. Web search also used a smaller model to read pages, and its tokens are not counted here.</p><!-- /benchmark:home -->
     </div>
   </section>
 

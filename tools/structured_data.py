@@ -45,7 +45,7 @@ ARTICLES = {  # page: (headline, datePublished)
     "unc6201": ("UNC6201 threat model", "2026-05-31"),
     "unc3886": ("UNC3886 threat model", "2026-06-07"),
     "method": ("How OPTIC extracts and checks vendor reports", "2026-11-30"),
-    "benchmark": ("OPTIC against web search on Claude Opus 5.6", "2026-12-23"),
+    "benchmark": ("Claude Opus with and without OPTIC", "2026-12-23"),
 }
 
 

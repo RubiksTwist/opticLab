@@ -1,8 +1,8 @@
-"""Build benchmark.html from the December 2026 comparison with web search, next to the November one.
+"""Build benchmark.html from the December 2026 comparison: Claude Opus 5.6 and 5.5, each with OPTIC and with web search.
 
-    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/results.json
+    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/four_way.json
 
---results refreshes data/benchmark-2026-12-23.json from the private output of evals/web_search/run.py.
+--results refreshes data/benchmark-2026-12-23.json from the private output of evals/web_search/four_way.py.
 Without it, the page is rebuilt from the committed JSON. data/benchmark-2026-11-28.json is November's, and no longer changes.
 """
 from __future__ import annotations
@@ -17,47 +17,54 @@ DATA = ROOT / "data" / "benchmark-2026-12-23.json"
 NOVEMBER = ROOT / "data" / "benchmark-2026-11-28.json"
 PAGE = ROOT / "benchmark.html"
 
-SIDES = (("db", "OPTIC MCP"), ("web", "Web search"))
+SIDES = (("db", "With OPTIC"), ("web", "With web search"))
+MODELS = (("Opus 5.6", {"db": "db", "web": "web"}), ("Opus 5.5", {"db": "db55", "web": "web55"}))
+ARMS = {"db": "OPTIC + Opus 5.6", "db55": "OPTIC + Opus 5.5", "web": "Opus 5.6", "web55": "Opus 5.5"}
 SETS = {"a": "new", "b": "repeat"}
+NOT_HELD = 64  # of the answers Opus 5.6 found only on the web: web_only_not_held in results.json, 42 new and 22 from November
+COSTS = ("tool_calls", "all_tokens", "wall_seconds", "list_price_usd", "helper_tokens")
 
 
 def extract(results: list[dict]) -> dict:
-    sets = {}
-    for prefix, name in SETS.items():
-        rounds = [r for r in results if r["round"].startswith(prefix)]
-        both = sum(r["supported"]["both"] for r in rounds)
-        sets[name] = {
-            "rounds": [{
-                "round": int(r["round"][1:]),
-                "questions": r["by_question"],
-                "items": r["questions"],
-                "supported": {s: r["supported"][s] for s, _ in SIDES},
-                "submitted": r["submitted"],
-                "cost": {s: {**{k: r["cost"][s][k] for k in ("tool_calls", "all_tokens", "wall_seconds", "list_price_usd")},
-                             "helper_tokens": sum(r["cost"][s]["helper_tokens"].values())} for s, _ in SIDES},
-            } for r in rounds],
-            "overlap": {"db_only": sum(r["supported"]["db"] for r in rounds) - both, "both": both,
-                        "web_only": sum(r["supported"]["web"] for r in rounds) - both,
-                        "web_only_not_held": sum(r["web_only_not_held"] for r in rounds)},
-        }
-    return {"source": "evals/web_search in the OPTIC repo, pre-registered 2026-12-23", "model": "claude-opus-5-6", "sets": sets}
+    sets = {name: {"rounds": [{
+        "round": int(r["round"][1:]),
+        "items": r["questions"],
+        "questions": r["by_question"],
+        "supported": r["supported"],
+        "submitted": r["submitted"],
+        "both": r["both"],
+        "cost": {a: {**{k: r["cost"][a][k] for k in COSTS[:-1]}, "helper_tokens": sum(r["cost"][a]["helper_tokens"].values())} for a in ARMS},
+    } for r in results if r["round"].startswith(prefix)]} for prefix, name in SETS.items()}
+    return {"source": "evals/web_search in the OPTIC repo, pre-registered 2026-12-23", "models": ["claude-opus-5-6", "claude-opus-5-5"], "sets": sets}
 
 
-def totals(rounds: list[dict]) -> dict:
-    """Per side: supported and submitted links, precision, and each cost."""
+def totals(rounds: list[dict], arms=ARMS) -> dict:
+    """Per setup: supported and submitted answers, precision, and each cost."""
     out = {}
-    for s, _ in SIDES:
-        supported, submitted = (sum(r[k][s] for r in rounds) for k in ("supported", "submitted"))
-        out[s] = {"supported": supported, "submitted": submitted, "precision": supported / submitted,
-                  **{k: sum(r["cost"][s].get(k, 0) for r in rounds) for k in ("tool_calls", "all_tokens", "wall_seconds", "helper_tokens", "list_price_usd")}}
+    for a in arms:
+        supported, submitted = (sum(r[k][a] for r in rounds) for k in ("supported", "submitted"))
+        out[a] = {"supported": supported, "submitted": submitted, "precision": supported / submitted,
+                  **{k: sum(r["cost"][a].get(k, 0) for r in rounds) for k in COSTS}}
     return out
+
+
+def everything(d: dict) -> list[dict]:
+    return d["sets"]["new"]["rounds"] + d["sets"]["repeat"]["rounds"]
+
+
+def rounds_ahead(rounds: list[dict], a: str, b: str) -> int:
+    return sum(r["supported"][a] > r["supported"][b] for r in rounds)
+
+
+def without(rounds: list[dict], item: str, arm: str) -> int:
+    return sum(v[arm] for r in rounds for q, v in r["questions"].items() if r["items"][q] != item)
 
 
 def millions(n: float) -> str:
     return f"{n / 1e6:.1f}M"
 
 
-NAME = {"db": "OPTIC MCP", "web": "web search"}
+NAME = {"db": "with OPTIC", "web": "with web search"}
 
 
 def columns(groups: list[tuple[str, dict]], vmax: float, ticks: list[float], fmt, unit: str) -> str:
@@ -95,47 +102,51 @@ def legend(extra: dict | None = None) -> str:
 
 
 def render(d: dict, november: dict) -> str:
-    new, repeat = d["sets"]["new"], d["sets"]["repeat"]
-    t, again, before = totals(new["rounds"]), totals(repeat["rounds"]), totals(november["rounds"])
-    runs = (("November", before), ("Repeated", again), ("New questions", t))
-    side = lambda total, key: {s: round(total[s][key]) for s, _ in SIDES}
+    new, repeat, rounds = d["sets"]["new"]["rounds"], d["sets"]["repeat"]["rounds"], everything(d)
+    t, before = totals(rounds), totals(november["rounds"], ("db", "web"))
+    by_set = {"All 30": t, "New 15": totals(new), "November's 15": totals(repeat)}
     whole = lambda v: f"{v:.0f}"
+    by_model = lambda total, value: [(model, {s: value(total[arm]) for s, arm in arms.items()}) for model, arms in MODELS]
+    found = lambda x: x["supported"]
+    both = lambda pair: sum(r["both"][pair] for r in rounds)
 
-    top = max(((q, v["db"] - v["web"], r["items"][q]) for r in new["rounds"] for q, v in r["questions"].items()), key=lambda x: x[1])
-    ov = new["overlap"]
-    seg = "".join(f'<span class="s-{c}" style="--v:{ov[k]}" tabindex="0" data-tip="{tip}" data-rows="{ov[k]};answers;{c}">{ov[k]}</span>'
-                  for c, k, tip in (("db", "db_only", "Found only by OPTIC"), ("both", "both", "Found by both"), ("web", "web_only", "Found only by web search")))
-    ov_chart = (f'<div class="seg" role="img" aria-label="Sourced answers: {ov["db_only"]} found only by OPTIC, {ov["both"]} by both, {ov["web_only"]} only by web search">{seg}</div>'
-                '<div class="legend"><span class="s-db"><i></i>Only OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only web search</span></div>')
+    only_db, shared, only_web = t["db"]["supported"] - both("db web"), both("db web"), t["web"]["supported"] - both("db web")
+    seg = "".join(f'<span class="s-{c}" style="--v:{n}" tabindex="0" data-tip="{tip}" data-rows="{n};answers;{c}">{n}</span>'
+                  for c, n, tip in (("db", only_db, "Found only with OPTIC"), ("both", shared, "Found both ways"), ("web", only_web, "Found only with web search")))
+    ov_chart = (f'<div class="seg" role="img" aria-label="Answers from Opus 5.6: {only_db} found only with OPTIC, {shared} both ways, {only_web} only with web search">{seg}</div>'
+                '<div class="legend"><span class="s-db"><i></i>Only with OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only with web search</span></div>')
 
+    numbers = lambda cells: "".join(f'<td class="n">{c}</td>' for c in cells)
     question_rows = "".join(
-        f'<tr><td>{html.escape(r["items"][q])}</td><td>{label}</td><td class="n">{v["db"]}</td><td class="n">{v["web"]}</td><td class="n">{v["pool"]}</td></tr>'
-        for label, rounds in (("New", new["rounds"]), ("November", repeat["rounds"])) for r in rounds for q, v in r["questions"].items())
+        f'<tr><td>{html.escape(r["items"][q])}</td><td>{label}</td>{numbers([*(v[a] for a in ARMS), v["pool"]])}</tr>'
+        for label, group in (("New", new), ("November", repeat)) for r in group for q, v in r["questions"].items())
     run_rows = "".join(
-        f"<tr><td>{label}</td>" + "".join(f'<td class="n">{text(total[s])}</td>' for text in (
-            lambda x: x["supported"], lambda x: x["submitted"], lambda x: x["tool_calls"], lambda x: f"{x['all_tokens']:,}", lambda x: whole(x["wall_seconds"] / 60))
-            for s, _ in SIDES) + "</tr>"
-        for label, total in (("November, Opus 5.5", before), ("November's questions, Opus 5.6", again), ("New questions, Opus 5.6", t)))
-    more = lambda total: f"{(total['db']['all_tokens'] / total['web']['all_tokens'] - 1) * 100:.0f}"
+        f"<tr><td>{name}</td><td>{label}</td>" + numbers((x["supported"], x["submitted"], f"{x['precision'] * 100:.1f}%", x["tool_calls"], f"{x['all_tokens']:,}",
+                                                         f"{x['helper_tokens']:,}", whole(x["wall_seconds"] / 60), f"${x['list_price_usd']:.2f}")) + "</tr>"
+        for label, total in by_set.items() for a, name in ARMS.items() for x in (total[a],))
+    minutes = lambda x: round(x["wall_seconds"] / 60)
+    shares = [x["precision"] for x in t.values()]
+    change = lambda a, b: round((t[a]["all_tokens"] / t[b]["all_tokens"] - 1) * 100)
     return TEMPLATE.format(
-        sup_db=t["db"]["supported"], sup_web=t["web"]["supported"], lead=t["db"]["supported"] - t["web"]["supported"],
-        top_item=html.escape(top[2]), top_lead=top[1], rest_db=t["db"]["supported"] - next(v["db"] for r in new["rounds"] for q, v in r["questions"].items() if q == top[0]),
-        rest_web=t["web"]["supported"] - next(v["web"] for r in new["rounds"] for q, v in r["questions"].items() if q == top[0]),
-        led=sum(r["supported"]["db"] > r["supported"]["web"] for r in new["rounds"]),
-        again_db=again["db"]["supported"], again_web=again["web"]["supported"], again_lead=again["db"]["supported"] - again["web"]["supported"],
-        before_db=before["db"]["supported"], before_web=before["web"]["supported"], before_lead=before["db"]["supported"] - before["web"]["supported"],
-        prec_db=f"{t['db']['precision'] * 100:.1f}", prec_web=f"{t['web']['precision'] * 100:.1f}",
-        tok_db=millions(t["db"]["all_tokens"]), tok_web=millions(t["web"]["all_tokens"]), more_new=more(t), more_again=more(again),
-        helper=millions(t["web"]["helper_tokens"] + again["web"]["helper_tokens"]),
-        price_db=f"{t['db']['list_price_usd'] + again['db']['list_price_usd']:.2f}", price_web=f"{t['web']['list_price_usd'] + again['web']['list_price_usd']:.2f}",
-        calls_db=t["db"]["tool_calls"] + again["db"]["tool_calls"], calls_web=t["web"]["tool_calls"] + again["web"]["tool_calls"],
-        before_min_db=whole(before["db"]["wall_seconds"] / 60), before_min_web=whole(before["web"]["wall_seconds"] / 60),
-        min_db=whole(t["db"]["wall_seconds"] / 60), min_web=whole(t["web"]["wall_seconds"] / 60), web_only=ov["web_only"], not_held=ov["web_only_not_held"],
+        **{f"n_{a}": x["supported"] for a, x in t.items()}, **{f"min_{a}": minutes(x) for a, x in t.items()}, **{f"tok_{a}": millions(x["all_tokens"]) for a, x in t.items()},
+        **{f"cmd_{a}": without(rounds, "cmd", a) for a in ARMS}, **{f"new_{a}": x["supported"] for a, x in by_set["New 15"].items()},
+        **{f"again_{a}": x["supported"] for a, x in by_set["November's 15"].items()},
+        lead=t["db"]["supported"] - t["web"]["supported"], lead55=t["db55"]["supported"] - t["web55"]["supported"],
+        model_db=t["db"]["supported"] - t["db55"]["supported"], model_web=t["web"]["supported"] - t["web55"]["supported"],
+        cmd_model=next(v["db"] - v["db55"] for r in rounds for q, v in r["questions"].items() if r["items"][q] == "cmd"),
+        ahead=rounds_ahead(rounds, "db", "web"), ahead55=rounds_ahead(rounds, "db55", "web55"), ahead_model=rounds_ahead(rounds, "db", "db55"),
+        ahead_model_web=rounds_ahead(rounds, "web", "web55"), ahead_cross=rounds_ahead(rounds, "db55", "web"),
+        prec_low=f"{min(shares) * 100:.0f}", prec_high=f"{max(shares) * 100:.0f}",
+        same_db=both("db db55"), either_db=t["db"]["supported"] + t["db55"]["supported"] - both("db db55"),
+        same_web=both("web web55"), either_web=t["web"]["supported"] + t["web55"]["supported"] - both("web web55"),
+        more=change("db", "web"), less=-change("db55", "web55"), helper=millions(t["web"]["helper_tokens"]), helper55=millions(t["web55"]["helper_tokens"]),
+        before_db=before["db"]["supported"], before_web=before["web"]["supported"], web_only=only_web, not_held=NOT_HELD,
         legend=legend(),
-        sup_chart=columns([(f"Round {r['round']}", r["supported"]) for r in new["rounds"]], 160, [0, 40, 80, 120, 160], whole, "sourced answers"),
-        then_chart=columns([("November, Opus 5.5", side(before, "supported")), ("December, Opus 5.6", side(again, "supported"))], 400, [0, 100, 200, 300, 400], whole, "sourced answers"),
-        token_chart=columns([(label, side(total, "all_tokens")) for label, total in runs], 12e6, [0, 4e6, 8e6, 12e6], lambda v: f"{v / 1e6:.0f}M" if v else "0", "tokens"),
-        time_chart=columns([(label, {s: round(total[s]["wall_seconds"] / 60) for s, _ in SIDES}) for label, total in runs], 40, [0, 10, 20, 30, 40], whole, "minutes"),
+        sup_chart=columns(by_model(t, found), 800, [0, 200, 400, 600, 800], whole, "sourced answers"),
+        set_chart=columns([(f"{short} {model.split()[1]}", v) for label, short in (("New 15", "New"), ("November's 15", "Nov.")) for model, v in by_model(by_set[label], found)],
+                          400, [0, 100, 200, 300, 400], whole, "sourced answers"),
+        token_chart=columns(by_model(t, lambda x: x["all_tokens"]), 9e6, [0, 3e6, 6e6, 9e6], lambda v: f"{v / 1e6:.0f}M" if v else "0", "tokens"),
+        time_chart=columns(by_model(t, minutes), 60, [0, 20, 40, 60], whole, "minutes"),
         ov_chart=ov_chart, question_rows=question_rows, run_rows=run_rows,
     )
 
@@ -145,11 +156,11 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OPTIC against web search on Claude Opus 5.6</title>
-<meta name="description" content="Two Claude Opus 5.6 agents listed the hacking groups that use a given tool. OPTIC found {sup_db} sourced answers on 15 new questions and web search found {sup_web}.">
+<title>Claude Opus with and without OPTIC</title>
+<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="OPTIC against web search on Claude Opus 5.6">
-<meta property="og:description" content="OPTIC found {sup_db} sourced answers on 15 new questions. Web search found {sup_web}. A blind checker judged every citation.">
+<meta property="og:title" content="Claude Opus with and without OPTIC">
+<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. A blind checker judged every citation.">
 <meta property="og:image" content="https://opticlab.net/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -186,91 +197,99 @@ TEMPLATE = """<!doctype html>
 <main id="top" class="doc">
   <div class="wrap">
     <header class="doc-head">
-      <h1>OPTIC found {sup_db} sourced answers. Web search found {sup_web}.</h1>
-      <p class="lede">Two agents on Claude Opus 5.6 listed every hacking group that uses a given tool, with a report for each. One asked OPTIC. The other searched the web. A checker judged each citation without knowing which side it came from. The rules were fixed before the test ran in December 2026.</p>
+      <h1>OPTIC helped both Claude models find more</h1>
+      <p class="lede">Claude Opus 5.6 and Opus 5.5 each listed every hacking group that uses a given tool, with a report for each. They answered 30 questions with OPTIC, and the same 30 with ordinary web search. A checker judged each citation without being told the model or the source. The rules were fixed before each test ran in December 2026.</p>
     </header>
 
     <dl class="figs">
-      <div><dt>15 new questions</dt><dd><span class="fig">+{lead}</span><span class="sub">{sup_db} sourced answers for OPTIC, {sup_web} for web search</span></dd></div>
-      <div><dt>November's 15 questions</dt><dd><span class="fig">+{again_lead}</span><span class="sub">{again_db} against {again_web}. In November the lead was {before_lead}.</span></dd></div>
-      <div><dt>Precision</dt><dd><span class="fig">{prec_db}%</span><span class="sub">The share of OPTIC's answers that the checker accepted. Web search scored {prec_web}%.</span></dd></div>
-      <div><dt>Tokens</dt><dd><span class="fig">{more_new}% more</span><span class="sub">{tok_db} for OPTIC, {tok_web} for web search. This missed the target of no more tokens.</span></dd></div>
+      <div><dt>Opus 5.6</dt><dd><span class="fig">+{lead}</span><span class="sub">{n_db} sourced answers with OPTIC, {n_web} with web search</span></dd></div>
+      <div><dt>Opus 5.5</dt><dd><span class="fig">+{lead55}</span><span class="sub">{n_db55} with OPTIC, {n_web55} with web search</span></dd></div>
+      <div><dt>Precision</dt><dd><span class="fig">{prec_low}–{prec_high}%</span><span class="sub">The share of answers that the checker accepted. All four setups fall in this range.</span></dd></div>
+      <div><dt>Tokens</dt><dd><span class="fig">{more}% more</span><span class="sub">With OPTIC on Opus 5.6. This missed the target of no more tokens. On Opus 5.5, OPTIC used {less}% less.</span></dd></div>
     </dl>
 
-    <section class="block" aria-labelledby="new-h" style="margin-top: var(--s-9)">
+    <section class="block" aria-labelledby="four-h" style="margin-top: var(--s-9)">
       <div class="block-head">
-        <h2 id="new-h">OPTIC led in {led} of 5 rounds of new questions</h2>
-        <p>An answer names one hacking group that uses one tool. It counts when a cited report supports it. One question, about the Windows command line (<code>{top_item}</code>), gives {top_lead} of the {lead} extra answers. Without it the count is {rest_db} against {rest_web}.</p>
+        <h2 id="four-h">The older model with OPTIC found more than the newer model without it</h2>
+        <p>Opus 5.5 with OPTIC found {n_db55} answers. Opus 5.6 with web search found {n_web}. An answer names one hacking group that uses one tool. It counts when a cited report supports it.</p>
       </div>
       {legend}
       {sup_chart}
     </section>
 
-    <section class="block" aria-labelledby="overlap-h">
+    <section class="block" aria-labelledby="sets-h">
       <div class="block-head">
-        <h2 id="overlap-h">Web search found {web_only} answers that OPTIC missed</h2>
-        <p>For {not_held} of them, OPTIC does not hold a report that shows it. Many are old Mandiant reports.</p>
-      </div>
-      {ov_chart}
-    </section>
-
-    <section class="block" aria-labelledby="then-h">
-      <div class="block-head">
-        <h2 id="then-h">Web search is catching up</h2>
-        <p>Both sides answered November's questions again on the newer model. Web search went from {before_web} answers to {again_web}. OPTIC stayed about level, {before_db} then and {again_db} now. The answer format and the checking also changed, so the newer model may not explain all of it.</p>
+        <h2 id="sets-h">OPTIC led on new questions and on November's</h2>
+        <p>Half of the questions are new and half repeat November's. With OPTIC, each model found more in {ahead} of 10 rounds. One new question, about the Windows command line (<code>cmd</code>), adds a lot to the lead. Without it, Opus 5.6 found {cmd_db} against {cmd_web}, and Opus 5.5 found {cmd_db55} against {cmd_web55}.</p>
       </div>
       {legend}
-      {then_chart}
+      {set_chart}
+    </section>
+
+    <section class="block" aria-labelledby="model-h">
+      <div class="block-head">
+        <h2 id="model-h">The newer model mostly helps web search</h2>
+        <p>On web search, Opus 5.6 found {model_web} more answers than Opus 5.5 and led in {ahead_model_web} of 10 rounds. With OPTIC it found {model_db} more, and {cmd_model} of those come from <code>cmd</code>. It led in {ahead_model} rounds, short of the 8 that count as a clear difference.</p>
+        <p>OPTIC also gives a steadier answer. The two models' OPTIC lists share {same_db} of {either_db} answers. Their web lists share {same_web} of {either_web}.</p>
+      </div>
     </section>
 
     <section class="block pair" aria-label="Tokens and time">
       <div>
         <div class="block-head">
-          <h2>The token saving is gone</h2>
-          <p>In November, web search read whole pages into its own context. Now a smaller model reads them first. That model used another {helper} tokens in December, which this chart leaves out. \"Repeated\" is November's questions, asked again.</p>
+          <h2>Tokens depend on the model</h2>
+          <p>OPTIC used more tokens on Opus 5.6 and fewer on Opus 5.5. Web search also has a smaller model read each page. Its {helper} and {helper55} tokens are not in this chart.</p>
         </div>
         {legend}
         {token_chart}
       </div>
       <div>
         <div class="block-head">
-          <h2>OPTIC is now faster</h2>
-          <p>Minutes to answer 15 questions. OPTIC took {min_db} minutes on the new ones and web search took {min_web}. In November OPTIC was the slower side, with {before_min_db} minutes against {before_min_web}.</p>
+          <h2>OPTIC was faster on both</h2>
+          <p>Minutes to answer all 30 questions. Both models took {min_db} with OPTIC. Web search took {min_web} on Opus 5.6 and {min_web55} on Opus 5.5.</p>
         </div>
         {legend}
         {time_chart}
       </div>
     </section>
 
+    <section class="block" aria-labelledby="overlap-h">
+      <div class="block-head">
+        <h2 id="overlap-h">Web search found {web_only} answers that OPTIC missed</h2>
+        <p>This is Opus 5.6 on all 30 questions. For {not_held} of the {web_only}, OPTIC does not hold a report that shows it. Many are old Mandiant reports.</p>
+      </div>
+      {ov_chart}
+    </section>
+
     <section class="block" aria-labelledby="limits-h">
       <div class="block-head"><h2 id="limits-h">What this does and does not show</h2></div>
       <ul class="list">
-        <li>OPTIC did not pass its own test. It met three of the four conditions set in advance on both question sets. It missed the fourth, which was to use no more tokens. It used {more_new}% more on new questions and {more_again}% more on November's.</li>
+        <li>OPTIC did not pass its own test on Opus 5.6. It met three of the four conditions set in advance. It missed the fourth, which was to use no more tokens than web search.</li>
         <li>The task is narrow. Every question asks which groups use a given tool or malware family.</li>
         <li>The questions cover only the research teams that OPTIC reads. That helps OPTIC.</li>
-        <li>Each round ran once per side. That does not show how much a repeat would vary.</li>
-        <li>The checker was also Claude Opus 5.6. A second model, from another company, judged 80 citations again and agreed on 64. It was mostly stricter. On its reading the lead on new questions holds. The lead on November's questions may not.</li>
-        <li>Tool calls were about equal, {calls_db} against {calls_web}. The prompt allowed about 60 per round and both sides used them.</li>
-        <li>At list price the ten rounds come to ${price_db} for OPTIC and ${price_web} for web search. That leaves out building and maintaining OPTIC.</li>
+        <li>November's 15 questions were public, and OPTIC has been improved since. The 15 new ones were not used in that work.</li>
+        <li>Each round ran once per setup. That does not show how much a repeat would vary. In November, Opus 5.5 found {before_db} answers with OPTIC and {before_web} with web search. On the same questions in December it found {again_db55} and {again_web55}.</li>
+        <li>The checker was also Claude Opus 5.6. A second model, from another company, judged 120 citations again and agreed on 97. It was mostly stricter. On its reading both leads shrink, to roughly 120 and 140, but they hold.</li>
+        <li>The token counts leave out building and maintaining OPTIC.</li>
       </ul>
       <details class="data" id="table">
         <summary>Show every question</summary>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Question</th><th>Set</th><th class="num">OPTIC</th><th class="num">Web search</th><th class="num">Either</th></tr></thead>
+            <thead><tr><th>Question</th><th>Set</th><th class="num">OPTIC + Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.6</th><th class="num">Opus 5.5</th><th class="num">Any</th></tr></thead>
             <tbody>{question_rows}</tbody>
           </table>
         </div>
       </details>
       <details class="data" id="runs">
-        <summary>Compare with November</summary>
+        <summary>Show every total</summary>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Run of 15 questions</th><th class="num">OPTIC supported</th><th class="num">Web supported</th><th class="num">OPTIC submitted</th><th class="num">Web submitted</th><th class="num">OPTIC calls</th><th class="num">Web calls</th><th class="num">OPTIC tokens</th><th class="num">Web tokens</th><th class="num">OPTIC minutes</th><th class="num">Web minutes</th></tr></thead>
+            <thead><tr><th>Setup</th><th>Questions</th><th class="num">Supported</th><th class="num">Submitted</th><th class="num">Precision</th><th class="num">Tool calls</th><th class="num">Tokens</th><th class="num">Helper tokens</th><th class="num">Minutes</th><th class="num">List price</th></tr></thead>
             <tbody>{run_rows}</tbody>
           </table>
         </div>
-        <p class="note">Tokens are the main model's: input, output, cache writes and cache reads. In November, some of OPTIC's calls held several lookups, so its call count is not comparable with December's.</p>
+        <p class="note">Without OPTIC, the models used web search. Tokens are the main model's: input, output, cache writes and cache reads. Helper tokens belong to the smaller model that reads web pages. List price is what the same tokens would cost through the API.</p>
       </details>
     </section>
 

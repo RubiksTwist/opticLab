@@ -1,40 +1,59 @@
 {
  "source": "evals/web_search in the OPTIC repo, pre-registered 2026-12-23",
- "model": "claude-opus-5-6",
+ "models": [
+  "claude-opus-5-6",
+  "claude-opus-5-5"
+ ],
  "sets": {
   "new": {
    "rounds": [
     {
      "round": 1,
-     "questions": {
-      "Q66": {
-       "db": 21,
-       "web": 34,
-       "pool": 40
-      },
-      "Q67": {
-       "db": 1,
-       "web": 5,
-       "pool": 5
-      },
-      "Q68": {
-       "db": 9,
-       "web": 5,
-       "pool": 9
-      }
-     },
      "items": {
       "Q66": "gh0st RAT",
       "Q67": "gsecdump",
       "Q68": "CrackMapExec"
      },
+     "questions": {
+      "Q66": {
+       "db": 21,
+       "web": 34,
+       "db55": 19,
+       "web55": 24,
+       "pool": 42
+      },
+      "Q67": {
+       "db": 1,
+       "web": 5,
+       "db55": 1,
+       "web55": 3,
+       "pool": 6
+      },
+      "Q68": {
+       "db": 9,
+       "web": 5,
+       "db55": 9,
+       "web55": 11,
+       "pool": 11
+      }
+     },
      "supported": {
       "db": 31,
-      "web": 44
+      "web": 44,
+      "db55": 29,
+      "web55": 38
      },
      "submitted": {
       "db": 32,
-      "web": 45
+      "web": 45,
+      "db55": 31,
+      "web55": 40
+     },
+     "both": {
+      "db web": 21,
+      "db55 web55": 20,
+      "db db55": 29,
+      "web web55": 28
      },
      "cost": {
       "db": {
@@ -44,46 +63,76 @@
        "list_price_usd": 1.0168738,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 30,
+       "all_tokens": 354943,
+       "wall_seconds": 92.5,
+       "list_price_usd": 0.7635232,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 63,
        "all_tokens": 617661,
        "wall_seconds": 266.7,
        "list_price_usd": 1.7373860000000005,
        "helper_tokens": 1214718
+      },
+      "web55": {
+       "tool_calls": 51,
+       "all_tokens": 781161,
+       "wall_seconds": 333.3,
+       "list_price_usd": 1.4846720999999996,
+       "helper_tokens": 817931
       }
      }
     },
     {
      "round": 2,
-     "questions": {
-      "Q69": {
-       "db": 127,
-       "web": 28,
-       "pool": 136
-      },
-      "Q70": {
-       "db": 5,
-       "web": 3,
-       "pool": 6
-      },
-      "Q71": {
-       "db": 23,
-       "web": 8,
-       "pool": 28
-      }
-     },
      "items": {
       "Q69": "cmd",
       "Q70": "ftp",
       "Q71": "netsh"
      },
+     "questions": {
+      "Q69": {
+       "db": 127,
+       "web": 28,
+       "db55": 55,
+       "web55": 25,
+       "pool": 140
+      },
+      "Q70": {
+       "db": 5,
+       "web": 3,
+       "db55": 5,
+       "web55": 4,
+       "pool": 6
+      },
+      "Q71": {
+       "db": 23,
+       "web": 8,
+       "db55": 23,
+       "web55": 19,
+       "pool": 38
+      }
+     },
      "supported": {
       "db": 155,
-      "web": 39
+      "web": 39,
+      "db55": 83,
+      "web55": 48
      },
      "submitted": {
       "db": 180,
-      "web": 44
+      "web": 44,
+      "db55": 90,
+      "web55": 51
+     },
+     "both": {
+      "db web": 24,
+      "db55 web55": 14,
+      "db db55": 83,
+      "web web55": 21
      },
      "cost": {
       "db": {
@@ -93,46 +142,76 @@
        "list_price_usd": 3.0628273999999998,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 28,
+       "all_tokens": 448173,
+       "wall_seconds": 116.5,
+       "list_price_usd": 1.009067,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 60,
        "all_tokens": 434469,
        "wall_seconds": 269.1,
        "list_price_usd": 1.4356300999999996,
        "helper_tokens": 1223847
+      },
+      "web55": {
+       "tool_calls": 59,
+       "all_tokens": 900797,
+       "wall_seconds": 368.6,
+       "list_price_usd": 1.5324638000000002,
+       "helper_tokens": 1186108
       }
      }
     },
     {
      "round": 3,
-     "questions": {
-      "Q72": {
-       "db": 10,
-       "web": 9,
-       "pool": 12
-      },
-      "Q73": {
-       "db": 28,
-       "web": 17,
-       "pool": 30
-      },
-      "Q74": {
-       "db": 22,
-       "web": 23,
-       "pool": 26
-      }
-     },
      "items": {
       "Q72": "ASPXSpy",
       "Q73": "QuasarRAT",
       "Q74": "ShadowPad"
      },
+     "questions": {
+      "Q72": {
+       "db": 10,
+       "web": 9,
+       "db55": 10,
+       "web55": 9,
+       "pool": 12
+      },
+      "Q73": {
+       "db": 28,
+       "web": 17,
+       "db55": 27,
+       "web55": 16,
+       "pool": 30
+      },
+      "Q74": {
+       "db": 22,
+       "web": 23,
+       "db55": 22,
+       "web55": 16,
+       "pool": 26
+      }
+     },
      "supported": {
       "db": 60,
-      "web": 49
+      "web": 49,
+      "db55": 59,
+      "web55": 41
      },
      "submitted": {
       "db": 64,
-      "web": 49
+      "web": 49,
+      "db55": 64,
+      "web55": 41
+     },
+     "both": {
+      "db web": 41,
+      "db55 web55": 35,
+      "db db55": 59,
+      "web web55": 37
      },
      "cost": {
       "db": {
@@ -142,46 +221,76 @@
        "list_price_usd": 1.6739865999999999,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 30,
+       "all_tokens": 657333,
+       "wall_seconds": 170.3,
+       "list_price_usd": 1.419858,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 62,
        "all_tokens": 789676,
        "wall_seconds": 359.0,
        "list_price_usd": 1.9176968,
        "helper_tokens": 1087132
+      },
+      "web55": {
+       "tool_calls": 57,
+       "all_tokens": 1244907,
+       "wall_seconds": 465.2,
+       "list_price_usd": 1.8521232999999995,
+       "helper_tokens": 861951
       }
      }
     },
     {
      "round": 4,
-     "questions": {
-      "Q75": {
-       "db": 49,
-       "web": 15,
-       "pool": 51
-      },
-      "Q76": {
-       "db": 30,
-       "web": 23,
-       "pool": 31
-      },
-      "Q77": {
-       "db": 5,
-       "web": 7,
-       "pool": 8
-      }
-     },
      "items": {
       "Q75": "Tor",
       "Q76": "BloodHound",
       "Q77": "Windows Credential Editor"
      },
+     "questions": {
+      "Q75": {
+       "db": 49,
+       "web": 15,
+       "db55": 49,
+       "web55": 8,
+       "pool": 56
+      },
+      "Q76": {
+       "db": 30,
+       "web": 23,
+       "db55": 21,
+       "web55": 11,
+       "pool": 32
+      },
+      "Q77": {
+       "db": 5,
+       "web": 7,
+       "db55": 5,
+       "web55": 5,
+       "pool": 8
+      }
+     },
      "supported": {
       "db": 84,
-      "web": 45
+      "web": 45,
+      "db55": 75,
+      "web55": 24
      },
      "submitted": {
       "db": 88,
-      "web": 50
+      "web": 50,
+      "db55": 77,
+      "web55": 30
+     },
+     "both": {
+      "db web": 39,
+      "db55 web55": 15,
+      "db db55": 72,
+      "web web55": 19
      },
      "cost": {
       "db": {
@@ -191,46 +300,76 @@
        "list_price_usd": 1.571903,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 57,
+       "all_tokens": 846125,
+       "wall_seconds": 193.5,
+       "list_price_usd": 1.5369591999999999,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 60,
        "all_tokens": 564707,
        "wall_seconds": 258.7,
        "list_price_usd": 1.990887,
        "helper_tokens": 1138644
+      },
+      "web55": {
+       "tool_calls": 58,
+       "all_tokens": 1016138,
+       "wall_seconds": 356.2,
+       "list_price_usd": 1.7336644,
+       "helper_tokens": 894398
       }
      }
     },
     {
      "round": 5,
-     "questions": {
-      "Q78": {
-       "db": 20,
-       "web": 9,
-       "pool": 24
-      },
-      "Q79": {
-       "db": 2,
-       "web": 5,
-       "pool": 6
-      },
-      "Q80": {
-       "db": 3,
-       "web": 2,
-       "pool": 3
-      }
-     },
      "items": {
       "Q78": "Wevtutil",
       "Q79": "pwdump",
       "Q80": "SDelete"
      },
+     "questions": {
+      "Q78": {
+       "db": 20,
+       "web": 9,
+       "db55": 21,
+       "web55": 10,
+       "pool": 27
+      },
+      "Q79": {
+       "db": 2,
+       "web": 5,
+       "db55": 2,
+       "web55": 3,
+       "pool": 6
+      },
+      "Q80": {
+       "db": 3,
+       "web": 2,
+       "db55": 3,
+       "web55": 2,
+       "pool": 3
+      }
+     },
      "supported": {
       "db": 25,
-      "web": 16
+      "web": 16,
+      "db55": 26,
+      "web55": 15
      },
      "submitted": {
       "db": 29,
-      "web": 19
+      "web": 19,
+      "db55": 30,
+      "web55": 23
+     },
+     "both": {
+      "db web": 8,
+      "db55 web55": 9,
+      "db db55": 25,
+      "web web55": 11
      },
      "cost": {
       "db": {
@@ -240,56 +379,80 @@
        "list_price_usd": 0.9046874,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 31,
+       "all_tokens": 252561,
+       "wall_seconds": 95.0,
+       "list_price_usd": 0.625054,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 61,
        "all_tokens": 429751,
        "wall_seconds": 179.2,
        "list_price_usd": 1.2751211000000002,
        "helper_tokens": 1280955
+      },
+      "web55": {
+       "tool_calls": 55,
+       "all_tokens": 940397,
+       "wall_seconds": 294.6,
+       "list_price_usd": 1.5269825000000001,
+       "helper_tokens": 950769
       }
      }
     }
-   ],
-   "overlap": {
-    "db_only": 222,
-    "both": 133,
-    "web_only": 60,
-    "web_only_not_held": 42
-   }
+   ]
   },
   "repeat": {
    "rounds": [
     {
      "round": 1,
-     "questions": {
-      "Q51": {
-       "db": 24,
-       "web": 19,
-       "pool": 28
-      },
-      "Q52": {
-       "db": 15,
-       "web": 17,
-       "pool": 23
-      },
-      "Q53": {
-       "db": 17,
-       "web": 16,
-       "pool": 19
-      }
-     },
      "items": {
       "Q51": "Nltest",
       "Q52": "Systeminfo",
       "Q53": "China Chopper"
      },
+     "questions": {
+      "Q51": {
+       "db": 24,
+       "web": 19,
+       "db55": 23,
+       "web55": 10,
+       "pool": 29
+      },
+      "Q52": {
+       "db": 15,
+       "web": 17,
+       "db55": 15,
+       "web55": 11,
+       "pool": 24
+      },
+      "Q53": {
+       "db": 17,
+       "web": 16,
+       "db55": 17,
+       "web55": 13,
+       "pool": 19
+      }
+     },
      "supported": {
       "db": 56,
-      "web": 52
+      "web": 52,
+      "db55": 55,
+      "web55": 34
      },
      "submitted": {
       "db": 58,
-      "web": 56
+      "web": 56,
+      "db55": 59,
+      "web55": 35
+     },
+     "both": {
+      "db web": 38,
+      "db55 web55": 26,
+      "db db55": 55,
+      "web web55": 28
      },
      "cost": {
       "db": {
@@ -299,46 +462,76 @@
        "list_price_usd": 1.2858588,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 46,
+       "all_tokens": 819493,
+       "wall_seconds": 201.9,
+       "list_price_usd": 1.4529322,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 61,
        "all_tokens": 466736,
        "wall_seconds": 189.9,
        "list_price_usd": 1.6496665999999998,
        "helper_tokens": 1095884
+      },
+      "web55": {
+       "tool_calls": 57,
+       "all_tokens": 614090,
+       "wall_seconds": 247.4,
+       "list_price_usd": 1.3593654,
+       "helper_tokens": 966420
       }
      }
     },
     {
      "round": 2,
-     "questions": {
-      "Q54": {
-       "db": 21,
-       "web": 26,
-       "pool": 36
-      },
-      "Q55": {
-       "db": 27,
-       "web": 23,
-       "pool": 35
-      },
-      "Q56": {
-       "db": 12,
-       "web": 10,
-       "pool": 14
-      }
-     },
      "items": {
       "Q54": "Reg",
       "Q55": "Tasklist",
       "Q56": "njRAT"
      },
+     "questions": {
+      "Q54": {
+       "db": 21,
+       "web": 26,
+       "db55": 21,
+       "web55": 15,
+       "pool": 40
+      },
+      "Q55": {
+       "db": 27,
+       "web": 23,
+       "db55": 27,
+       "web55": 26,
+       "pool": 42
+      },
+      "Q56": {
+       "db": 12,
+       "web": 10,
+       "db55": 11,
+       "web55": 7,
+       "pool": 15
+      }
+     },
      "supported": {
       "db": 60,
-      "web": 59
+      "web": 59,
+      "db55": 59,
+      "web55": 48
      },
      "submitted": {
       "db": 71,
-      "web": 68
+      "web": 68,
+      "db55": 65,
+      "web55": 55
+     },
+     "both": {
+      "db web": 34,
+      "db55 web55": 27,
+      "db db55": 59,
+      "web web55": 24
      },
      "cost": {
       "db": {
@@ -348,46 +541,76 @@
        "list_price_usd": 1.316035,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 33,
+       "all_tokens": 609721,
+       "wall_seconds": 139.0,
+       "list_price_usd": 1.1530226,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 62,
        "all_tokens": 513522,
        "wall_seconds": 237.9,
        "list_price_usd": 1.6721551999999997,
        "helper_tokens": 1108042
+      },
+      "web55": {
+       "tool_calls": 57,
+       "all_tokens": 820278,
+       "wall_seconds": 345.3,
+       "list_price_usd": 1.5824165999999988,
+       "helper_tokens": 1021496
       }
      }
     },
     {
      "round": 3,
-     "questions": {
-      "Q57": {
-       "db": 27,
-       "web": 25,
-       "pool": 34
-      },
-      "Q58": {
-       "db": 9,
-       "web": 8,
-       "pool": 9
-      },
-      "Q59": {
-       "db": 32,
-       "web": 27,
-       "pool": 41
-      }
-     },
      "items": {
       "Q57": "ipconfig",
       "Q58": "NBTscan",
       "Q59": "Ping"
      },
+     "questions": {
+      "Q57": {
+       "db": 27,
+       "web": 25,
+       "db55": 27,
+       "web55": 15,
+       "pool": 35
+      },
+      "Q58": {
+       "db": 9,
+       "web": 8,
+       "db55": 9,
+       "web55": 6,
+       "pool": 9
+      },
+      "Q59": {
+       "db": 32,
+       "web": 27,
+       "db55": 31,
+       "web55": 18,
+       "pool": 43
+      }
+     },
      "supported": {
       "db": 68,
-      "web": 60
+      "web": 60,
+      "db55": 67,
+      "web55": 39
      },
      "submitted": {
       "db": 75,
-      "web": 66
+      "web": 66,
+      "db55": 74,
+      "web55": 42
+     },
+     "both": {
+      "db web": 44,
+      "db55 web55": 26,
+      "db db55": 67,
+      "web web55": 35
      },
      "cost": {
       "db": {
@@ -397,46 +620,76 @@
        "list_price_usd": 0.9599690000000001,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 37,
+       "all_tokens": 569697,
+       "wall_seconds": 153.4,
+       "list_price_usd": 1.1510448,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 60,
        "all_tokens": 373274,
        "wall_seconds": 206.0,
        "list_price_usd": 1.5593381000000002,
        "helper_tokens": 1154195
+      },
+      "web55": {
+       "tool_calls": 58,
+       "all_tokens": 806014,
+       "wall_seconds": 301.0,
+       "list_price_usd": 1.3921563000000001,
+       "helper_tokens": 1007687
       }
      }
     },
     {
      "round": 4,
-     "questions": {
-      "Q60": {
-       "db": 16,
-       "web": 16,
-       "pool": 20
-      },
-      "Q61": {
-       "db": 21,
-       "web": 26,
-       "pool": 30
-      },
-      "Q62": {
-       "db": 18,
-       "web": 12,
-       "pool": 19
-      }
-     },
      "items": {
       "Q60": "netstat",
       "Q61": "PlugX",
       "Q62": "BITSAdmin"
      },
+     "questions": {
+      "Q60": {
+       "db": 16,
+       "web": 16,
+       "db55": 16,
+       "web55": 18,
+       "pool": 24
+      },
+      "Q61": {
+       "db": 21,
+       "web": 26,
+       "db55": 23,
+       "web55": 22,
+       "pool": 34
+      },
+      "Q62": {
+       "db": 18,
+       "web": 12,
+       "db55": 18,
+       "web55": 12,
+       "pool": 19
+      }
+     },
      "supported": {
       "db": 55,
-      "web": 54
+      "web": 54,
+      "db55": 57,
+      "web55": 52
      },
      "submitted": {
       "db": 58,
-      "web": 61
+      "web": 61,
+      "db55": 60,
+      "web55": 55
+     },
+     "both": {
+      "db web": 40,
+      "db55 web55": 35,
+      "db db55": 55,
+      "web web55": 44
      },
      "cost": {
       "db": {
@@ -446,46 +699,76 @@
        "list_price_usd": 1.798785,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 36,
+       "all_tokens": 1270581,
+       "wall_seconds": 252.4,
+       "list_price_usd": 1.8113912,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 60,
        "all_tokens": 410242,
        "wall_seconds": 225.0,
        "list_price_usd": 1.6778967000000002,
        "helper_tokens": 1237747
+      },
+      "web55": {
+       "tool_calls": 57,
+       "all_tokens": 731969,
+       "wall_seconds": 327.7,
+       "list_price_usd": 1.5550647,
+       "helper_tokens": 1097885
       }
      }
     },
     {
      "round": 5,
-     "questions": {
-      "Q63": {
-       "db": 37,
-       "web": 27,
-       "pool": 38
-      },
-      "Q64": {
-       "db": 20,
-       "web": 12,
-       "pool": 23
-      },
-      "Q65": {
-       "db": 16,
-       "web": 19,
-       "pool": 22
-      }
-     },
      "items": {
       "Q63": "certutil",
       "Q64": "PowerSploit",
       "Q65": "PoisonIvy"
      },
+     "questions": {
+      "Q63": {
+       "db": 37,
+       "web": 27,
+       "db55": 37,
+       "web55": 12,
+       "pool": 38
+      },
+      "Q64": {
+       "db": 20,
+       "web": 12,
+       "db55": 20,
+       "web55": 3,
+       "pool": 23
+      },
+      "Q65": {
+       "db": 16,
+       "web": 19,
+       "db55": 16,
+       "web55": 15,
+       "pool": 22
+      }
+     },
      "supported": {
       "db": 73,
-      "web": 58
+      "web": 58,
+      "db55": 73,
+      "web55": 30
      },
      "submitted": {
       "db": 75,
-      "web": 59
+      "web": 59,
+      "db55": 75,
+      "web55": 30
+     },
+     "both": {
+      "db web": 48,
+      "db55 web55": 25,
+      "db db55": 73,
+      "web web55": 29
      },
      "cost": {
       "db": {
@@ -495,22 +778,30 @@
        "list_price_usd": 1.443459,
        "helper_tokens": 0
       },
+      "db55": {
+       "tool_calls": 34,
+       "all_tokens": 643951,
+       "wall_seconds": 169.0,
+       "list_price_usd": 1.2807715999999998,
+       "helper_tokens": 0
+      },
       "web": {
        "tool_calls": 61,
        "all_tokens": 474258,
        "wall_seconds": 218.7,
        "list_price_usd": 1.7319872,
        "helper_tokens": 1088054
+      },
+      "web55": {
+       "tool_calls": 53,
+       "all_tokens": 743938,
+       "wall_seconds": 281.5,
+       "list_price_usd": 1.4508039,
+       "helper_tokens": 915703
       }
      }
     }
-   ],
-   "overlap": {
-    "db_only": 108,
-    "both": 204,
-    "web_only": 79,
-    "web_only_not_held": 22
-   }
+   ]
   }
  }
 }
