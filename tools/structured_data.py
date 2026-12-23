@@ -21,9 +21,9 @@ DATASET = {
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "OPTIC threat-intelligence corpus",
-    "description": ("Findings extracted from threat reports by seven security vendors (Google/Mandiant, Unit 42, Microsoft, "
-                    "Cisco Talos, Sophos, CrowdStrike and Kaspersky): threat actors, malware, tools, CVEs, ATT&CK "
-                    "techniques and the relationships between them. Every finding is tied to the sentence in the report "
+    "description": ("Findings extracted from 7,596 reports from 24 security research teams, among them "
+                    "Google/Mandiant, Unit 42, Microsoft, Cisco Talos, Sophos, CrowdStrike and Kaspersky: threat "
+                    "actors, malware, tools, CVEs, ATT&CK techniques and the relationships between them. Every finding is tied to the sentence in the report "
                     "it came from. A new SQLite snapshot is released whenever the corpus changes."),
     "url": f"{SITE}/",
     "sameAs": "https://github.com/RubiksTwist/opticLab",
