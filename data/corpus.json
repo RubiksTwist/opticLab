@@ -47,5 +47,11 @@
   "Claude Haiku 5.5": 260,
   "GPT-6": 144,
   "Built by hand": 16
+ },
+ "name_example": {
+  "group": "APT29",
+  "name": "Cozy Bear",
+  "reports": 127,
+  "found": 44
  }
 }

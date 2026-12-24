@@ -1,7 +1,7 @@
 """Write schema.org JSON-LD into each page between <!-- jsonld:start --> and <!-- jsonld:end --> in <head>.
 
 The homepage describes the corpus as a Dataset; every other page is an Article. Case-page dates are the ones the
-homepage lists; method and benchmark date from the commit that published them (7bdddb2).
+homepage lists; method dates from the commit that published it (7bdddb2), benchmark from its latest run.
 build_benchmark.py calls main() after rewriting its page. Rerun after changing the table below: python tools/structured_data.py
 Validate with https://search.google.com/test/rich-results.
 """
@@ -45,7 +45,7 @@ ARTICLES = {  # page: (headline, datePublished)
     "unc6201": ("UNC6201 threat model", "2026-05-31"),
     "unc3886": ("UNC3886 threat model", "2026-06-07"),
     "method": ("How OPTIC extracts and checks vendor reports", "2026-11-30"),
-    "benchmark": ("A pre-registered benchmark of OPTIC against web search", "2026-11-30"),
+    "benchmark": ("Claude Opus with and without OPTIC", "2026-12-23"),
 }
 
 
