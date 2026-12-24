@@ -1,10 +1,11 @@
 """Build benchmark.html from the December 2026 comparison: Claude Opus 5.6 and 5.5, each with OPTIC and with web search.
 
-    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/four_way.json --range <OPTIC repo>/.cache/census_eval/dec24/range.json
+    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/four_way.json --range <OPTIC repo>/.cache/census_eval/dec24/range.json --retest <OPTIC repo>/.cache/census_eval/dec24-retest/retest.json
 
---results refreshes data/benchmark-2026-12-23.json from the private output of evals/web_search/four_way.py, and
---range refreshes data/benchmark-range-2026-12-24.json from that of evals/web_search/question_range.py.
-Without it, the page is rebuilt from the committed JSON. data/benchmark-2026-11-28.json is November's, and no longer changes.
+--results refreshes data/benchmark-2026-12-23.json from the private output of evals/web_search/four_way.py,
+--range refreshes data/benchmark-range-2026-12-24.json from that of evals/web_search/question_range.py, and
+--retest refreshes data/benchmark-retest-2026-12-24.json from that of evals/web_search/server_retest.py.
+Without them, the page is rebuilt from the committed JSON. data/benchmark-2026-11-28.json is November's, and no longer changes.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "benchmark-2026-12-23.json"
 NOVEMBER = ROOT / "data" / "benchmark-2026-11-28.json"
 RANGE = ROOT / "data" / "benchmark-range-2026-12-24.json"
+RETEST = ROOT / "data" / "benchmark-retest-2026-12-24.json"
 PAGE = ROOT / "benchmark.html"
 
 SIDES = (("db", "With OPTIC"), ("web", "With web search"))
@@ -46,6 +48,10 @@ KINDS = {"cve": "Which groups exploited this flaw?", "names": "What other names 
 
 def extract_range(results: list[dict]) -> dict:
     keep = ("score", "pool", "right", "listed")
+    for r in results:
+        if r["kind"] == "counts":  # question_range.py also accepted a yearly count that is one off, which a guess of 1 often is
+            for arm in r["arms"].values():
+                arm["score"] = arm["right"] = sum(answer == real for _, _, answer, real in arm["cells"])
     return {"source": "evals/web_search/question_range.py in the OPTIC repo, pre-registered 2026-12-23", "models": ["claude-opus-5-6", "claude-opus-5-5"],
             "rounds": [{"kind": r["kind"], "round": int(r["round"][-1]), "arms": {a: {k: r["arms"][a][k] for k in keep} for a in ARMS},
                         "minutes": {a: round(r["cost"][a]["wall_seconds"] / 60, 1) for a in ARMS}} for r in results]}
@@ -60,8 +66,23 @@ def range_rows(d: dict) -> tuple[str, dict[str, int]]:
         result = "OPTIC" if min(gaps) > 0 else "Web search" if max(gaps) < 0 else "Mixed"
         won[result] += 1
         cells = "".join(f'<td class="n">{sum(r[a]["score"] for r in mine)}</td>' for a in ("db", "web", "db55", "web55"))
-        rows.append(f'<tr><td>{asked}</td><td>{result}</td>{cells}<td class="n">{sum(r["db"]["pool"] for r in mine)}</td></tr>')
+        rows.append(f'<tr><td class="asked">{asked}</td><td>{result}</td>{cells}<td class="n">{sum(r["db"]["pool"] for r in mine)}</td></tr>')
     return "".join(rows), won
+
+
+RETEST_ARMS = ("db", "dbwas", "web", "db55", "dbwas55", "web55")  # the fixed server, the one before it, web search
+
+
+def extract_retest(results: list[dict]) -> dict:
+    return {"source": "evals/web_search/server_retest.py in the OPTIC repo, pre-registered 2026-12-24", "models": ["claude-opus-5-6", "claude-opus-5-5"],
+            "rounds": [{"kind": r["kind"], "round": int(r["round"][-1]), "arms": {a: {k: r["arms"][a][k] for k in ("score", "pool", "right", "listed")} for a in RETEST_ARMS}}
+                       for r in results]}
+
+
+def retest_rows(d: dict) -> str:
+    total = lambda kind, arm, name: sum(r["arms"][arm][name] for r in d["rounds"] if r["kind"] == kind)
+    return "".join(f'<tr><td class="asked">{KINDS[kind]}</td>' + "".join(f'<td class="n">{total(kind, a, "score")}</td>' for a in RETEST_ARMS)
+                   + f'<td class="n">{total(kind, "db", "pool")}</td></tr>' for kind in ("tools", "counts", "names"))
 
 
 def totals(rounds: list[dict], arms=ARMS) -> dict:
@@ -127,7 +148,7 @@ def legend(extra: dict | None = None) -> str:
         f'<span class="s-{s}"><i></i>{html.escape(label)}{html.escape(extra.get(s, ""))}</span>' for s, label in SIDES) + "</div>")
 
 
-def render(d: dict, november: dict, by_kind: dict) -> str:
+def render(d: dict, november: dict, by_kind: dict, retest: dict) -> str:
     new, repeat, rounds = d["sets"]["new"]["rounds"], d["sets"]["repeat"]["rounds"], everything(d)
     t, before = totals(rounds), totals(november["rounds"], ("db", "web"))
     by_set = {"All 30": t, "New 15": totals(new), "November's 15": totals(repeat)}
@@ -169,7 +190,7 @@ def render(d: dict, november: dict, by_kind: dict) -> str:
         same_web=both("web web55"), either_web=t["web"]["supported"] + t["web55"]["supported"] - both("web web55"),
         more=change("db", "web"), less=-change("db55", "web55"), helper=millions(t["web"]["helper_tokens"]), helper55=millions(t["web55"]["helper_tokens"]),
         before_db=before["db"]["supported"], before_web=before["web"]["supported"], web_only=only_web, not_held=NOT_HELD,
-        legend=legend(), kind_rows=kind_rows, won_optic=words[won["OPTIC"]], won_web=words[won["Web search"]], mixed=words[won["Mixed"]],
+        legend=legend(), kind_rows=kind_rows, retest_rows=retest_rows(retest), won_optic=words[won["OPTIC"]], won_web=words[won["Web search"]], mixed=words[won["Mixed"]],
         sup_chart=columns(by_model(t, found), 800, [0, 200, 400, 600, 800], whole, "sourced answers"),
         set_chart=columns([(f"{short} {model.split()[1]}", v) for label, short in (("New 15", "New"), ("November's 15", "Nov.")) for model, v in by_model(by_set[label], found)],
                           400, [0, 100, 200, 300, 400], whole, "sourced answers"),
@@ -293,7 +314,7 @@ TEMPLATE = """<!doctype html>
       <div class="block-head">
         <h2 id="kinds-h">On other kinds of question, web search often did better</h2>
         <p>A second test on December 24 asked six kinds of question that OPTIC's own tools are meant to answer. OPTIC clearly won {won_optic} and web search clearly won {won_web}. The other {mixed} were mixed.</p>
-        <p>Part of the gap comes from OPTIC's server. It shows at most 12 tools for a group, and the database often holds many more. It also misses some recent posts, and it counts the names it extracted instead of every mention.</p>
+        <p>Part of the gap came from OPTIC's server. It showed at most 12 tools for a group, and the database often holds many more. It also counted the names it had extracted instead of every mention. The <a href="#fixed-h">next test</a> shows what fixing that changed. OPTIC also lacks some recent posts.</p>
       </div>
       <div class="table-wrap">
         <table id="kinds">
@@ -301,7 +322,23 @@ TEMPLATE = """<!doctype html>
           <tbody>{kind_rows}</tbody>
         </table>
       </div>
-      <p class="note">Each number is how many right answers a setup gave over two rounds. A clear winner led in both rounds on both models. OPTIC was faster on every kind.</p>
+      <p class="note">Each number is how many right answers a setup gave over two rounds. A clear winner led in both rounds on both models. A yearly count is right only when the number is exact. Until December 24 this table also accepted a count that was one off. OPTIC was faster on every kind.</p>
+    </section>
+
+    <section class="block" aria-labelledby="fixed-h">
+      <div class="block-head">
+        <h2 id="fixed-h">With the server fixed, OPTIC lists more tools</h2>
+        <p>We fixed the tool lists and the yearly counts, then asked new questions. The fixed server listed more tools than the old one in every round, on both models. Web search still found more, and more of its answers were wrong.</p>
+        <p>Most of the tools that only web search found are in reports that OPTIC does not hold yet.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="fixed">
+          <thead><tr><th rowspan="2">Question</th><th class="num" colspan="3">Opus 5.6</th><th class="num" colspan="3">Opus 5.5</th><th class="num" rowspan="2">Out of</th></tr>
+            <tr><th class="num">OPTIC, fixed</th><th class="num">OPTIC, before</th><th class="num">Web</th><th class="num">OPTIC, fixed</th><th class="num">OPTIC, before</th><th class="num">Web</th></tr></thead>
+          <tbody>{retest_rows}</tbody>
+        </table>
+      </div>
+      <p class="note">Each number is how many right answers a setup gave. The drop in other names on Opus 5.5 came mostly from one session, and three repeats did not show it again. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
     </section>
 
     <section class="block" aria-labelledby="limits-h">
@@ -358,12 +395,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", type=Path, help="four_way.json to refresh the committed data from")
     ap.add_argument("--range", type=Path, help="range.json to refresh the committed data from")
+    ap.add_argument("--retest", type=Path, help="retest.json to refresh the committed data from")
     args = ap.parse_args()
     if args.results:
         DATA.write_text(json.dumps(extract(json.loads(args.results.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
     if args.range:
         RANGE.write_text(json.dumps(extract_range(json.loads(args.range.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
-    PAGE.write_text(render(*(json.loads(p.read_text(encoding="utf-8")) for p in (DATA, NOVEMBER, RANGE))), encoding="utf-8")
+    if args.retest:
+        RETEST.write_text(json.dumps(extract_retest(json.loads(args.retest.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
+    PAGE.write_text(render(*(json.loads(p.read_text(encoding="utf-8")) for p in (DATA, NOVEMBER, RANGE, RETEST))), encoding="utf-8")
     print(f"wrote {PAGE.relative_to(ROOT)} from {DATA.relative_to(ROOT)}")
     from structured_data import main as write_structured_data  # the rewrite above drops the page's JSON-LD
 

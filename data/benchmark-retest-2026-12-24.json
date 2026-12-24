@@ -1,0 +1,345 @@
+{
+ "source": "evals/web_search/server_retest.py in the OPTIC repo, pre-registered 2026-12-24",
+ "models": [
+  "claude-opus-5-6",
+  "claude-opus-5-5"
+ ],
+ "rounds": [
+  {
+   "kind": "tools",
+   "round": 3,
+   "arms": {
+    "db": {
+     "score": 62,
+     "pool": 93,
+     "right": 62,
+     "listed": 63
+    },
+    "dbwas": {
+     "score": 60,
+     "pool": 93,
+     "right": 60,
+     "listed": 61
+    },
+    "web": {
+     "score": 75,
+     "pool": 93,
+     "right": 75,
+     "listed": 77
+    },
+    "db55": {
+     "score": 59,
+     "pool": 93,
+     "right": 59,
+     "listed": 60
+    },
+    "dbwas55": {
+     "score": 46,
+     "pool": 93,
+     "right": 46,
+     "listed": 46
+    },
+    "web55": {
+     "score": 66,
+     "pool": 93,
+     "right": 66,
+     "listed": 67
+    }
+   }
+  },
+  {
+   "kind": "counts",
+   "round": 3,
+   "arms": {
+    "db": {
+     "score": 5,
+     "pool": 18,
+     "right": 5,
+     "listed": 18
+    },
+    "dbwas": {
+     "score": 5,
+     "pool": 18,
+     "right": 5,
+     "listed": 18
+    },
+    "web": {
+     "score": 8,
+     "pool": 18,
+     "right": 8,
+     "listed": 18
+    },
+    "db55": {
+     "score": 10,
+     "pool": 18,
+     "right": 10,
+     "listed": 18
+    },
+    "dbwas55": {
+     "score": 5,
+     "pool": 18,
+     "right": 5,
+     "listed": 18
+    },
+    "web55": {
+     "score": 10,
+     "pool": 18,
+     "right": 10,
+     "listed": 18
+    }
+   }
+  },
+  {
+   "kind": "names",
+   "round": 3,
+   "arms": {
+    "db": {
+     "score": 22,
+     "pool": 37,
+     "right": 22,
+     "listed": 26
+    },
+    "dbwas": {
+     "score": 22,
+     "pool": 37,
+     "right": 22,
+     "listed": 26
+    },
+    "web": {
+     "score": 36,
+     "pool": 37,
+     "right": 36,
+     "listed": 43
+    },
+    "db55": {
+     "score": 14,
+     "pool": 37,
+     "right": 14,
+     "listed": 16
+    },
+    "dbwas55": {
+     "score": 9,
+     "pool": 37,
+     "right": 9,
+     "listed": 11
+    },
+    "web55": {
+     "score": 35,
+     "pool": 37,
+     "right": 35,
+     "listed": 37
+    }
+   }
+  },
+  {
+   "kind": "tools",
+   "round": 4,
+   "arms": {
+    "db": {
+     "score": 104,
+     "pool": 194,
+     "right": 104,
+     "listed": 106
+    },
+    "dbwas": {
+     "score": 91,
+     "pool": 194,
+     "right": 91,
+     "listed": 92
+    },
+    "web": {
+     "score": 116,
+     "pool": 194,
+     "right": 116,
+     "listed": 118
+    },
+    "db55": {
+     "score": 100,
+     "pool": 194,
+     "right": 100,
+     "listed": 102
+    },
+    "dbwas55": {
+     "score": 55,
+     "pool": 194,
+     "right": 55,
+     "listed": 56
+    },
+    "web55": {
+     "score": 132,
+     "pool": 194,
+     "right": 132,
+     "listed": 135
+    }
+   }
+  },
+  {
+   "kind": "counts",
+   "round": 4,
+   "arms": {
+    "db": {
+     "score": 14,
+     "pool": 18,
+     "right": 14,
+     "listed": 18
+    },
+    "dbwas": {
+     "score": 12,
+     "pool": 18,
+     "right": 12,
+     "listed": 18
+    },
+    "web": {
+     "score": 14,
+     "pool": 18,
+     "right": 14,
+     "listed": 18
+    },
+    "db55": {
+     "score": 14,
+     "pool": 18,
+     "right": 14,
+     "listed": 18
+    },
+    "dbwas55": {
+     "score": 12,
+     "pool": 18,
+     "right": 12,
+     "listed": 18
+    },
+    "web55": {
+     "score": 11,
+     "pool": 18,
+     "right": 11,
+     "listed": 18
+    }
+   }
+  },
+  {
+   "kind": "names",
+   "round": 4,
+   "arms": {
+    "db": {
+     "score": 38,
+     "pool": 58,
+     "right": 38,
+     "listed": 40
+    },
+    "dbwas": {
+     "score": 39,
+     "pool": 58,
+     "right": 39,
+     "listed": 41
+    },
+    "web": {
+     "score": 49,
+     "pool": 58,
+     "right": 49,
+     "listed": 53
+    },
+    "db55": {
+     "score": 16,
+     "pool": 58,
+     "right": 16,
+     "listed": 23
+    },
+    "dbwas55": {
+     "score": 34,
+     "pool": 58,
+     "right": 34,
+     "listed": 36
+    },
+    "web55": {
+     "score": 47,
+     "pool": 58,
+     "right": 47,
+     "listed": 49
+    }
+   }
+  },
+  {
+   "kind": "tools",
+   "round": 5,
+   "arms": {
+    "db": {
+     "score": 30,
+     "pool": 58,
+     "right": 30,
+     "listed": 31
+    },
+    "dbwas": {
+     "score": 26,
+     "pool": 58,
+     "right": 26,
+     "listed": 28
+    },
+    "web": {
+     "score": 38,
+     "pool": 58,
+     "right": 38,
+     "listed": 52
+    },
+    "db55": {
+     "score": 29,
+     "pool": 58,
+     "right": 29,
+     "listed": 30
+    },
+    "dbwas55": {
+     "score": 22,
+     "pool": 58,
+     "right": 22,
+     "listed": 24
+    },
+    "web55": {
+     "score": 26,
+     "pool": 58,
+     "right": 26,
+     "listed": 52
+    }
+   }
+  },
+  {
+   "kind": "counts",
+   "round": 5,
+   "arms": {
+    "db": {
+     "score": 9,
+     "pool": 18,
+     "right": 9,
+     "listed": 18
+    },
+    "dbwas": {
+     "score": 9,
+     "pool": 18,
+     "right": 9,
+     "listed": 18
+    },
+    "web": {
+     "score": 10,
+     "pool": 18,
+     "right": 10,
+     "listed": 18
+    },
+    "db55": {
+     "score": 9,
+     "pool": 18,
+     "right": 9,
+     "listed": 18
+    },
+    "dbwas55": {
+     "score": 9,
+     "pool": 18,
+     "right": 9,
+     "listed": 18
+    },
+    "web55": {
+     "score": 10,
+     "pool": 18,
+     "right": 10,
+     "listed": 18
+    }
+   }
+  }
+ ]
+}
