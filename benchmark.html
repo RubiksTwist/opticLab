@@ -132,11 +132,26 @@
       <div class="seg" role="img" aria-label="Answers from Opus 5.6: 330 found only with OPTIC, 337 both ways, 139 only with web search"><span class="s-db" style="--v:330" tabindex="0" data-tip="Found only with OPTIC" data-rows="330;answers;db">330</span><span class="s-both" style="--v:337" tabindex="0" data-tip="Found both ways" data-rows="337;answers;both">337</span><span class="s-web" style="--v:139" tabindex="0" data-tip="Found only with web search" data-rows="139;answers;web">139</span></div><div class="legend"><span class="s-db"><i></i>Only with OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only with web search</span></div>
     </section>
 
+    <section class="block" aria-labelledby="kinds-h">
+      <div class="block-head">
+        <h2 id="kinds-h">On other kinds of question, web search often did better</h2>
+        <p>A second test on December 24 asked six kinds of question that OPTIC's own tools are meant to answer. OPTIC clearly won one and web search clearly won three. The other two were mixed.</p>
+        <p>Part of the gap comes from OPTIC's server. It shows at most 12 tools for a group, and the database often holds many more. It also misses some recent posts, and it counts the names it extracted instead of every mention.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="kinds">
+          <thead><tr><th>Question</th><th>Clear winner</th><th class="num">OPTIC + Opus 5.6</th><th class="num">Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.5</th><th class="num">Out of</th></tr></thead>
+          <tbody><tr><td>Which groups exploited this flaw?</td><td>OPTIC</td><td class="n">54</td><td class="n">36</td><td class="n">53</td><td class="n">34</td><td class="n">68</td></tr><tr><td>What other names does this group have?</td><td>Mixed</td><td class="n">62</td><td class="n">80</td><td class="n">56</td><td class="n">57</td><td class="n">84</td></tr><tr><td>Which tools has this group used since 2025?</td><td>Web search</td><td class="n">144</td><td class="n">216</td><td class="n">129</td><td class="n">265</td><td class="n">361</td></tr><tr><td>Which threats did this company write about, December 1 to 20?</td><td>Web search</td><td class="n">18</td><td class="n">26</td><td class="n">18</td><td class="n">26</td><td class="n">26</td></tr><tr><td>Has this group used this tool?</td><td>Mixed</td><td class="n">17</td><td class="n">19</td><td class="n">16</td><td class="n">17</td><td class="n">20</td></tr><tr><td>How many posts name this group or tool each year?</td><td>Web search</td><td class="n">24</td><td class="n">35</td><td class="n">24</td><td class="n">34</td><td class="n">36</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Each number is how many right answers a setup gave over two rounds. A clear winner led in both rounds on both models. OPTIC was faster on every kind.</p>
+    </section>
+
     <section class="block" aria-labelledby="limits-h">
       <div class="block-head"><h2 id="limits-h">What this does and does not show</h2></div>
       <ul class="list">
         <li>OPTIC did not pass its own test on Opus 5.6. It met three of the four conditions set in advance. It missed the fourth, which was to use no more tokens than web search.</li>
-        <li>The task is narrow. Every question asks which groups use a given tool or malware family.</li>
+        <li>The main test is narrow. Its 30 questions all ask which groups use a given tool or malware family. The <a href="#kinds-h">second test</a> shows that the lead does not carry over to every kind of question.</li>
         <li>The questions cover only the research teams that OPTIC reads. That helps OPTIC.</li>
         <li>November's 15 questions were public, and OPTIC has been improved since. The 15 new ones were not used in that work.</li>
         <li>Each round ran once per setup. That does not show how much a repeat would vary. In November, Opus 5.5 found 313 answers with OPTIC and 203 with web search. On the same questions in December it found 311 and 203.</li>

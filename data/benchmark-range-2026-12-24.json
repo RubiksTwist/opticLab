@@ -1,0 +1,441 @@
+{
+ "source": "evals/web_search/question_range.py in the OPTIC repo, pre-registered 2026-12-23",
+ "models": [
+  "claude-opus-5-6",
+  "claude-opus-5-5"
+ ],
+ "rounds": [
+  {
+   "kind": "cve",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 26,
+     "pool": 33,
+     "right": 26,
+     "listed": 32
+    },
+    "db55": {
+     "score": 25,
+     "pool": 33,
+     "right": 25,
+     "listed": 30
+    },
+    "web": {
+     "score": 18,
+     "pool": 33,
+     "right": 18,
+     "listed": 25
+    },
+    "web55": {
+     "score": 18,
+     "pool": 33,
+     "right": 18,
+     "listed": 27
+    }
+   },
+   "minutes": {
+    "db": 2.0,
+    "db55": 1.8,
+    "web": 3.4,
+    "web55": 5.6
+   }
+  },
+  {
+   "kind": "names",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 24,
+     "pool": 30,
+     "right": 24,
+     "listed": 25
+    },
+    "db55": {
+     "score": 23,
+     "pool": 30,
+     "right": 23,
+     "listed": 24
+    },
+    "web": {
+     "score": 30,
+     "pool": 30,
+     "right": 30,
+     "listed": 32
+    },
+    "web55": {
+     "score": 19,
+     "pool": 30,
+     "right": 19,
+     "listed": 22
+    }
+   },
+   "minutes": {
+    "db": 1.8,
+    "db55": 2.0,
+    "web": 3.4,
+    "web55": 4.4
+   }
+  },
+  {
+   "kind": "tools",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 61,
+     "pool": 162,
+     "right": 61,
+     "listed": 73
+    },
+    "db55": {
+     "score": 58,
+     "pool": 162,
+     "right": 58,
+     "listed": 71
+    },
+    "web": {
+     "score": 91,
+     "pool": 162,
+     "right": 91,
+     "listed": 100
+    },
+    "web55": {
+     "score": 101,
+     "pool": 162,
+     "right": 101,
+     "listed": 118
+    }
+   },
+   "minutes": {
+    "db": 2.7,
+    "db55": 3.7,
+    "web": 4.6,
+    "web55": 7.1
+   }
+  },
+  {
+   "kind": "new",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 10,
+     "pool": 15,
+     "right": 10,
+     "listed": 10
+    },
+    "db55": {
+     "score": 10,
+     "pool": 15,
+     "right": 10,
+     "listed": 10
+    },
+    "web": {
+     "score": 15,
+     "pool": 15,
+     "right": 15,
+     "listed": 15
+    },
+    "web55": {
+     "score": 15,
+     "pool": 15,
+     "right": 15,
+     "listed": 15
+    }
+   },
+   "minutes": {
+    "db": 0.5,
+    "db55": 0.5,
+    "web": 2.1,
+    "web55": 2.9
+   }
+  },
+  {
+   "kind": "claims",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 9,
+     "pool": 10,
+     "right": 4,
+     "listed": 4
+    },
+    "db55": {
+     "score": 9,
+     "pool": 10,
+     "right": 4,
+     "listed": 4
+    },
+    "web": {
+     "score": 10,
+     "pool": 10,
+     "right": 5,
+     "listed": 5
+    },
+    "web55": {
+     "score": 9,
+     "pool": 10,
+     "right": 4,
+     "listed": 4
+    }
+   },
+   "minutes": {
+    "db": 0.8,
+    "db55": 1.1,
+    "web": 3.1,
+    "web55": 4.3
+   }
+  },
+  {
+   "kind": "counts",
+   "round": 1,
+   "arms": {
+    "db": {
+     "score": 11,
+     "pool": 18,
+     "right": 11,
+     "listed": 18
+    },
+    "db55": {
+     "score": 11,
+     "pool": 18,
+     "right": 11,
+     "listed": 18
+    },
+    "web": {
+     "score": 17,
+     "pool": 18,
+     "right": 17,
+     "listed": 18
+    },
+    "web55": {
+     "score": 17,
+     "pool": 18,
+     "right": 17,
+     "listed": 18
+    }
+   },
+   "minutes": {
+    "db": 1.1,
+    "db55": 0.5,
+    "web": 2.2,
+    "web55": 1.8
+   }
+  },
+  {
+   "kind": "cve",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 28,
+     "pool": 35,
+     "right": 28,
+     "listed": 30
+    },
+    "db55": {
+     "score": 28,
+     "pool": 35,
+     "right": 28,
+     "listed": 30
+    },
+    "web": {
+     "score": 18,
+     "pool": 35,
+     "right": 18,
+     "listed": 20
+    },
+    "web55": {
+     "score": 16,
+     "pool": 35,
+     "right": 16,
+     "listed": 16
+    }
+   },
+   "minutes": {
+    "db": 1.9,
+    "db55": 2.3,
+    "web": 3.5,
+    "web55": 6.9
+   }
+  },
+  {
+   "kind": "names",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 38,
+     "pool": 54,
+     "right": 38,
+     "listed": 38
+    },
+    "db55": {
+     "score": 33,
+     "pool": 54,
+     "right": 33,
+     "listed": 33
+    },
+    "web": {
+     "score": 50,
+     "pool": 54,
+     "right": 50,
+     "listed": 52
+    },
+    "web55": {
+     "score": 38,
+     "pool": 54,
+     "right": 38,
+     "listed": 39
+    }
+   },
+   "minutes": {
+    "db": 1.8,
+    "db55": 3.0,
+    "web": 4.7,
+    "web55": 6.8
+   }
+  },
+  {
+   "kind": "tools",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 83,
+     "pool": 199,
+     "right": 83,
+     "listed": 88
+    },
+    "db55": {
+     "score": 71,
+     "pool": 199,
+     "right": 71,
+     "listed": 72
+    },
+    "web": {
+     "score": 125,
+     "pool": 199,
+     "right": 125,
+     "listed": 129
+    },
+    "web55": {
+     "score": 164,
+     "pool": 199,
+     "right": 164,
+     "listed": 172
+    }
+   },
+   "minutes": {
+    "db": 2.8,
+    "db55": 3.8,
+    "web": 6.1,
+    "web55": 7.9
+   }
+  },
+  {
+   "kind": "new",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 8,
+     "pool": 11,
+     "right": 8,
+     "listed": 8
+    },
+    "db55": {
+     "score": 8,
+     "pool": 11,
+     "right": 8,
+     "listed": 8
+    },
+    "web": {
+     "score": 11,
+     "pool": 11,
+     "right": 11,
+     "listed": 11
+    },
+    "web55": {
+     "score": 11,
+     "pool": 11,
+     "right": 11,
+     "listed": 11
+    }
+   },
+   "minutes": {
+    "db": 0.8,
+    "db55": 1.0,
+    "web": 1.8,
+    "web55": 2.5
+   }
+  },
+  {
+   "kind": "claims",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 8,
+     "pool": 10,
+     "right": 4,
+     "listed": 5
+    },
+    "db55": {
+     "score": 7,
+     "pool": 10,
+     "right": 3,
+     "listed": 4
+    },
+    "web": {
+     "score": 9,
+     "pool": 10,
+     "right": 5,
+     "listed": 6
+    },
+    "web55": {
+     "score": 8,
+     "pool": 10,
+     "right": 4,
+     "listed": 5
+    }
+   },
+   "minutes": {
+    "db": 1.0,
+    "db55": 0.8,
+    "web": 2.5,
+    "web55": 3.2
+   }
+  },
+  {
+   "kind": "counts",
+   "round": 2,
+   "arms": {
+    "db": {
+     "score": 13,
+     "pool": 18,
+     "right": 13,
+     "listed": 18
+    },
+    "db55": {
+     "score": 13,
+     "pool": 18,
+     "right": 13,
+     "listed": 18
+    },
+    "web": {
+     "score": 18,
+     "pool": 18,
+     "right": 18,
+     "listed": 18
+    },
+    "web55": {
+     "score": 17,
+     "pool": 18,
+     "right": 17,
+     "listed": 18
+    }
+   },
+   "minutes": {
+    "db": 1.5,
+    "db55": 3.4,
+    "web": 2.8,
+    "web55": 2.4
+   }
+  }
+ ]
+}
