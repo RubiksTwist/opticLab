@@ -190,27 +190,27 @@
    "round": 1,
    "arms": {
     "db": {
-     "score": 11,
+     "score": 8,
      "pool": 18,
-     "right": 11,
+     "right": 8,
      "listed": 18
     },
     "db55": {
-     "score": 11,
+     "score": 8,
      "pool": 18,
-     "right": 11,
+     "right": 8,
      "listed": 18
     },
     "web": {
-     "score": 17,
+     "score": 15,
      "pool": 18,
-     "right": 17,
+     "right": 15,
      "listed": 18
     },
     "web55": {
-     "score": 17,
+     "score": 15,
      "pool": 18,
-     "right": 17,
+     "right": 15,
      "listed": 18
     }
    },
@@ -406,27 +406,27 @@
    "round": 2,
    "arms": {
     "db": {
-     "score": 13,
+     "score": 7,
      "pool": 18,
-     "right": 13,
+     "right": 7,
      "listed": 18
     },
     "db55": {
-     "score": 13,
+     "score": 9,
      "pool": 18,
-     "right": 13,
+     "right": 9,
      "listed": 18
     },
     "web": {
-     "score": 18,
+     "score": 16,
      "pool": 18,
-     "right": 18,
+     "right": 16,
      "listed": 18
     },
     "web55": {
-     "score": 17,
+     "score": 14,
      "pool": 18,
-     "right": 17,
+     "right": 14,
      "listed": 18
     }
    },

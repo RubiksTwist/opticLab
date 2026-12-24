@@ -136,15 +136,31 @@
       <div class="block-head">
         <h2 id="kinds-h">On other kinds of question, web search often did better</h2>
         <p>A second test on December 24 asked six kinds of question that OPTIC's own tools are meant to answer. OPTIC clearly won one and web search clearly won three. The other two were mixed.</p>
-        <p>Part of the gap comes from OPTIC's server. It shows at most 12 tools for a group, and the database often holds many more. It also misses some recent posts, and it counts the names it extracted instead of every mention.</p>
+        <p>Part of the gap came from OPTIC's server. It showed at most 12 tools for a group, and the database often holds many more. It also counted the names it had extracted instead of every mention. The <a href="#fixed-h">next test</a> shows what fixing that changed. OPTIC also lacks some recent posts.</p>
       </div>
       <div class="table-wrap">
         <table id="kinds">
           <thead><tr><th>Question</th><th>Clear winner</th><th class="num">OPTIC + Opus 5.6</th><th class="num">Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.5</th><th class="num">Out of</th></tr></thead>
-          <tbody><tr><td>Which groups exploited this flaw?</td><td>OPTIC</td><td class="n">54</td><td class="n">36</td><td class="n">53</td><td class="n">34</td><td class="n">68</td></tr><tr><td>What other names does this group have?</td><td>Mixed</td><td class="n">62</td><td class="n">80</td><td class="n">56</td><td class="n">57</td><td class="n">84</td></tr><tr><td>Which tools has this group used since 2025?</td><td>Web search</td><td class="n">144</td><td class="n">216</td><td class="n">129</td><td class="n">265</td><td class="n">361</td></tr><tr><td>Which threats did this company write about, December 1 to 20?</td><td>Web search</td><td class="n">18</td><td class="n">26</td><td class="n">18</td><td class="n">26</td><td class="n">26</td></tr><tr><td>Has this group used this tool?</td><td>Mixed</td><td class="n">17</td><td class="n">19</td><td class="n">16</td><td class="n">17</td><td class="n">20</td></tr><tr><td>How many posts name this group or tool each year?</td><td>Web search</td><td class="n">24</td><td class="n">35</td><td class="n">24</td><td class="n">34</td><td class="n">36</td></tr></tbody>
+          <tbody><tr><td class="asked">Which groups exploited this flaw?</td><td>OPTIC</td><td class="n">54</td><td class="n">36</td><td class="n">53</td><td class="n">34</td><td class="n">68</td></tr><tr><td class="asked">What other names does this group have?</td><td>Mixed</td><td class="n">62</td><td class="n">80</td><td class="n">56</td><td class="n">57</td><td class="n">84</td></tr><tr><td class="asked">Which tools has this group used since 2025?</td><td>Web search</td><td class="n">144</td><td class="n">216</td><td class="n">129</td><td class="n">265</td><td class="n">361</td></tr><tr><td class="asked">Which threats did this company write about, December 1 to 20?</td><td>Web search</td><td class="n">18</td><td class="n">26</td><td class="n">18</td><td class="n">26</td><td class="n">26</td></tr><tr><td class="asked">Has this group used this tool?</td><td>Mixed</td><td class="n">17</td><td class="n">19</td><td class="n">16</td><td class="n">17</td><td class="n">20</td></tr><tr><td class="asked">How many posts name this group or tool each year?</td><td>Web search</td><td class="n">15</td><td class="n">31</td><td class="n">17</td><td class="n">29</td><td class="n">36</td></tr></tbody>
         </table>
       </div>
-      <p class="note">Each number is how many right answers a setup gave over two rounds. A clear winner led in both rounds on both models. OPTIC was faster on every kind.</p>
+      <p class="note">Each number is how many right answers a setup gave over two rounds. A clear winner led in both rounds on both models. A yearly count is right only when the number is exact. Until December 24 this table also accepted a count that was one off. OPTIC was faster on every kind.</p>
+    </section>
+
+    <section class="block" aria-labelledby="fixed-h">
+      <div class="block-head">
+        <h2 id="fixed-h">With the server fixed, OPTIC lists more tools</h2>
+        <p>We fixed the tool lists and the yearly counts, then asked new questions. The fixed server listed more tools than the old one in every round, on both models. Web search still found more, and more of its answers were wrong.</p>
+        <p>Most of the tools that only web search found are in reports that OPTIC does not hold yet.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="fixed">
+          <thead><tr><th rowspan="2">Question</th><th class="num" colspan="3">Opus 5.6</th><th class="num" colspan="3">Opus 5.5</th><th class="num" rowspan="2">Out of</th></tr>
+            <tr><th class="num">OPTIC, fixed</th><th class="num">OPTIC, before</th><th class="num">Web</th><th class="num">OPTIC, fixed</th><th class="num">OPTIC, before</th><th class="num">Web</th></tr></thead>
+          <tbody><tr><td class="asked">Which tools has this group used since 2025?</td><td class="n">196</td><td class="n">177</td><td class="n">229</td><td class="n">188</td><td class="n">123</td><td class="n">224</td><td class="n">345</td></tr><tr><td class="asked">How many posts name this group or tool each year?</td><td class="n">28</td><td class="n">26</td><td class="n">32</td><td class="n">33</td><td class="n">26</td><td class="n">31</td><td class="n">54</td></tr><tr><td class="asked">What other names does this group have?</td><td class="n">60</td><td class="n">61</td><td class="n">85</td><td class="n">30</td><td class="n">43</td><td class="n">82</td><td class="n">95</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Each number is how many right answers a setup gave. The drop in other names on Opus 5.5 came mostly from one session, and three repeats did not show it again. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
     </section>
 
     <section class="block" aria-labelledby="limits-h">

@@ -136,3 +136,6 @@ details.data > summary::marker { color: var(--muted); }
 
 /* under 380px the figure boxes get about 124px each in two columns: stack them */
 @media (max-width: 379px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* a question in a wide table keeps a readable width on a phone */
+.asked { min-width: 11rem; }
