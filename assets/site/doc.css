@@ -75,7 +75,7 @@
 .list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); max-width: 70ch; line-height: 1.6; }
 .table-wrap { overflow-x: auto; margin-top: var(--s-5); }
 #kinds td:first-child { min-width: 9.5rem; }
-#kinds td:nth-child(2) { min-width: 6rem; }
+#kinds td:nth-child(3) { min-width: 6rem; }
 .doc table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .doc th, .doc td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .doc caption { text-align: left; font-weight: 500; padding-bottom: var(--s-2); }

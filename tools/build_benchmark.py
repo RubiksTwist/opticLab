@@ -45,6 +45,7 @@ def extract(results: list[dict]) -> dict:
 
 KINDS = {"cve": "Which groups exploited this flaw?", "counts": "How many posts name this group or tool each year?", "claims": "Has this group used this tool?",
          "tools": "Which tools has this group used since 2025?", "names": "What other names does this group have?", "new": "Which threats did this company write about, December 1 to 20?"}
+PER_ROUND = {"claims": 10}  # statements in a round; every other kind has 3 questions
 RETESTED = ("tools", "counts", "names")  # asked again after the December 24 fix
 
 
@@ -59,27 +60,40 @@ def extract_range(results: list[dict]) -> dict:
                         "minutes": {a: round(r["cost"][a]["wall_seconds"] / 60, 1) for a in ARMS}} for r in results]}
 
 
-def kind_row(rounds: list[dict], kind: str, arms: tuple[str, ...], led: str = "") -> str:
-    """One table row: the question, who led if given, each setup's right answers, and the number of answers there were to find."""
+def table_row(asked: str, middle: tuple, scores: list[int], pool: int) -> str:
+    return (f'<tr><td class="asked">{asked}</td>' + "".join(f"<td>{m}</td>" if isinstance(m, str) else f'<td class="n">{m}</td>' for m in middle)
+            + "".join(f'<td class="n">{n}</td>' for n in (*scores, pool)) + "</tr>")
+
+
+def kind_row(rounds: list[dict], kind: str, arms: tuple[str, ...], middle: tuple = ()) -> str:
     mine = [r["arms"] for r in rounds if r["kind"] == kind]
-    cells = "".join(f'<td class="n">{sum(r[a]["score"] for r in mine)}</td>' for a in arms)
-    return f'<tr><td class="asked">{KINDS[kind]}</td>{led and f"<td>{led}</td>"}{cells}<td class="n">{sum(r["db"]["pool"] for r in mine)}</td></tr>'
+    return table_row(KINDS[kind], middle, [sum(r[a]["score"] for r in mine) for a in arms], sum(r["db"]["pool"] for r in mine))
 
 
 SIDE_BY_SIDE = ("db", "web", "db55", "web55")
 
 
-def current_rows(first: dict, retest: dict) -> tuple[str, dict[str, int]]:
-    """One row per kind of question with its latest result, and how many kinds each side led.
-    A side leads a kind when it is ahead in more than half of the rounds, counting each model's rounds."""
-    rows, led = [], {"OPTIC": 0, "Web search": 0, "Close": 0}
+def leader(rounds: list[dict]) -> tuple[str, str]:
+    """Who led, and the same with its rounds. A side leads when it is ahead in more than half of the rounds, counting each model's."""
+    gaps = [r[a["db"]] - r[a["web"]] for _, a in MODELS for r in rounds]
+    for side, n in (("OPTIC", sum(g > 0 for g in gaps)), ("Web search", sum(g < 0 for g in gaps))):
+        if n * 2 > len(gaps):
+            return side, f"{side}, {n} of {len(gaps)} rounds"
+    return "Close", "Close"
+
+
+def current_rows(tool_test: list[dict], first: dict, retest: dict) -> tuple[str, dict[str, int]]:
+    """One row per kind of question with its latest result, and how many kinds each side led."""
+    side, text = leader([r["supported"] for r in tool_test])
+    led = {"OPTIC": 0, "Web search": 0, "Close": 0, side: 1}
+    rows = [table_row("Which groups use this tool?", (sum(len(r["questions"]) for r in tool_test), text),
+                      [sum(r["supported"][a] for r in tool_test) for a in SIDE_BY_SIDE], sum(v["pool"] for r in tool_test for v in r["questions"].values()))]
     for kind in KINDS:
         rounds = (retest if kind in RETESTED else first)["rounds"]
-        gaps = [r["arms"][a["db"]]["score"] - r["arms"][a["web"]]["score"] for _, a in MODELS for r in rounds if r["kind"] == kind]
-        ahead = {"OPTIC": sum(g > 0 for g in gaps), "Web search": sum(g < 0 for g in gaps)}
-        leader = next((side for side, n in ahead.items() if n * 2 > len(gaps)), "Close")
-        led[leader] += 1
-        rows.append(kind_row(rounds, kind, SIDE_BY_SIDE, leader if leader == "Close" else f"{leader}, {ahead[leader]} of {len(gaps)} rounds"))
+        scores = [{a: x["score"] for a, x in r["arms"].items()} for r in rounds if r["kind"] == kind]
+        side, text = leader(scores)
+        led[side] += 1
+        rows.append(kind_row(rounds, kind, SIDE_BY_SIDE, (len(scores) * PER_ROUND.get(kind, 3), text)))
     return "".join(rows), led
 
 
@@ -180,7 +194,7 @@ def render(d: dict, november: dict, first: dict, retest: dict) -> str:
         for label, total in by_set.items() for a, name in ARMS.items() for x in (total[a],))
     minutes = lambda x: round(x["wall_seconds"] / 60)
     shares = [x["precision"] for x in t.values()]
-    kind_rows, led = current_rows(first, retest)
+    kind_rows, led = current_rows(rounds, first, retest)
     example = next(v for r in rounds for q, v in r["questions"].items() if r["items"][q] == "QuasarRAT")
     words = ("none", "one", "two", "three", "four", "five", "six")
     change = lambda a, b: round((t[a]["all_tokens"] / t[b]["all_tokens"] - 1) * 100)
@@ -193,10 +207,10 @@ def render(d: dict, november: dict, first: dict, retest: dict) -> str:
         more=change("db", "web"), less=-change("db55", "web55"), helper=millions(t["web"]["helper_tokens"]), helper55=millions(t["web55"]["helper_tokens"]),
         before_db=before["db"]["supported"], before_web=before["web"]["supported"], web_only=only_web, together=only_db + shared + only_web, not_held=NOT_HELD,
         tools_web_only=TOOLS_WEB_ONLY, tools_not_held=TOOLS_NOT_HELD,
-        legend=legend(), kind_rows=kind_rows, led_optic=led["OPTIC"], led_web=words[led["Web search"]], close=words[led["Close"]],
+        legend=legend(), kind_rows=kind_rows, led_optic=led["OPTIC"], kinds=len(KINDS) + 1, led_web=words[led["Web search"]], close=words[led["Close"]],
         first_rows="".join(kind_row(first["rounds"], kind, SIDE_BY_SIDE) for kind in RETESTED),
         retest_rows="".join(kind_row(retest["rounds"], kind, RETEST_ARMS) for kind in RETESTED),
-        sup_chart=columns(by_model(t, found), 800, [0, 200, 400, 600, 800], whole, "sourced answers"),
+        sup_chart=columns(by_model(t, found), 800, [0, 200, 400, 600, 800], whole, "right answers"),
         token_chart=columns(by_model(t, lambda x: x["all_tokens"]), 9e6, [0, 3e6, 6e6, 9e6], lambda v: f"{v / 1e6:.0f}M" if v else "0", "tokens"),
         time_chart=columns(by_model(t, minutes), 60, [0, 20, 40, 60], whole, "minutes"),
         ov_chart=ov_chart, question_rows=question_rows, run_rows=run_rows,
@@ -209,10 +223,10 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Opus with and without OPTIC</title>
-<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}.">
+<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On most other questions, web search did better.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude Opus with and without OPTIC">
-<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. A blind checker judged every citation.">
+<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On most other questions, web search did better.">
 <meta property="og:image" content="https://opticlab.net/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -250,49 +264,51 @@ TEMPLATE = """<!doctype html>
 <main id="top" class="doc">
   <div class="wrap">
     <header class="doc-head">
-      <h1>Claude names more hacking groups with OPTIC</h1>
-      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the answers that a cited report supports.</p>
+      <h1>When OPTIC helps Claude, and when web search does better</h1>
+      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the right answers for each kind of question.</p>
     </header>
 
     <dl class="figs">
-      <div><dt>Opus 5.6</dt><dd><span class="fig">{n_db} vs {n_web}</span><span class="sub">Sourced answers with OPTIC and with web search, on 30 questions.</span></dd></div>
-      <div><dt>Opus 5.5</dt><dd><span class="fig">{n_db55} vs {n_web55}</span><span class="sub">The same 30 questions, on the older model.</span></dd></div>
-      <div><dt>Time</dt><dd><span class="fig">{min_db} min</span><span class="sub">With OPTIC, on either model. Web search took {min_web} and {min_web55} minutes.</span></dd></div>
-      <div><dt>Other kinds of question</dt><dd><span class="fig">{led_optic} of 6</span><span class="sub">OPTIC led on {led_optic} of the 6 <a href="#kinds-h">other kinds</a> we tried. Web search led on {led_web}, and {close} was close.</span></dd></div>
+      <div><dt>Kinds of question</dt><dd><span class="fig">{led_optic} of {kinds}</span><span class="sub">OPTIC led on {led_optic} of the {kinds} kinds. Web search led on {led_web}, and {close} was close.</span></dd></div>
+      <div><dt>Which groups use this tool? Opus 5.6</dt><dd><span class="fig">{n_db} vs {n_web}</span><span class="sub">Right answers with OPTIC and with web search, on 30 questions of this one kind.</span></dd></div>
+      <div><dt>Which groups use this tool? Opus 5.5</dt><dd><span class="fig">{n_db55} vs {n_web55}</span><span class="sub">The same 30 questions, on the older model.</span></dd></div>
+      <div><dt>Time for those 30</dt><dd><span class="fig">{min_db} min</span><span class="sub">With OPTIC, on either model. Web search took {min_web} and {min_web55} minutes.</span></dd></div>
     </dl>
 
-    <section class="block" aria-labelledby="main-h" style="margin-top: var(--s-9)">
+    <section class="block" aria-labelledby="kinds-h" style="margin-top: var(--s-9)">
       <div class="block-head">
-        <h2 id="main-h">OPTIC does best at "which groups use this tool?"</h2>
-        <p>Each question named one tool or malware family. Claude listed every hacking group that uses it and cited a report for each group. For QuasarRAT, Opus 5.6 found {eg_db} groups with OPTIC and {eg_web} with web search.</p>
-        <p>A checker then compared each answer with the report it cited, without being told which setup wrote it. An answer counts as sourced when the report supports it. The checker accepted {prec_low}% to {prec_high}% of the answers in every setup, so OPTIC's longer lists were about as accurate.</p>
-      </div>
-      {legend}
-      {sup_chart}
-      <p class="note">Sourced answers over all 30 questions. OPTIC was ahead in {ahead} of 10 rounds on Opus 5.6 and {ahead55} of 10 on Opus 5.5. One question, about the Windows command line (<code>cmd</code>), adds a lot to the lead. Without it, the scores are {cmd_db} to {cmd_web} on Opus 5.6 and {cmd_db55} to {cmd_web55} on Opus 5.5.</p>
-    </section>
-
-    <section class="block" aria-labelledby="kinds-h">
-      <div class="block-head">
-        <h2 id="kinds-h">On most other questions, web search did better</h2>
-        <p>We also tried six other kinds of question that OPTIC is built to answer. OPTIC led when we asked which groups exploited a flaw. Web search led on {led_web} kinds.</p>
+        <h2 id="kinds-h">The result depends on the question</h2>
+        <p>Use OPTIC to find which groups use a tool or exploited a flaw. For most other questions, web search did better.</p>
         <p>The main reason is missing reports. In the question about a group's tools, web search found {tools_web_only} tools that OPTIC did not. {tools_not_held} of them appear only in reports that OPTIC does not hold yet.</p>
       </div>
       <div class="table-wrap">
         <table id="kinds">
-          <thead><tr><th rowspan="2">Question</th><th rowspan="2">Who led</th><th class="num" colspan="2">Opus 5.6</th><th class="num" colspan="2">Opus 5.5</th><th class="num" rowspan="2">Out of</th></tr>
+          <thead><tr><th rowspan="2">Kind of question</th><th class="num" rowspan="2">Asked</th><th rowspan="2">Who led</th><th class="num" colspan="2">Opus 5.6</th><th class="num" colspan="2">Opus 5.5</th><th class="num" rowspan="2">Out of</th></tr>
             <tr><th class="num">OPTIC</th><th class="num">Web</th><th class="num">OPTIC</th><th class="num">Web</th></tr></thead>
           <tbody>{kind_rows}</tbody>
         </table>
       </div>
-      <p class="note">Each number is how many right answers a setup gave. A round is one set of questions on one model. The rows on a group's tools, a group's other names and yearly posts were tested after we <a href="#fix">fixed OPTIC's search server</a> on December 24. The fix did not change the lookups behind the other three. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
+      <p class="note">Asked is the number of questions of that kind. One question can have many right answers, so compare OPTIC with web search inside a row. Do not add the rows up or compare one with another. A round is one set of questions on one model.</p>
+      <p class="note">The rows on a group's tools, a group's other names and yearly posts were tested after we <a href="#fix">fixed OPTIC's search server</a> on December 24. The fix did not change the lookups behind the other rows. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
+    </section>
+
+    <section class="block" aria-labelledby="tool-h">
+      <div class="block-head">
+        <h2 id="tool-h">A closer look at "which groups use this tool?"</h2>
+        <p>This kind has 30 questions, more than any other, because it was the first one we tested. It is also one that OPTIC is good at, so these numbers are not an overall score.</p>
+        <p>Each question named one tool or malware family. Claude listed every hacking group that uses it and cited a report for each group. For QuasarRAT, Opus 5.6 found {eg_db} groups with OPTIC and {eg_web} with web search.</p>
+        <p>A checker compared each answer with the report it cited, without being told which setup wrote it. An answer is right when the report supports it. The checker accepted {prec_low}% to {prec_high}% of the answers in every setup, so OPTIC's longer lists were about as accurate.</p>
+      </div>
+      {legend}
+      {sup_chart}
+      <p class="note">Right answers over the 30 questions. OPTIC was ahead in {ahead} of 10 rounds on Opus 5.6 and {ahead55} of 10 on Opus 5.5. One question, about the Windows command line (<code>cmd</code>), adds a lot to the lead. Without it, the scores are {cmd_db} to {cmd_web} on Opus 5.6 and {cmd_db55} to {cmd_web55} on Opus 5.5.</p>
     </section>
 
     <section class="block pair" aria-label="Tokens and time">
       <div>
         <div class="block-head">
           <h2>Token use depends on the model</h2>
-          <p>Tokens are the text a model reads and writes, and they set its cost. On the 30 main questions, OPTIC used {more}% more than web search on Opus 5.6 and {less}% fewer on Opus 5.5. Web search also has a smaller model read each page. Its {helper} and {helper55} tokens are not in this chart.</p>
+          <p>Tokens are the text a model reads and writes, and they set its cost. On those 30 questions, OPTIC used {more}% more than web search on Opus 5.6 and {less}% fewer on Opus 5.5. Web search also has a smaller model read each page. Its {helper} and {helper55} tokens are not in this chart.</p>
         </div>
         {legend}
         {token_chart}
@@ -300,7 +316,7 @@ TEMPLATE = """<!doctype html>
       <div>
         <div class="block-head">
           <h2>OPTIC was faster on both</h2>
-          <p>Minutes to answer the 30 main questions. Both models took {min_db} with OPTIC. Web search took {min_web} on Opus 5.6 and {min_web55} on Opus 5.5.</p>
+          <p>Minutes to answer those 30 questions. Both models took {min_db} with OPTIC. Web search took {min_web} on Opus 5.6 and {min_web55} on Opus 5.5.</p>
         </div>
         {legend}
         {time_chart}
@@ -310,7 +326,7 @@ TEMPLATE = """<!doctype html>
     <section class="block" aria-labelledby="overlap-h">
       <div class="block-head">
         <h2 id="overlap-h">Each one finds groups that the other misses</h2>
-        <p>On the 30 main questions, Opus 5.6 found {together} sourced answers in total. {web_only} of them came only from web search. For {not_held} of those, OPTIC does not hold a report that shows it. Many are old Mandiant reports.</p>
+        <p>On those 30 questions, Opus 5.6 found {together} right answers in total. {web_only} of them came only from web search. For {not_held} of those, OPTIC does not hold a report that shows it. Many are old Mandiant reports.</p>
       </div>
       {ov_chart}
     </section>
@@ -319,15 +335,16 @@ TEMPLATE = """<!doctype html>
       <div class="block-head"><h2 id="limits-h">How far to trust this</h2></div>
       <ul class="list">
         <li>We made OPTIC and ran this test. The rules were written down before each test ran.</li>
-        <li>OPTIC missed one of the four goals we set for the main test. On Opus 5.6 it was meant to use no more tokens than web search.</li>
+        <li>OPTIC missed one of the four goals we set for the 30 tool questions. On Opus 5.6 it was meant to use no more tokens than web search.</li>
         <li>The questions cover only security companies whose reports OPTIC reads. That helps OPTIC.</li>
-        <li>Fifteen of the 30 main questions repeat a test from November, and OPTIC has been improved since. The other 15 were not used in that work. On those alone, OPTIC led {new_db} to {new_web} on Opus 5.6 and {new_db55} to {new_web55} on Opus 5.5.</li>
+        <li>Fifteen of the 30 tool questions repeat a test from November, and OPTIC has been improved since. The other 15 were not used in that work. On those alone, OPTIC led {new_db} to {new_web} on Opus 5.6 and {new_db55} to {new_web55} on Opus 5.5.</li>
+        <li>The other kinds have 6 to 20 questions each, so their results are less certain than the tool questions.</li>
         <li>Each round ran once per setup, so a small gap may be chance. The repeated questions gave a steady result. Opus 5.5 found {before_db} answers with OPTIC and {before_web} with web search in November, then {again_db55} and {again_web55} in December.</li>
-        <li>The checker was also Claude Opus 5.6. A model from another company judged 120 of the main test's answers again and agreed on 97. It was mostly stricter. On its reading OPTIC still leads, by roughly 120 answers on Opus 5.6 and 140 on Opus 5.5.</li>
+        <li>The checker was also Claude Opus 5.6. A model from another company judged 120 of the answers to the tool questions again and agreed on 97. It was mostly stricter. On its reading OPTIC still leads, by roughly 120 answers on Opus 5.6 and 140 on Opus 5.5.</li>
         <li>The token counts leave out building and maintaining OPTIC.</li>
       </ul>
       <details class="data" id="table">
-        <summary>Show all 30 main questions</summary>
+        <summary>Show the 30 tool questions one by one</summary>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Question</th><th>Set</th><th class="num">OPTIC + Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.6</th><th class="num">Opus 5.5</th><th class="num">Any setup</th></tr></thead>
@@ -339,7 +356,7 @@ TEMPLATE = """<!doctype html>
         <summary>Show accuracy, tokens, time and price</summary>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Setup</th><th>Questions</th><th class="num">Sourced</th><th class="num">Listed</th><th class="num">Accepted</th><th class="num">Tool calls</th><th class="num">Tokens</th><th class="num">Helper tokens</th><th class="num">Minutes</th><th class="num">List price</th></tr></thead>
+            <thead><tr><th>Setup</th><th>Questions</th><th class="num">Right</th><th class="num">Listed</th><th class="num">Accepted</th><th class="num">Tool calls</th><th class="num">Tokens</th><th class="num">Helper tokens</th><th class="num">Minutes</th><th class="num">List price</th></tr></thead>
             <tbody>{run_rows}</tbody>
           </table>
         </div>
