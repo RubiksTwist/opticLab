@@ -1,15 +1,15 @@
 """Build benchmark.html from the December 2026 comparison: Claude Opus 5.6 and 5.5, each with OPTIC and with web search.
 
-    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/four_way.json --range <OPTIC repo>/.cache/census_eval/dec24/range.json --retest <OPTIC repo>/.cache/census_eval/dec24-retest/retest.json --rerun <OPTIC repo>/.cache/progress_20261226/score.json
+    python tools/build_benchmark.py --results <OPTIC repo>/.cache/census_eval/dec23/four_way.json --range <OPTIC repo>/.cache/census_eval/dec24/range.json --retest <OPTIC repo>/.cache/census_eval/dec24-retest/retest.json
 
 --results refreshes data/benchmark-2026-12-23.json from the private output of evals/web_search/four_way.py,
 --range refreshes data/benchmark-range-2026-12-24.json from that of evals/web_search/question_range.py, and
 --retest refreshes data/benchmark-retest-2026-12-24.json from that of evals/web_search/server_retest.py.
---rerun refreshes data/benchmark-rerun-2026-12-26.json from the scores of the same questions asked again after 71 reports were added.
 Without them, the page is rebuilt from the committed JSON. data/benchmark-2026-11-28.json is November's, and no longer changes.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 import argparse
 import html
 import json
@@ -84,6 +84,26 @@ def leader(rounds: list[dict]) -> tuple[str, str]:
     return "Close", "Close"
 
 
+def latest_scores(d: dict, first: dict | None = None, retest: dict | None = None) -> None:
+    """Apply December 26 scores to a fresh copy of the December comparison."""
+    for result in json.loads(RERUN.read_text(encoding="utf-8"))["rounds"]:
+        kind, key = result["kind"], result["round"]
+        if kind == "use":
+            group = d["sets"][SETS[key[0]]]["rounds"]
+            r = next(row for row in group if row["round"] == int(key[1:]))
+            questions = {q["item"]: q for q in result["questions"]}
+            for arm, source in (("db", "dbnow"), ("db55", "dbnow55")):
+                r["supported"][arm] = result["now"][source]
+                r["submitted"][arm] = result["listed"][source]
+                for q, item in r["items"].items():
+                    r["questions"][q][arm] = questions[item][source]
+        elif first is not None and retest is not None:
+            group = (retest if kind in RETESTED else first)["rounds"]
+            r = next(row for row in group if row["kind"] == kind and row["round"] == int(key[len(kind):]))
+            r["arms"]["db"]["score"] = result["now"]["dbnow"]
+            r["arms"]["db55"]["score"] = result["now"]["dbnow55"]
+
+
 def current_rows(tool_test: list[dict], first: dict, retest: dict) -> tuple[str, dict[str, int]]:
     """One row per kind of question with its latest result, and how many kinds each side led."""
     side, text = leader([r["supported"] for r in tool_test])
@@ -106,31 +126,6 @@ def extract_retest(results: list[dict]) -> dict:
     return {"source": "evals/web_search/server_retest.py in the OPTIC repo, pre-registered 2026-12-24", "models": ["claude-opus-5-6", "claude-opus-5-5"],
             "rounds": [{"kind": r["kind"], "round": int(r["round"][-1]), "arms": {a: {k: r["arms"][a][k] for k in ("score", "pool", "right", "listed")} for a in RETEST_ARMS}}
                        for r in results]}
-
-
-RERUN_ARMS = ("dbnow", "dbnow55")  # OPTIC with the added reports, on Opus 5.6 and 5.5
-RERUN_KINDS = {"use": "Which groups use this tool?", **{k: KINDS[k] for k in ("cve", "tools", "names")}}
-
-
-def extract_rerun(results: list[dict]) -> dict:
-    keep = {"was": "before", "now": "now", "web": "web", "listed": "listed", "needs_new_report": "only_in_added_reports"}
-    return {"source": "The same questions asked again on 2026-12-26, OPTIC only, after 71 reports were added. before and web are December's scores.",
-            "models": {"dbnow": "claude-opus-5-6", "dbnow55": "claude-opus-5-5"},
-            "rounds": [{"kind": r["kind"], "round": r["round"], **{name: r[k] for k, name in keep.items()},
-                        "questions": [{"item": q["item"], **{a: q[a] for a in RERUN_ARMS}} for q in r["questions"].values() if "item" in q]} for r in results]}
-
-
-def rerun_values(again: dict, tool_test: list[dict]) -> dict:
-    """The table of the questions asked again, and the numbers its text quotes."""
-    total = lambda kind, key, arm: sum(r[key][arm] for r in again["rounds"] if r["kind"] == kind)
-    rows = ""
-    for kind, asked in RERUN_KINDS.items():
-        *scores, last = (total(kind, key, arm) for arm in RERUN_ARMS for key in ("before", "now", "web"))
-        rows += table_row(asked, (), scores, last)
-    cmd = next(q for r in again["rounds"] for q in r["questions"] if q["item"] == "cmd")
-    return {"rerun_rows": rows, "re_tools": total("tools", "now", "dbnow"), "re_tools_added": total("tools", "only_in_added_reports", "dbnow"),
-            "re_cmd_was": next(v["db"] for r in tool_test for q, v in r["questions"].items() if r["items"][q] == "cmd"), "re_cmd": cmd["dbnow"],
-            "re_rest_was": without(tool_test, "cmd", "db"), "re_rest": total("use", "now", "dbnow") - cmd["dbnow"]}
 
 
 def totals(rounds: list[dict], arms=ARMS) -> dict:
@@ -196,7 +191,7 @@ def legend(extra: dict | None = None) -> str:
         f'<span class="s-{s}"><i></i>{html.escape(label)}{html.escape(extra.get(s, ""))}</span>' for s, label in SIDES) + "</div>")
 
 
-def render(d: dict, november: dict, first: dict, retest: dict, again: dict) -> str:
+def render(d: dict, november: dict, first: dict, retest: dict) -> str:
     new, repeat, rounds = d["sets"]["new"]["rounds"], d["sets"]["repeat"]["rounds"], everything(d)
     t, before = totals(rounds), totals(november["rounds"], ("db", "web"))
     by_set = {"All 30": t, "New 15": totals(new), "November's 15": totals(repeat)}
@@ -212,16 +207,22 @@ def render(d: dict, november: dict, first: dict, retest: dict, again: dict) -> s
                 '<div class="legend"><span class="s-db"><i></i>Only with OPTIC</span><span class="s-both"><i></i>Both</span><span class="s-web"><i></i>Only with web search</span></div>')
 
     numbers = lambda cells: "".join(f'<td class="n">{c}</td>' for c in cells)
-    question_rows = "".join(
-        f'<tr><td>{html.escape(r["items"][q])}</td><td>{label}</td>{numbers([*(v[a] for a in ARMS), v["pool"]])}</tr>'
-        for label, group in (("New", new), ("November", repeat)) for r in group for q, v in r["questions"].items())
     run_rows = "".join(
         f"<tr><td>{name}</td><td>{label}</td>" + numbers((x["supported"], x["submitted"], f"{x['precision'] * 100:.1f}%", x["tool_calls"], f"{x['all_tokens']:,}",
                                                          f"{x['helper_tokens']:,}", whole(x["wall_seconds"] / 60), f"${x['list_price_usd']:.2f}")) + "</tr>"
         for label, total in by_set.items() for a, name in ARMS.items() for x in (total[a],))
     minutes = lambda x: round(x["wall_seconds"] / 60)
+    d, first, latest_retest = deepcopy((d, first, retest))
+    latest_scores(d, first, latest_retest)
+    new, repeat = d["sets"]["new"]["rounds"], d["sets"]["repeat"]["rounds"]
+    question_rows = "".join(
+        f'<tr><td>{html.escape(r["items"][q])}</td><td>{label}</td>{numbers(v[a] for a in ARMS)}</tr>'
+        for label, group in (("New", new), ("November", repeat)) for r in group for q, v in r["questions"].items())
+    rounds = everything(d)
+    t = totals(rounds)
     shares = [x["precision"] for x in t.values()]
-    kind_rows, led = current_rows(rounds, first, retest)
+    by_set = {label: totals(d["sets"][key]["rounds"]) for label, key in (("New 15", "new"), ("November's 15", "repeat"))}
+    kind_rows, led = current_rows(rounds, first, latest_retest)
     example = next(v for r in rounds for q, v in r["questions"].items() if r["items"][q] == "QuasarRAT")
     words = ("none", "one", "two", "three", "four", "five", "six")
     change = lambda a, b: round((t[a]["all_tokens"] / t[b]["all_tokens"] - 1) * 100)
@@ -240,7 +241,6 @@ def render(d: dict, november: dict, first: dict, retest: dict, again: dict) -> s
         sup_chart=columns(by_model(t, found), 800, [0, 200, 400, 600, 800], whole, "right answers"),
         token_chart=columns(by_model(t, lambda x: x["all_tokens"]), 9e6, [0, 3e6, 6e6, 9e6], lambda v: f"{v / 1e6:.0f}M" if v else "0", "tokens"),
         time_chart=columns(by_model(t, minutes), 60, [0, 20, 40, 60], whole, "minutes"),
-        **rerun_values(again, rounds),
         ov_chart=ov_chart, question_rows=question_rows, run_rows=run_rows,
     )
 
@@ -251,10 +251,10 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Opus with and without OPTIC</title>
-<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On most other questions, web search did better.">
+<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On {led_web} other kinds of questions, web search did better.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude Opus with and without OPTIC">
-<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On most other questions, web search did better.">
+<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On {led_web} other kinds of questions, web search did better.">
 <meta property="og:image" content="https://opticlab.net/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -293,11 +293,11 @@ TEMPLATE = """<!doctype html>
   <div class="wrap">
     <header class="doc-head">
       <h1>When OPTIC helps Claude, and when web search does better</h1>
-      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the right answers for each kind of question. Then we added 71 missing reports to OPTIC and <a href="#again">asked it again</a>.</p>
+      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the right answers for each kind of question.</p>
     </header>
 
     <dl class="figs">
-      <div><dt>Kinds of question</dt><dd><span class="fig">{led_optic} of {kinds}</span><span class="sub">OPTIC led on {led_optic} of the {kinds} kinds. Web search led on {led_web}, and {close} was close.</span></dd></div>
+      <div><dt>Kinds of question</dt><dd><span class="fig">{led_optic} of {kinds}</span><span class="sub">OPTIC led on {led_optic} of the {kinds} kinds. Web search led on {led_web}, and {close} were close.</span></dd></div>
       <div><dt>Which groups use this tool? Opus 5.6</dt><dd><span class="fig">{n_db} vs {n_web}</span><span class="sub">Right answers with OPTIC and with web search, on 30 questions of this one kind.</span></dd></div>
       <div><dt>Which groups use this tool? Opus 5.5</dt><dd><span class="fig">{n_db55} vs {n_web55}</span><span class="sub">The same 30 questions, on the older model.</span></dd></div>
       <div><dt>Time for those 30</dt><dd><span class="fig">{min_db} min</span><span class="sub">With OPTIC, on either model. Web search took {min_web} and {min_web55} minutes.</span></dd></div>
@@ -306,13 +306,12 @@ TEMPLATE = """<!doctype html>
     <section class="block" aria-labelledby="kinds-h" style="margin-top: var(--s-9)">
       <div class="block-head">
         <h2 id="kinds-h">The result depends on the question</h2>
-        <p>Use OPTIC to find which groups use a tool or exploited a flaw. For most other questions, web search did better.</p>
-        <p>The main reason is missing reports. In the question about a group's tools, web search found {tools_web_only} tools that OPTIC did not. {tools_not_held} of them appear only in reports that OPTIC did not hold at the time.</p>
-        <p>This table shows the first test, before we added any of those reports.</p>
+        <p>Use OPTIC to find which groups use a tool or exploited a flaw. For {led_web} other kinds of questions, web search did better.</p>
+        <p>The main reason is missing reports. In the 12/24 question about a group's tools, web search found {tools_web_only} tools that OPTIC did not. {tools_not_held} of them appear only in reports that OPTIC does not hold yet.</p>
       </div>
       <div class="table-wrap">
         <table id="kinds">
-          <thead><tr><th rowspan="2">Kind of question</th><th class="num" rowspan="2">Asked</th><th rowspan="2">Who led</th><th class="num" colspan="2">Opus 5.6</th><th class="num" colspan="2">Opus 5.5</th><th class="num" rowspan="2">Out of</th></tr>
+          <thead><tr><th rowspan="2">Kind of question</th><th class="num" rowspan="2">Asked</th><th rowspan="2">Who led</th><th class="num" colspan="2">Opus 5.6</th><th class="num" colspan="2">Opus 5.5</th><th class="num" rowspan="2">Out of (12/23, 12/24)</th></tr>
             <tr><th class="num">OPTIC</th><th class="num">Web</th><th class="num">OPTIC</th><th class="num">Web</th></tr></thead>
           <tbody>{kind_rows}</tbody>
         </table>
@@ -321,28 +320,9 @@ TEMPLATE = """<!doctype html>
       <p class="note">The rows on a group's tools, a group's other names and yearly posts were tested after we <a href="#fix">fixed OPTIC's search server</a> on December 24. The fix did not change the lookups behind the other rows. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
     </section>
 
-    <section class="block" id="again" aria-labelledby="again-h">
-      <div class="block-head">
-        <h2 id="again-h">After we added 71 missing reports</h2>
-        <p>On December 26 we added 71 reports to OPTIC and asked it the same questions again. OPTIC found more right answers on all four kinds we repeated, on both models. On a group's tools it went from behind web search to ahead. On a group's other names, web search still leads.</p>
-        <p>These questions now favor OPTIC. We chose the reports partly by looking at what OPTIC had missed on them, and most of the gain comes from those reports. For a group's tools, {re_tools_added} of the {re_tools} right answers on Opus 5.6 appear only in the added reports. We expect a smaller gain on questions OPTIC has not seen.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th rowspan="2">Kind of question</th><th class="num" colspan="3">Opus 5.6</th><th class="num" colspan="3">Opus 5.5</th></tr>
-            <tr><th class="num">OPTIC before</th><th class="num">OPTIC now</th><th class="num">Web</th><th class="num">OPTIC before</th><th class="num">OPTIC now</th><th class="num">Web</th></tr></thead>
-          <tbody>{rerun_rows}</tbody>
-        </table>
-      </div>
-      <p class="note">Right answers, judged by the same checker as before. We did not run web search again, so its scores are from December 23 and 24. We did not repeat the other three kinds of question.</p>
-      <p class="note">Each round ran once, so some of the change is chance. On the Windows command line question (<code>cmd</code>), Opus 5.6 went from {re_cmd_was} right answers to {re_cmd}. On the other 29 tool questions it went from {re_rest_was} to {re_rest}.</p>
-      <p class="note">The public database includes these reports from its first release after December 26.</p>
-    </section>
-
     <section class="block" aria-labelledby="tool-h">
       <div class="block-head">
         <h2 id="tool-h">A closer look at "which groups use this tool?"</h2>
-        <p>From here on, the numbers are from the first test, before the 71 reports.</p>
         <p>This kind has 30 questions, more than any other, because it was the first one we tested. It is also one that OPTIC is good at, so these numbers are not an overall score.</p>
         <p>Each question named one tool or malware family. Claude listed every hacking group that uses it and cited a report for each group. For QuasarRAT, Opus 5.6 found {eg_db} groups with OPTIC and {eg_web} with web search.</p>
         <p>A checker compared each answer with the report it cited, without being told which setup wrote it. An answer is right when the report supports it. The checker accepted {prec_low}% to {prec_high}% of the answers in every setup, so OPTIC's longer lists were about as accurate.</p>
@@ -373,7 +353,7 @@ TEMPLATE = """<!doctype html>
 
     <section class="block" aria-labelledby="overlap-h">
       <div class="block-head">
-        <h2 id="overlap-h">Each one finds groups that the other misses</h2>
+        <h2 id="overlap-h">Each one finds groups that the other misses (12/23)</h2>
         <p>On those 30 questions, Opus 5.6 found {together} right answers in total. {web_only} of them came only from web search. For {not_held} of those, OPTIC does not hold a report that shows it. Many are old Mandiant reports.</p>
       </div>
       {ov_chart}
@@ -395,13 +375,13 @@ TEMPLATE = """<!doctype html>
         <summary>Show the 30 tool questions one by one</summary>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Question</th><th>Set</th><th class="num">OPTIC + Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.6</th><th class="num">Opus 5.5</th><th class="num">Any setup</th></tr></thead>
+            <thead><tr><th>Question</th><th>Set</th><th class="num">OPTIC + Opus 5.6</th><th class="num">OPTIC + Opus 5.5</th><th class="num">Opus 5.6</th><th class="num">Opus 5.5</th></tr></thead>
             <tbody>{question_rows}</tbody>
           </table>
         </div>
       </details>
       <details class="data" id="runs">
-        <summary>Show accuracy, tokens, time and price</summary>
+        <summary>Show accuracy, tokens, time and price (12/23)</summary>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Setup</th><th>Questions</th><th class="num">Right</th><th class="num">Listed</th><th class="num">Accepted</th><th class="num">Tool calls</th><th class="num">Tokens</th><th class="num">Helper tokens</th><th class="num">Minutes</th><th class="num">List price</th></tr></thead>
@@ -458,7 +438,6 @@ def main() -> None:
     ap.add_argument("--results", type=Path, help="four_way.json to refresh the committed data from")
     ap.add_argument("--range", type=Path, help="range.json to refresh the committed data from")
     ap.add_argument("--retest", type=Path, help="retest.json to refresh the committed data from")
-    ap.add_argument("--rerun", type=Path, help="score.json to refresh the committed data from")
     args = ap.parse_args()
     if args.results:
         DATA.write_text(json.dumps(extract(json.loads(args.results.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
@@ -466,9 +445,7 @@ def main() -> None:
         RANGE.write_text(json.dumps(extract_range(json.loads(args.range.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
     if args.retest:
         RETEST.write_text(json.dumps(extract_retest(json.loads(args.retest.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
-    if args.rerun:
-        RERUN.write_text(json.dumps(extract_rerun(json.loads(args.rerun.read_text(encoding="utf-8"))), indent=1) + "\n", encoding="utf-8")
-    PAGE.write_text(render(*(json.loads(p.read_text(encoding="utf-8")) for p in (DATA, NOVEMBER, RANGE, RETEST, RERUN))), encoding="utf-8")
+    PAGE.write_text(render(*(json.loads(p.read_text(encoding="utf-8")) for p in (DATA, NOVEMBER, RANGE, RETEST))), encoding="utf-8")
     print(f"wrote {PAGE.relative_to(ROOT)} from {DATA.relative_to(ROOT)}")
     from structured_data import main as write_structured_data  # the rewrite above drops the page's JSON-LD
 

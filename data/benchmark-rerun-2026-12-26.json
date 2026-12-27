@@ -589,6 +589,118 @@
     "dbnow55": 2
    },
    "questions": []
+  },
+  {
+   "kind": "claims",
+   "round": "claims1",
+   "before": {
+    "dbnow": 9,
+    "dbnow55": 9
+   },
+   "now": {
+    "dbnow": 10,
+    "dbnow55": 10
+   },
+   "web": {
+    "dbnow": 10,
+    "dbnow55": 9
+   }
+  },
+  {
+   "kind": "claims",
+   "round": "claims2",
+   "before": {
+    "dbnow": 8,
+    "dbnow55": 7
+   },
+   "now": {
+    "dbnow": 9,
+    "dbnow55": 8
+   },
+   "web": {
+    "dbnow": 9,
+    "dbnow55": 8
+   }
+  },
+  {
+   "kind": "new",
+   "round": "new1",
+   "before": {
+    "dbnow": 10,
+    "dbnow55": 10
+   },
+   "now": {
+    "dbnow": 10,
+    "dbnow55": 10
+   },
+   "web": {
+    "dbnow": 15,
+    "dbnow55": 15
+   }
+  },
+  {
+   "kind": "new",
+   "round": "new2",
+   "before": {
+    "dbnow": 8,
+    "dbnow55": 8
+   },
+   "now": {
+    "dbnow": 8,
+    "dbnow55": 8
+   },
+   "web": {
+    "dbnow": 11,
+    "dbnow55": 11
+   }
+  },
+  {
+   "kind": "counts",
+   "round": "counts3",
+   "before": {
+    "dbnow": 5,
+    "dbnow55": 10
+   },
+   "now": {
+    "dbnow": 6,
+    "dbnow55": 10
+   },
+   "web": {
+    "dbnow": 8,
+    "dbnow55": 10
+   }
+  },
+  {
+   "kind": "counts",
+   "round": "counts4",
+   "before": {
+    "dbnow": 14,
+    "dbnow55": 14
+   },
+   "now": {
+    "dbnow": 14,
+    "dbnow55": 14
+   },
+   "web": {
+    "dbnow": 14,
+    "dbnow55": 11
+   }
+  },
+  {
+   "kind": "counts",
+   "round": "counts5",
+   "before": {
+    "dbnow": 9,
+    "dbnow55": 9
+   },
+   "now": {
+    "dbnow": 9,
+    "dbnow55": 9
+   },
+   "web": {
+    "dbnow": 10,
+    "dbnow55": 10
+   }
   }
  ]
 }

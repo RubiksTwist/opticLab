@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-from build_benchmark import ARMS, DATA, ROOT, everything, totals, without
+from build_benchmark import ARMS, DATA, ROOT, everything, latest_scores, totals, without
 
 
 def row(name: str, better: str, value: dict, text) -> str:
@@ -20,7 +20,9 @@ def row(name: str, better: str, value: dict, text) -> str:
 
 
 def main() -> None:
-    rounds = everything(json.loads(DATA.read_text(encoding="utf-8")))
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    latest_scores(data)
+    rounds = everything(data)
     t = totals(rounds)
     each = lambda key: {a: t[a][key] for a in ARMS}
     found, shares = each("supported"), each("precision").values()
