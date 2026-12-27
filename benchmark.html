@@ -70,7 +70,7 @@
   <div class="wrap">
     <header class="doc-head">
       <h1>When OPTIC helps Claude, and when web search does better</h1>
-      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the right answers for each kind of question.</p>
+      <p class="lede">OPTIC is a free database of threat reports from security companies. Claude can search it instead of the web. In December 2026 we asked two Claude models the same questions both ways, and counted the right answers for each kind of question. Then we added 71 missing reports to OPTIC and <a href="#again">asked it again</a>.</p>
     </header>
 
     <dl class="figs">
@@ -84,7 +84,8 @@
       <div class="block-head">
         <h2 id="kinds-h">The result depends on the question</h2>
         <p>Use OPTIC to find which groups use a tool or exploited a flaw. For most other questions, web search did better.</p>
-        <p>The main reason is missing reports. In the question about a group's tools, web search found 136 tools that OPTIC did not. 88 of them appear only in reports that OPTIC does not hold yet.</p>
+        <p>The main reason is missing reports. In the question about a group's tools, web search found 136 tools that OPTIC did not. 88 of them appear only in reports that OPTIC did not hold at the time.</p>
+        <p>This table shows the first test, before we added any of those reports.</p>
       </div>
       <div class="table-wrap">
         <table id="kinds">
@@ -97,9 +98,28 @@
       <p class="note">The rows on a group's tools, a group's other names and yearly posts were tested after we <a href="#fix">fixed OPTIC's search server</a> on December 24. The fix did not change the lookups behind the other rows. Four of the nine names in the yearly question are also ordinary words, so that row says little.</p>
     </section>
 
+    <section class="block" id="again" aria-labelledby="again-h">
+      <div class="block-head">
+        <h2 id="again-h">After we added 71 missing reports</h2>
+        <p>On December 26 we added 71 reports to OPTIC and asked it the same questions again. OPTIC found more right answers on all four kinds we repeated, on both models. On a group's tools it went from behind web search to ahead. On a group's other names, web search still leads.</p>
+        <p>These questions now favor OPTIC. We chose the reports partly by looking at what OPTIC had missed on them, and most of the gain comes from those reports. For a group's tools, 76 of the 268 right answers on Opus 5.6 appear only in the added reports. We expect a smaller gain on questions OPTIC has not seen.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th rowspan="2">Kind of question</th><th class="num" colspan="3">Opus 5.6</th><th class="num" colspan="3">Opus 5.5</th></tr>
+            <tr><th class="num">OPTIC before</th><th class="num">OPTIC now</th><th class="num">Web</th><th class="num">OPTIC before</th><th class="num">OPTIC now</th><th class="num">Web</th></tr></thead>
+          <tbody><tr><td class="asked">Which groups use this tool?</td><td class="n">667</td><td class="n">692</td><td class="n">476</td><td class="n">583</td><td class="n">657</td><td class="n">369</td></tr><tr><td class="asked">Which groups exploited this flaw?</td><td class="n">54</td><td class="n">59</td><td class="n">36</td><td class="n">53</td><td class="n">58</td><td class="n">34</td></tr><tr><td class="asked">Which tools has this group used since 2025?</td><td class="n">196</td><td class="n">268</td><td class="n">229</td><td class="n">188</td><td class="n">288</td><td class="n">224</td></tr><tr><td class="asked">What other names does this group have?</td><td class="n">60</td><td class="n">66</td><td class="n">85</td><td class="n">30</td><td class="n">54</td><td class="n">82</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Right answers, judged by the same checker as before. We did not run web search again, so its scores are from December 23 and 24. We did not repeat the other three kinds of question.</p>
+      <p class="note">Each round ran once, so some of the change is chance. On the Windows command line question (<code>cmd</code>), Opus 5.6 went from 127 right answers to 71. On the other 29 tool questions it went from 540 to 621.</p>
+      <p class="note">The public database includes these reports from its first release after December 26.</p>
+    </section>
+
     <section class="block" aria-labelledby="tool-h">
       <div class="block-head">
         <h2 id="tool-h">A closer look at "which groups use this tool?"</h2>
+        <p>From here on, the numbers are from the first test, before the 71 reports.</p>
         <p>This kind has 30 questions, more than any other, because it was the first one we tested. It is also one that OPTIC is good at, so these numbers are not an overall score.</p>
         <p>Each question named one tool or malware family. Claude listed every hacking group that uses it and cited a report for each group. For QuasarRAT, Opus 5.6 found 28 groups with OPTIC and 17 with web search.</p>
         <p>A checker compared each answer with the report it cited, without being told which setup wrote it. An answer is right when the report supports it. The checker accepted 91% to 93% of the answers in every setup, so OPTIC's longer lists were about as accurate.</p>

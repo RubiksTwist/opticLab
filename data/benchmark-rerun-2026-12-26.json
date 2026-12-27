@@ -1,0 +1,594 @@
+{
+ "source": "The same questions asked again on 2026-12-26, OPTIC only, after 71 reports were added. before and web are December's scores.",
+ "models": {
+  "dbnow": "claude-opus-5-6",
+  "dbnow55": "claude-opus-5-5"
+ },
+ "rounds": [
+  {
+   "kind": "use",
+   "round": "a1",
+   "before": {
+    "dbnow": 31,
+    "dbnow55": 29
+   },
+   "now": {
+    "dbnow": 50,
+    "dbnow55": 47
+   },
+   "web": {
+    "dbnow": 44,
+    "dbnow55": 38
+   },
+   "listed": {
+    "dbnow": 53,
+    "dbnow55": 49
+   },
+   "only_in_added_reports": {
+    "dbnow": 18,
+    "dbnow55": 18
+   },
+   "questions": [
+    {
+     "item": "gh0st RAT",
+     "dbnow": 36,
+     "dbnow55": 33
+    },
+    {
+     "item": "gsecdump",
+     "dbnow": 5,
+     "dbnow55": 5
+    },
+    {
+     "item": "CrackMapExec",
+     "dbnow": 9,
+     "dbnow55": 9
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "a2",
+   "before": {
+    "dbnow": 155,
+    "dbnow55": 83
+   },
+   "now": {
+    "dbnow": 104,
+    "dbnow55": 95
+   },
+   "web": {
+    "dbnow": 39,
+    "dbnow55": 48
+   },
+   "listed": {
+    "dbnow": 113,
+    "dbnow55": 100
+   },
+   "only_in_added_reports": {
+    "dbnow": 11,
+    "dbnow55": 11
+   },
+   "questions": [
+    {
+     "item": "cmd",
+     "dbnow": 71,
+     "dbnow55": 62
+    },
+    {
+     "item": "ftp",
+     "dbnow": 5,
+     "dbnow55": 5
+    },
+    {
+     "item": "netsh",
+     "dbnow": 28,
+     "dbnow55": 28
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "a3",
+   "before": {
+    "dbnow": 60,
+    "dbnow55": 59
+   },
+   "now": {
+    "dbnow": 62,
+    "dbnow55": 60
+   },
+   "web": {
+    "dbnow": 49,
+    "dbnow55": 41
+   },
+   "listed": {
+    "dbnow": 68,
+    "dbnow55": 67
+   },
+   "only_in_added_reports": {
+    "dbnow": 6,
+    "dbnow55": 6
+   },
+   "questions": [
+    {
+     "item": "ASPXSpy",
+     "dbnow": 12,
+     "dbnow55": 12
+    },
+    {
+     "item": "QuasarRAT",
+     "dbnow": 27,
+     "dbnow55": 26
+    },
+    {
+     "item": "ShadowPad",
+     "dbnow": 23,
+     "dbnow55": 22
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "a4",
+   "before": {
+    "dbnow": 84,
+    "dbnow55": 75
+   },
+   "now": {
+    "dbnow": 98,
+    "dbnow55": 86
+   },
+   "web": {
+    "dbnow": 45,
+    "dbnow55": 24
+   },
+   "listed": {
+    "dbnow": 104,
+    "dbnow55": 91
+   },
+   "only_in_added_reports": {
+    "dbnow": 9,
+    "dbnow55": 8
+   },
+   "questions": [
+    {
+     "item": "Tor",
+     "dbnow": 54,
+     "dbnow55": 52
+    },
+    {
+     "item": "BloodHound",
+     "dbnow": 33,
+     "dbnow55": 23
+    },
+    {
+     "item": "Windows Credential Editor",
+     "dbnow": 11,
+     "dbnow55": 11
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "a5",
+   "before": {
+    "dbnow": 25,
+    "dbnow55": 26
+   },
+   "now": {
+    "dbnow": 38,
+    "dbnow55": 40
+   },
+   "web": {
+    "dbnow": 16,
+    "dbnow55": 15
+   },
+   "listed": {
+    "dbnow": 41,
+    "dbnow55": 43
+   },
+   "only_in_added_reports": {
+    "dbnow": 13,
+    "dbnow55": 14
+   },
+   "questions": [
+    {
+     "item": "Wevtutil",
+     "dbnow": 26,
+     "dbnow55": 28
+    },
+    {
+     "item": "pwdump",
+     "dbnow": 7,
+     "dbnow55": 7
+    },
+    {
+     "item": "SDelete",
+     "dbnow": 5,
+     "dbnow55": 5
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "b1",
+   "before": {
+    "dbnow": 56,
+    "dbnow55": 55
+   },
+   "now": {
+    "dbnow": 59,
+    "dbnow55": 56
+   },
+   "web": {
+    "dbnow": 52,
+    "dbnow55": 34
+   },
+   "listed": {
+    "dbnow": 64,
+    "dbnow55": 61
+   },
+   "only_in_added_reports": {
+    "dbnow": 1,
+    "dbnow55": 1
+   },
+   "questions": [
+    {
+     "item": "Nltest",
+     "dbnow": 23,
+     "dbnow55": 23
+    },
+    {
+     "item": "Systeminfo",
+     "dbnow": 16,
+     "dbnow55": 16
+    },
+    {
+     "item": "China Chopper",
+     "dbnow": 20,
+     "dbnow55": 17
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "b2",
+   "before": {
+    "dbnow": 60,
+    "dbnow55": 59
+   },
+   "now": {
+    "dbnow": 65,
+    "dbnow55": 59
+   },
+   "web": {
+    "dbnow": 59,
+    "dbnow55": 48
+   },
+   "listed": {
+    "dbnow": 78,
+    "dbnow55": 67
+   },
+   "only_in_added_reports": {
+    "dbnow": 2,
+    "dbnow55": 2
+   },
+   "questions": [
+    {
+     "item": "Reg",
+     "dbnow": 25,
+     "dbnow55": 20
+    },
+    {
+     "item": "Tasklist",
+     "dbnow": 27,
+     "dbnow55": 27
+    },
+    {
+     "item": "njRAT",
+     "dbnow": 13,
+     "dbnow55": 12
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "b3",
+   "before": {
+    "dbnow": 68,
+    "dbnow55": 67
+   },
+   "now": {
+    "dbnow": 73,
+    "dbnow55": 71
+   },
+   "web": {
+    "dbnow": 60,
+    "dbnow55": 39
+   },
+   "listed": {
+    "dbnow": 81,
+    "dbnow55": 78
+   },
+   "only_in_added_reports": {
+    "dbnow": 3,
+    "dbnow55": 3
+   },
+   "questions": [
+    {
+     "item": "ipconfig",
+     "dbnow": 31,
+     "dbnow55": 30
+    },
+    {
+     "item": "NBTscan",
+     "dbnow": 9,
+     "dbnow55": 9
+    },
+    {
+     "item": "Ping",
+     "dbnow": 33,
+     "dbnow55": 32
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "b4",
+   "before": {
+    "dbnow": 55,
+    "dbnow55": 57
+   },
+   "now": {
+    "dbnow": 69,
+    "dbnow55": 68
+   },
+   "web": {
+    "dbnow": 54,
+    "dbnow55": 52
+   },
+   "listed": {
+    "dbnow": 71,
+    "dbnow55": 70
+   },
+   "only_in_added_reports": {
+    "dbnow": 13,
+    "dbnow55": 13
+   },
+   "questions": [
+    {
+     "item": "netstat",
+     "dbnow": 17,
+     "dbnow55": 17
+    },
+    {
+     "item": "PlugX",
+     "dbnow": 33,
+     "dbnow55": 33
+    },
+    {
+     "item": "BITSAdmin",
+     "dbnow": 19,
+     "dbnow55": 18
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "round": "b5",
+   "before": {
+    "dbnow": 73,
+    "dbnow55": 73
+   },
+   "now": {
+    "dbnow": 74,
+    "dbnow55": 75
+   },
+   "web": {
+    "dbnow": 58,
+    "dbnow55": 30
+   },
+   "listed": {
+    "dbnow": 81,
+    "dbnow55": 82
+   },
+   "only_in_added_reports": {
+    "dbnow": 6,
+    "dbnow55": 6
+   },
+   "questions": [
+    {
+     "item": "certutil",
+     "dbnow": 34,
+     "dbnow55": 35
+    },
+    {
+     "item": "PowerSploit",
+     "dbnow": 18,
+     "dbnow55": 18
+    },
+    {
+     "item": "PoisonIvy",
+     "dbnow": 22,
+     "dbnow55": 22
+    }
+   ]
+  },
+  {
+   "kind": "cve",
+   "round": "cve1",
+   "before": {
+    "dbnow": 26,
+    "dbnow55": 25
+   },
+   "now": {
+    "dbnow": 30,
+    "dbnow55": 29
+   },
+   "web": {
+    "dbnow": 18,
+    "dbnow55": 18
+   },
+   "listed": {
+    "dbnow": 37,
+    "dbnow55": 36
+   },
+   "only_in_added_reports": {
+    "dbnow": 4,
+    "dbnow55": 4
+   },
+   "questions": []
+  },
+  {
+   "kind": "cve",
+   "round": "cve2",
+   "before": {
+    "dbnow": 28,
+    "dbnow55": 28
+   },
+   "now": {
+    "dbnow": 29,
+    "dbnow55": 29
+   },
+   "web": {
+    "dbnow": 18,
+    "dbnow55": 16
+   },
+   "listed": {
+    "dbnow": 31,
+    "dbnow55": 31
+   },
+   "only_in_added_reports": {
+    "dbnow": 1,
+    "dbnow55": 1
+   },
+   "questions": []
+  },
+  {
+   "kind": "tools",
+   "round": "tools3",
+   "before": {
+    "dbnow": 62,
+    "dbnow55": 59
+   },
+   "now": {
+    "dbnow": 66,
+    "dbnow55": 84
+   },
+   "web": {
+    "dbnow": 75,
+    "dbnow55": 66
+   },
+   "listed": {
+    "dbnow": 67,
+    "dbnow55": 87
+   },
+   "only_in_added_reports": {
+    "dbnow": 9,
+    "dbnow55": 13
+   },
+   "questions": []
+  },
+  {
+   "kind": "tools",
+   "round": "tools4",
+   "before": {
+    "dbnow": 104,
+    "dbnow55": 100
+   },
+   "now": {
+    "dbnow": 144,
+    "dbnow55": 149
+   },
+   "web": {
+    "dbnow": 116,
+    "dbnow55": 132
+   },
+   "listed": {
+    "dbnow": 145,
+    "dbnow55": 151
+   },
+   "only_in_added_reports": {
+    "dbnow": 40,
+    "dbnow55": 37
+   },
+   "questions": []
+  },
+  {
+   "kind": "tools",
+   "round": "tools5",
+   "before": {
+    "dbnow": 30,
+    "dbnow55": 29
+   },
+   "now": {
+    "dbnow": 58,
+    "dbnow55": 55
+   },
+   "web": {
+    "dbnow": 38,
+    "dbnow55": 26
+   },
+   "listed": {
+    "dbnow": 58,
+    "dbnow55": 55
+   },
+   "only_in_added_reports": {
+    "dbnow": 27,
+    "dbnow55": 26
+   },
+   "questions": []
+  },
+  {
+   "kind": "names",
+   "round": "names3",
+   "before": {
+    "dbnow": 22,
+    "dbnow55": 14
+   },
+   "now": {
+    "dbnow": 23,
+    "dbnow55": 22
+   },
+   "web": {
+    "dbnow": 36,
+    "dbnow55": 35
+   },
+   "listed": {
+    "dbnow": 30,
+    "dbnow55": 26
+   },
+   "only_in_added_reports": {
+    "dbnow": 1,
+    "dbnow55": 0
+   },
+   "questions": []
+  },
+  {
+   "kind": "names",
+   "round": "names4",
+   "before": {
+    "dbnow": 38,
+    "dbnow55": 16
+   },
+   "now": {
+    "dbnow": 43,
+    "dbnow55": 32
+   },
+   "web": {
+    "dbnow": 49,
+    "dbnow55": 47
+   },
+   "listed": {
+    "dbnow": 45,
+    "dbnow55": 34
+   },
+   "only_in_added_reports": {
+    "dbnow": 4,
+    "dbnow55": 2
+   },
+   "questions": []
+  }
+ ]
+}
