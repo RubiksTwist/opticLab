@@ -35,6 +35,7 @@
 .figs .fig { display: block; font: 500 clamp(32px, 3.4vw, 44px)/1.05 var(--font-display); letter-spacing: -0.02em; }
 .figs .sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.5; }
 @media (max-width: 1023px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .figs .fig { font-size: 28px; } }
 
 /* charts (the same marks as the index): one axis, hairline grid, 24px columns, a 2px gap, 4px data-end */
 .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
@@ -74,13 +75,16 @@
 .list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-3); max-width: 70ch; line-height: 1.6; }
 .table-wrap { overflow-x: auto; margin-top: var(--s-5); }
 #kinds td:first-child { min-width: 9.5rem; }
-#kinds td:nth-child(2) { white-space: nowrap; }
+#kinds td:nth-child(3) { min-width: 6rem; }
 .doc table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .doc th, .doc td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc caption { text-align: left; font-weight: 500; padding-bottom: var(--s-2); }
 .doc thead th { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
 .doc td.num, .doc th.num, .doc td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .doc tr.chosen td { font-weight: 500; }
 details.data { margin-top: var(--s-6); }
+details.data > p { max-width: 64ch; line-height: 1.65; }
+#kinds-h, #fix { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
 details.data > summary { cursor: pointer; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 .note { color: var(--muted); font-size: 15px; margin-top: var(--s-4); }
 
