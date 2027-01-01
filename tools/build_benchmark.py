@@ -251,10 +251,10 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Opus with and without OPTIC</title>
-<meta name="description" content="Claude Opus 5.6 and 5.5 listed the hacking groups that use a given tool. OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On {led_web} other kinds of questions, web search did better.">
+<meta name="description" content="Asked which hacking groups use a tool, Claude Opus 5.6 gave {n_db} right answers with OPTIC and {n_web} with web search. Web search won on {led_web} other kinds of questions.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude Opus with and without OPTIC">
-<meta property="og:description" content="OPTIC took Opus 5.6 from {n_web} sourced answers to {n_db}, and Opus 5.5 from {n_web55} to {n_db55}. On {led_web} other kinds of questions, web search did better.">
+<meta property="og:description" content="Asked which hacking groups use a tool, Claude Opus 5.6 gave {n_db} right answers with OPTIC and {n_web} with web search. Web search won on {led_web} other kinds of questions.">
 <meta property="og:image" content="https://opticlab.net/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">

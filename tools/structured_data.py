@@ -3,8 +3,10 @@
 The homepage describes the corpus as a Dataset; every other page is an Article. Case-page dates are the ones the
 homepage lists; method dates from the commit that published it (7bdddb2), benchmark from its latest run.
 build_benchmark.py calls main() after rewriting its page. Rerun after changing the table below: python tools/structured_data.py
+It stops before writing anything when a page's search description is longer than DESCRIPTION_LIMIT.
 Validate with https://search.google.com/test/rich-results.
 """
+import html
 import json
 import re
 from datetime import date, datetime, time
@@ -15,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://opticlab.net"
 AUTHOR = {"@type": "Person", "name": "Alex Cheung", "url": "https://www.linkedin.com/in/alex-cheung-878632290/"}
 LICENSE = "https://creativecommons.org/licenses/by-nc/4.0/"
+DESCRIPTION_LIMIT = 165  # characters; our own limit, because Google cuts long ones off and publishes no number
 LATEST = "https://github.com/RubiksTwist/opticLab/releases/latest/download/"
 
 DATASET = {
@@ -81,7 +84,18 @@ def write(path: Path, data: dict) -> None:
         print(path.relative_to(ROOT))
 
 
+def check_descriptions() -> None:
+    too_long = []
+    for path in (*ROOT.glob("*.html"), *(ROOT / page / "index.html" for page in ARTICLES)):
+        meta = path.exists() and re.search(r'<meta name="description" content="([^"]*)"', path.read_text(encoding="utf-8"))
+        if meta and (length := len(html.unescape(meta.group(1)))) > DESCRIPTION_LIMIT:
+            too_long.append(f"{path.relative_to(ROOT)}: description is {length} characters, limit {DESCRIPTION_LIMIT}")
+    if too_long:
+        raise SystemExit("\n".join(too_long))
+
+
 def main() -> None:
+    check_descriptions()
     write(ROOT / "index.html", DATASET)
     for page, (headline, published) in ARTICLES.items():
         for path in (ROOT / f"{page}.html", ROOT / page / "index.html"):
